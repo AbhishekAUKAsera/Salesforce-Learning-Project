@@ -1,0 +1,31 @@
+<template>
+    <lightning-vertical-navigation selected-item={selectedItem} onselect={handleSelect}
+    class="slds-m-around_medium">
+
+        <lightning-vertical-navigation-section label="HR" name="hrSection">
+            <lightning-vertical-navigation-item label="Employee Profile" name="profile"></lightning-vertical-navigation-item>
+            <lightning-vertical-navigation-item label="Payroll" name="payroll"></lightning-vertical-navigation-item>
+        </lightning-vertical-navigation-section>
+
+        <lightning-vertical-navigation-section label="IT" name="itSection">
+            <lightning-vertical-navigation-item label="Support Tickets" name="tickets"></lightning-vertical-navigation-item>
+            <lightning-vertical-navigation-item label="System Status" name="status"></lightning-vertical-navigation-item>
+        </lightning-vertical-navigation-section>
+
+        <div class="slds-p-around_medium slds-border_top">
+            <template if:true={isProfile}>
+                <p><b>Employee Profile: </b>View and update your Personal details.</p>
+            </template>
+            <template if:true={isPayroll}>
+                <p><b>Payroll: </b>Check your latest payslips and tax documents.</p>
+            </template>
+            <template if:true={isTickets}>
+                <p><b>Support Tickets: </b>Submit or track IT support requests.</p>
+            </template>
+            <template if:true={isStatus}>
+                <p><b>System Status:</b> See current availability of key applications.</p>
+            </template>
+        </div>
+
+    </lightning-vertical-navigation>
+</template>
