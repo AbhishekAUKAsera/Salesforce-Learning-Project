@@ -5,7 +5,7 @@ export default class VerticalNav extends LightningElement {
 
     handleSelect(event){
         this.selectedItem = event.detail.name;
-        console.log('SELECTED Item Name ' + JSON.stringify(this.selectedItem) + ' SELECTED ITEM LABEL ' + event.detail.label);
+        console.log('SELECTED Item Name ' + JSON.stringify(this.selectedItem));
     }
 
     get isProfile(){
