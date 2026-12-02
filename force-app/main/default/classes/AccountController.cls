@@ -115,4 +115,30 @@ public with sharing class AccountController {
             LIMIT 10
         ];
     }
+
+    /**
+     * @description Retrieves the 10 most recently created Account records.
+     *              Runs in USER_MODE so CRUD and field-level security are enforced,
+     *              ensuring users only see records they have read access to.
+     *
+     * @return      List<Account> - A list containing the Id, Name, Industry, and Phone
+     *              of up to 10 recent Accounts.
+     * @throws      AuraHandledException if a query or system error occurs.
+     **/
+    @AuraEnabled
+    public static List<Account> getTenRecentAccounts() {
+        try {
+            return [
+                SELECT Id, Name, Industry, Phone
+                FROM Account
+                WITH USER_MODE
+                ORDER BY CreatedDate DESC
+                LIMIT 10
+            ];
+        } catch (Exception ex) {
+            AuraHandledException auraEx = new AuraHandledException(ex.getMessage());
+            auraEx.setMessage(ex.getMessage());
+            throw auraEx;
+        }
+    }
 }
