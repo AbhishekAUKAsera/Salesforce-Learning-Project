@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="Contact Directory" icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+            
+            <!-- Search / Filter Input -->
+            <lightning-input 
+                label="Search contacts" 
+                placeholder="Search by name, email, or phone..."
+                value={searchKeyword}
+                onchange={handleSearchChange}
+                class="slds-m-bottom_medium">
+            </lightning-input>
+
+            <!-- New Contact Button -->
+            <lightning-button 
+                label="New Contact" 
+                variant="brand" 
+                onclick={handleNewContact}
+                class="slds-m-bottom_medium">
+            </lightning-button>
+
+            <!-- Contacts Data Table -->
+            <lightning-datatable
+                key-field="id"
+                data={filteredContacts}
+                columns={columns}
+                onrowselection={handleRowSelect}
+                selected-rows={selectedRows}
+                resize-column-disabled>
+            </lightning-datatable>
+
+            <!-- Selected Contact Detail -->
+            <template if:true={selectedContact}>
+                <section class="slds-m-top_medium slds-border_top slds-p-top_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Contact Details: {selectedContact.name}
+                    </h3>
+                    <dl class="slds-list_horizontal slds-wrap">
+                        <dt class="slds-item_label slds-text-color_weak slds-m-right_x-small">Email:</dt>
+                        <dd class="slds-item_detail slds-m-right_medium">{selectedContact.email}</dd>
+                        
+                        <dt class="slds-item_label slds-text-color_weak slds-m-right_x-small">Phone:</dt>
+                        <dd class="slds-item_detail slds-m-right_medium">{selectedContact.phone}</dd>
+                        
+                        <dt class="slds-item_label slds-text-color_weak slds-m-right_x-small">Account:</dt>
+                        <dd class="slds-item_detail">{selectedContact.account}</dd>
+                    </dl>
+
+                    <div class="slds-m-top_small">
+                        <lightning-button 
+                            label="Edit Contact" 
+                            variant="outline" 
+                            onclick={handleEditContact}>
+                        </lightning-button>
+                        <lightning-button 
+                            label="Delete Contact" 
+                            variant="destructive" 
+                            onclick={handleDeleteContact}>
+                        </lightning-button>
+                    </div>
+                </section>
+            </template>
+        </div>
+    </lightning-card>
+</template>

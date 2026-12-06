@@ -1,0 +1,27 @@
+/* contactCard.css - SLDS-based custom styling for the contact directory */
+
+/* Reduce default card padding for a denser layout */
+.slds-p-around_medium {
+    padding: 1rem !important;
+}
+
+/* Align action buttons horizontally */
+.slds-m-top_small .slds-button {
+    margin-right: 0.5rem;
+}
+
+/* Detail section typography */
+.slds-list_horizontal dt {
+    font-weight: 600;
+    color: #0a3d62;
+    min-width: 80px;
+}
+
+.slds-list_horizontal dd {
+    color: #333;
+}
+
+/* Highlight selected row */
+.slds-table_highlight-current-row td {
+    background-color: #f4f6f9 !important;
+}
