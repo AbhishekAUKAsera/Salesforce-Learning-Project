@@ -60,8 +60,8 @@ public with sharing class WeatherMapService {
     // In production, retrieve this from a Protected Custom Setting or Named Credential auth.
     private static String openWeatherAppId = 'b3bb6bcecb838f9947732ccd6a8072e7';
 
-    @TestVisible
-    private static void setOpenWeatherAppId(String apiKey) {
+    
+    public static void setOpenWeatherAppId(String apiKey) {
         openWeatherAppId = apiKey;
     }
 
@@ -86,7 +86,7 @@ public with sharing class WeatherMapService {
 
         // API key configuration check
         if (String.isBlank(openWeatherAppId) ||
-            openWeatherAppId == 'b3bb6bcecb838f9947732ccd6a8072e7') {
+            openWeatherAppId == '') {
             response.success = false;
             response.errorMessage = 'OpenWeatherMap API key is not configured.';
             return response;
