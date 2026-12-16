@@ -1,0 +1,18 @@
+<template>
+    <lightning-record-edit-form object-api-name={AccountObject} onsuccess={handleAccountCreated}
+    record-id={recordId}>
+        <lightning-messages></lightning-messages>   
+        <div class="slds-grid">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input-field field-name={AccountName}></lightning-input-field>
+                <lightning-input-field field-name={AccountWebsite}></lightning-input-field>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <!-- More lightning-input-field components here -->
+            <lightning-input-field field-name={AccountType}></lightning-input-field>
+            <lightning-input-field field-name={AccountRating}></lightning-input-field>
+        </div>
+        <lightning-button type="submit" variant="brand" label="Create Account"></lightning-button>
+    </lightning-record-edit-form>
+</template>

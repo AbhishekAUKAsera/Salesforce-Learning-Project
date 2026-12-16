@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ak_6966_PAN_Number_c__c</fullName>
+    <externalDeveloperName>ak_6966__PAN_Number__c</externalDeveloperName>
+    <externalId>false</externalId>
+    <inlineHelpText>this field will store the 10 digit pan number data.</inlineHelpText>
+    <isFilteringDisabled>false</isFilteringDisabled>
+    <isNameField>false</isNameField>
+    <isSortingDisabled>false</isSortingDisabled>
+    <label>PAN Number</label>
+    <length>10</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

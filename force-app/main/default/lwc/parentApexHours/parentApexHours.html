@@ -1,0 +1,31 @@
+<template>
+  <div class="slds-m-around_large">
+    <!--<c-child-apex-hours message={message}>
+        </c-child-apex-hours>-->
+    <c-child-apex-hours onbtnclick={handleEvent}> </c-child-apex-hours>
+  </div>
+  <div class="slds-m-around_large">
+    <lightning-button
+      label="Click ME"
+      value="Click ME"
+      onclick={handleClick}
+    ></lightning-button>
+  </div>
+
+  <lightning-card title="Parent Apex Hours">
+    <lightning-input
+      class="slds-p-horizontal_small"
+      label="Set Counter"
+      type="number"
+      min="0"
+      max="100000"
+      value={startCounter}
+      onchange={handleStartChange}
+    ></lightning-input>
+
+    <c-child-apex-hours count-value={startCounter}></c-child-apex-hours>
+
+    <lightning-button class="slds-p-horizontal_small" label="Add 100 To Counter"
+      onclick={handleMaximizeCounter}></lightning-button>
+  </lightning-card>
+</template>

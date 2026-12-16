@@ -1,20 +1,20 @@
-import { LightningElement, wire} from 'lwc';
-import getAccountList from '@salesforce/apex/AccountController.getAccList';
+import { LightningElement, api, wire } from 'lwc';
+import { getRecord } from 'lightning/uiRecordApi';
 
 export default class WireWithFunction extends LightningElement {
-
+    @api recordId;
     accounts;
     error;
-
-    @wire(getAccountList)
-    wiredAccounts({error, data}){
+    @wire(getRecord, {recordId : '$recordId', fields : ['Account.Name'] })
+    wiredAccount({data, error}){
         if(data){
+            console.log('Getting data from Wire with function ');
             this.accounts = data;
-            this.error = undefined;
+            console.log('Accounts ' + JSON.stringify(this.accounts));
         }
         else if(error){
             this.error = error;
-            this.accounts = undefined;
+            console.log('##ERRor ' + error.body.message);
         }
-    }
+    }   
 }

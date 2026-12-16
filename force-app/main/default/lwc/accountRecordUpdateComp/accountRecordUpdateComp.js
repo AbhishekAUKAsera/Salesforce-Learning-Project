@@ -1,0 +1,28 @@
+import { LightningElement, api } from "lwc";
+import { FlowNavigationNextEvent } from "lightning/flowSupport";
+import { ShowToastEvent } from "lightning/platformShowToastEvent";
+
+export default class AccountRecordUpdateComp extends LightningElement {
+    @api availableActions = [];
+    @api accountRecordId; //This is to Accept input From Flow.
+    objectApiName = "Account";
+    fields = ["Name", "Type", "Industry"];
+
+    handleSuccess() {
+        const evt = new ShowToastEvent({
+        title: "Record Update",
+        message: "Account record is updated Successfully",
+        variant: "Success"
+        });
+        this.dispatchEvent(evt);
+        this.handleGoNext();
+    }
+
+    handleGoNext() {
+        //check if NEXT is allowed on this screen
+        if (this.availableActions.find((action) => action === "NEXT")) {
+        const navigateNextEvent = new FlowNavigationNextEvent();
+        this.dispatchEvent(navigateNextEvent);
+        }
+    }
+}

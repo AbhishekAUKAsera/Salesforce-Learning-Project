@@ -1,0 +1,29 @@
+<template>
+    <lightning-card>
+        <!-- <c-vertical-navigation-component oncustevent={getData}></c-vertical-navigation-component>-->
+
+        <div class="slds-nav-vertical__section">
+            <template for:each={menus} for:item="menu" for:index="index">
+                <div key={menu.Id}>
+                    <fieldset class="slds-nav-vertical">
+                        <!--<legend class="slds-nav-vertical__title">Reports</legend>-->
+                        <span class="slds-nav-vertical__item">
+                            <input type="radio" id={menu.Id} value={menu.Id}
+                                name="unique-id-example" checked="" />
+                            <label class="slds-nav-vertical__action" for={menu.Id}>
+                                <span class="slds-nav-vertical_radio-faux" data-index={index} onclick={shareDetail}>{menu.label}</span>
+                            </label>
+                        </span>
+                        <!--<span class="slds-nav-vertical__item">
+                            <input type="radio" id="unique-id-01-created-by-me" value="unique-id-01-created-by-me"
+                                name="unique-id-example" />
+                            <label class="slds-nav-vertical__action" for="unique-id-01-created-by-me">
+                                <span class="slds-nav-vertical_radio-faux">Created by Me</span>
+                            </label>
+                        </span>-->
+                    </fieldset>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

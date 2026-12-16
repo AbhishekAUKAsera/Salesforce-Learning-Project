@@ -1,0 +1,19 @@
+<apex:page controller="Schemaobjfieldsdisppicklist">
+    <apex:form >
+        <apex:pageBlock title="Schema">
+            <apex:pageBlockSection id="one">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Objects"/>                                                                                                                                                                                                                                                                                                                             
+                    <apex:selectList size="1" value="{!selected}">
+                        <apex:selectOptions value="{!objects}"/>
+                        <apex:actionsupport event="onchange" action="{!getdata}" rerender="one"/></apex:selectList>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="fields"/>
+                    <apex:selectList size="1" >
+                        <apex:selectOptions value="{!fields}"/>
+                    </apex:selectList></apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

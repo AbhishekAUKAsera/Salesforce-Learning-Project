@@ -1,0 +1,10 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <lightning:navigationItemAPI aura:id="navigationItem" />
+    <lightning:workspaceAPI aura:id="workspace" />
+    <lightning:utilityBarAPI aura:id="utilityBar" />
+    <lightning:button label="Focus Navigation Item" onclick="{!c.focusNavigationItem }" />
+    <lightning:button label="Open Utility" onclick="{!c.openUtilityBar }"/>
+    <lightning:button label="Open Tab" onclick="{!c.openTab }" />
+    <lightning:button label="Focus New Tab" onclick="{!c.focusNewTab }" />
+
+</aura:component>

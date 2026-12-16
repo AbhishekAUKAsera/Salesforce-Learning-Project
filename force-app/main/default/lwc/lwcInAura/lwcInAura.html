@@ -1,0 +1,10 @@
+<template>
+    <h1 class="slds-text-heading_small">This is Lightning Web Component Going to be used in Aura Component</h1>
+    <div class="slds-p-around_medium">
+        <p>Click on Contact Name to Select: </p>
+
+        <template for:each={lstContacts} for:item="contact">
+            <p style="cursor:pointer; padding:5px 0px; font-weight:bold" key={contact} onclick={selectContact}>{contact}</p>
+        </template>
+    </div>
+</template>

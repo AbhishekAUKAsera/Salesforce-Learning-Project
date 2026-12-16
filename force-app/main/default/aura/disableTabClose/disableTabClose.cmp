@@ -1,0 +1,4 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <lightning:workspaceAPI aura:id="workspace" />
+    <lightning:button label="Disable Close Focused Tab" onclick="{! c.disableCloseFocusedTab }" />
+</aura:component>

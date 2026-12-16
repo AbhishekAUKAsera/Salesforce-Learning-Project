@@ -1,0 +1,76 @@
+input[type="file"]#fileElem {
+  visibility: hidden;
+  width: 0;
+  height: 0;
+}
+#fileSelect, #fileSelect2 {
+  color: #fff;
+  font-size: 15px;
+  padding: 4px 13px 3px 13px;
+  
+  -moz-box-shadow:    1px 3px 10px 2px #ccc;
+  -webkit-box-shadow: 1px 3px 10px 2px #ccc;
+  box-shadow:         1px 3px 10px 2px #ccc;
+  
+  background: -webkit-linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  background: -webkit-linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  background: -moz-linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  background: -o-linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  background: -ms-linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  background: linear-gradient(top, #E0F5EC, #74A511 70%, #8EB53D);
+  
+  border: 1px solid #8fae4e;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -o-border-radius: 10px;
+  -ms-border-radius: 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid #8fae4e;
+  cursor: pointer;
+  width:89px;
+  height: 28px;
+}
+
+#fileSelect:hover, #fileSelect2:hover {
+  background: -webkit-linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+  background: -webkit-linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+  background: -moz-linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+  background: -o-linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+  background: -ms-linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+  background: linear-gradient(top, #E0F5EC, #8CBD2A 70%, #A6D545);
+}
+
+#menu { 
+	  padding:0; 
+	  margin-left: 13%;
+	  } 
+	
+#menu ul 
+	{
+    text-align:center;
+    list-style-type: none;
+	margin-left:10%;
+	width:100%;
+	display:inline-block!important;
+	  -webkit-margin-before: 0!important;
+  -webkit-margin-after: 0!important;
+  -webkit-margin-start: 0!important;
+  -webkit-margin-end: 0!important;
+  -webkit-padding-start: 0!important;
+    }
+	
+	#menu a 
+	{
+    float: left;
+    width: 8em;
+    text-decoration: none;
+    color: white;
+    padding: 0.2em 0.6em;
+    border-right: 1px solid white;
+   }
+
+	#menu li 
+	{
+    display: inline-block;
+	width: 112px;
+    }

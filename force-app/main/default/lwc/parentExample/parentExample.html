@@ -1,0 +1,28 @@
+<template>
+    <!--These childExample and parentExample are the demos of Getter and Setter -->
+    <lightning-card>
+        <div class="slds-p-top_large">
+            <c-child-example class="slds-text-heading_medium" 
+            item-name="yuvan" first-name="fuck"></c-child-example>
+        </div>
+
+        <div class="slds-p-top_large">
+            <c-child-example class="slds-text-heading_medium" 
+            item-name="kasera" first-name="Off"></c-child-example>
+        </div>
+    </lightning-card>
+    <h1 class="first">
+        To Do List
+    </h1>
+    <h1 class="second">
+        One more Heading Tag
+    </h1>
+    <h1>
+       Again With rosybrown colour Heading Tag
+    </h1>
+    <!--Now as we have called this child component 3 times with child1, child 2 and child 3 this all three 
+    values will go to slot in childExample component-->
+    <c-child-example>child 1</c-child-example>
+    <c-child-example>child 2</c-child-example>
+    <c-child-example class="active">child 3</c-child-example>
+</template>

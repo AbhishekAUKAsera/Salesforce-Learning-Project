@@ -1,32 +1,21 @@
-/**
-     * @description Handler class for Lead Conversion Process on Lead records.
-     */
-public with sharing class LeadHandler {
-    
-    /**
-     * @description Convert all the Lead records whose status is closed converted and they are not yet converted one .
-     * Uses user mode so that
-     * CRUD and field-level security are enforced
-     * @param lstLeads List of Lead records to be converted
-     */
-    public static void afterUpdate(List<Lead> lstLeads){
-         
-        LeadStatus lStatus = [SELECT Id, MasterLabel, IsConverted FROM LeadStatus WHERE IsConverted = true WITH USER_MODE LIMIT 1];
-
-        List<Database.LeadConvert> lstLeadsToConvert = new List<Database.LeadConvert>();
-
-        for(Lead ld : lstLeads){
-            if(ld.status == 'Closed-Converted' && ld.IsConverted == false){
-                Database.LeadConvert lc = new Database.LeadConvert();
-                lc.setLeadId(ld.Id);
-                lc.setDoNotCreateOpportunity(ld.Do_Not_Create_Opportunity__c);
-                lc.setSendNotificationEmail(true);
-                lc.setConvertedStatus(lStatus.MasterLabel);
-                lstLeadsToConvert.add(lc);
+public class LeadHandler {
+    public static void AfterUpdate(List<Lead> lstLeads){
+        LeadStatus Lstatus = [SELECT Id, MasterLabel, IsConverted FROM LeadStatus WHERE IsConverted=true LIMIT 1];
+        //List to hold the Lead Records to Convert
+        List<Database.LeadConvert> lstleadsToConvert = new List<Database.LeadConvert>();
+        for(Lead ld :lstLeads){
+            if(ld.Status == 'Closed-Converted' && ld.IsConverted == false){
+                Database.LeadConvert lConvert = new Database.LeadConvert();
+                lConvert.setLeadId(ld.Id);
+                lConvert.SetSendNotificationEmail(true);
+                lConvert.SetDoNotCreateOpportunity(False);
+                lConvert.SetConvertedStatus(Lstatus.MasterLabel);
+                
+                lstleadsToConvert.add(lConvert);
             }
         }
-        if(!lstLeadsToConvert.isEmpty()){
-            List<Database.LeadConvertResult> lcr = Database.convertLead(lstLeadsToConvert, true);
+        if(!lstleadsToConvert.isEmpty()){
+            Database.LeadConvertResult [] Results = Database.ConvertLead(lstleadsToConvert);
         }
     }
 }

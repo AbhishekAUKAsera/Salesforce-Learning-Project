@@ -1,0 +1,7 @@
+<design:component label="List Component">
+    <design:attribute name="strSobjectName" label="Select List Object" 
+                      description="Name of the SObject for List Component" 
+                      datasource="apex://ListSObjects"/>
+    <design:attribute name="strFieldSet" label="Select Fieldset API Name" 
+                      description="API Name of the Fieldset of the Sobject"/>
+</design:component>

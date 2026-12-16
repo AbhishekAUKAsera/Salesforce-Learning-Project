@@ -1,0 +1,10 @@
+<template>
+    <lightning-card>
+        <div class="contactCard">
+            <slot name="heading"></slot><br/>
+            <p>Contact Info: <br/><slot name='contactInfo'></slot></p><br/>
+            <slot></slot> <br/>
+            <slot name="componentName"></slot>
+        </div>
+    </lightning-card>
+</template>

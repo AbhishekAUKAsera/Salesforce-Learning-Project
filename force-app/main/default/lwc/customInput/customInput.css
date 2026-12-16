@@ -1,0 +1,14 @@
+label{
+    font-size:16px;
+}
+input{
+    padding:0.25rem, 0.5rem; /*1rem = 16px;*/
+    font-size: 16px;
+}
+.custom-input{
+    border-radius : 15px; /* Custom border radius for the input field */
+    border : 2px solid #d25400;/* Custom blue border color */
+}
+.slds-m-bottom_medium{
+    margin-bottom : 1rem; /* Add margin below the input field */
+}

@@ -1,0 +1,8 @@
+<aura:component>
+    <aura:attribute name="greeting" type="String" default="Lightning Component"></aura:attribute>
+    <h1>I am From LWC</h1>
+    {!v.greeting}
+    <c:contactListDemo />
+    <!-- <c:paginator onnext="{!c.nextHandler}" onprevious="{!c.previousHandler}"/>  -->
+
+</aura:component>

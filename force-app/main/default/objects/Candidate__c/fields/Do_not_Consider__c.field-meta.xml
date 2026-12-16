@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Do_not_Consider__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If set to True, it means that this candidate should not be considered for further processes.</description>
+    <inlineHelpText>If set to True, it means that this candidate should not be considered for further processes.</inlineHelpText>
+    <label>Do not Consider</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

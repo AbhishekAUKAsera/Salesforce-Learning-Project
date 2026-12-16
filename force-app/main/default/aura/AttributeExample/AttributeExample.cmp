@@ -1,0 +1,24 @@
+<aura:component >
+    <aura:attribute name="whom" type="String" default="SFDCPanther" access="Public"/>
+    <aura:attribute name="Age" type="Integer" default="26" access="Private"/>
+    <aura:attribute name="Colour" type="String[]" default="['red', 'blue', 'Yellow']" access="Private"/>
+    <aura:attribute name="ColourList" type="List" default="['violet', 'indigo', 'green']" access="Private"/>
+    <aura:attribute name="ColourSet" type="Set" default="['black', 'pink', 'purple']" access="Private"/>
+    <aura:attribute name="ContactObj" type="Contact" access="Public"/>
+    
+    <!--We can't display the List directly we have to use indexing with it.. -->
+    {!v.whom}<br/>
+    {!v.Age}<br/>
+    {!v.Colour[0]}<br/>
+    Welcome {!v.whom} to our new Showroom at age of {!v.Age} having {!v.Colour[0]} car.<br/>
+    {!v.ColourList[2]}{!v.ColourList[3]}<br/>
+    {!v.ColourSet[2]}{!v.ColourSet[3]}<br/>
+    <div class="slds-var-p-around_small">
+    	<lightning:button value="Component Methods" label="Component Methods" onclick="{!c.doClick}"/>
+    </div>
+    
+    <!--
+    Public string whom = 'SFDCPanther';
+    -->
+    <lightning:input aura:id="testInput" label="Enter Age"/>
+</aura:component>

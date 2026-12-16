@@ -1,0 +1,34 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_large">
+            <h3 class="slds-text-heading_medium"><lightning-icon icon-name="custom:custom109" size="small"></lightning-icon> <strong style="color:#270086; font-size:13px; margin-right:5px;">  How to get the selected RecordId on click button in LWC </strong></h3>
+            <br/>
+           
+            <table class="tblColPad" border="1" cellpadding="5" cellspacing="5" style="border-collapse:collapse;">
+                <tr>
+                    <th>Name</th>
+                    <th>Industry</th>
+                    <th>Website</th>
+                    <th>Type</th>
+                    <th>Get Record Id</th>
+                </tr>
+                <template for:each={accounts.data} for:item="acc">
+                    <tr key={acc.Id}>
+                        <td>{acc.Name}</td>
+                        <td>{acc.Industry}</td>
+                        <td>{acc.Website}</td>
+                        <td>{acc.Type}</td>
+                        <td><lightning-button label="Get Record Id" variant="brand" onclick={handleClick} value={acc.Id}></lightning-button></td>
+                    </tr>
+                </template>
+                <template if:true={accounts.error}>
+                    Error in processing the data
+                </template>
+             
+                <tr>
+                    <td colspan="5" style="text-align: center; font-size:17px;"><span style="font-weight:bold;">Selected Record Id → </span> <strong style="color:#ff0000;">{recordIdVal}</strong></td>        
+                </tr>
+            </table>
+        </div>
+    </lightning-card>
+</template>

@@ -1,7 +1,7 @@
 public class StudentDetails {
-	public integer studentId;
-    public string studentName, address;
-    public decimal feeAmount;
-    public Date birthDate;
+	public integer studentCode, age;
+    public String studentName, studentClass, address;
+    public Decimal feeAmount;
+    public Date joiningDate, birthDate;
     public Boolean isActive;
 }

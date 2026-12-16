@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Employee Details">
+        <ul>
+            <template for:each={empDetails} for:item="emp">
+                <li key={emp.empName} style="padding:10px">
+                    <c-employee-Detail emp-detail={emp}></c-employee-Detail>
+                </li>
+            </template>
+        </ul>
+
+    </lightning-card>
+
+</template>

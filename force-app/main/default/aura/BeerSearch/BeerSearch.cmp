@@ -1,0 +1,9 @@
+<aura:component >
+    <!--Registering the SearchEvent. and pass the value to parent component BeerExplorer.. -->
+    <aura:registerEvent name="BeerEvent" type="c:SearchEvent"/> 
+    <div class="slds-p-around_small">
+        <lightning:input name="inline-search-input" label="Beer Search" type="search" variant="label-hidden" 
+                         aura:id="SearchInput" onclick="{!c.doSearch}"/>
+    </div>
+    
+</aura:component>

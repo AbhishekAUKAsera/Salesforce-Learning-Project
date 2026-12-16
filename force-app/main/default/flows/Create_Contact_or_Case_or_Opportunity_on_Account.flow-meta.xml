@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <choices>
+        <name>Case</name>
+        <choiceText>Case</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Case</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Contact</name>
+        <choiceText>Contact</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Contact</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Opportunity</name>
+        <choiceText>Opportunity</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Opportunity</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Check_Object_Selection</name>
+        <label>Check Object Selection</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IsContact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_an_Object</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Contact</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Related_Contact</targetReference>
+            </connector>
+            <label>IsContact?</label>
+        </rules>
+        <rules>
+            <name>IsCase</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_an_Object</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Case</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Related_Cases</targetReference>
+            </connector>
+            <label>IsCase?</label>
+        </rules>
+        <rules>
+            <name>IsOpp</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Select_an_Object</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Opportunity</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Related_Opportunity</targetReference>
+            </connector>
+            <label>IsOpp?</label>
+        </rules>
+    </decisions>
+    <description>11 | Screen Flow Scenario - Sub Flow Element | Create Contact or Case or Opportunity on Account</description>
+    <environments>Default</environments>
+    <interviewLabel>Create Contact or Case or Opportunity on Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Create case or contact or opp through subflow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Object_Selection</name>
+        <label>Object Selection</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Check_Object_Selection</targetReference>
+        </connector>
+        <fields>
+            <name>Select_an_Object</name>
+            <choiceReferences>Contact</choiceReferences>
+            <choiceReferences>Case</choiceReferences>
+            <choiceReferences>Opportunity</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select an Object</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Object_Selection</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <subflows>
+        <description>11 | Screen Flow Scenario - Sub Flow Element | Create Contact or Case or Opportunity on Account</description>
+        <name>Create_Related_Cases</name>
+        <label>Create Related Cases</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Create_Case_on_Account</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <description>11 | Screen Flow Scenario - Sub Flow Element | Create Contact or Case or Opportunity on Account</description>
+        <name>Create_Related_Contact</name>
+        <label>Create Related Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Create_Related_Contact_on_Account</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <description>Create Opportunity Related to the Account
+https://www.youtube.com/watch?v=JIz3RVwi_aU&amp;list=PL-gW8Fj5TGrphIyWpzdhsU9UK8Ah3G2s1&amp;index=11
+
+11 | Screen Flow Scenario - Sub Flow Element | Create Contact or Case or Opportunity on Account</description>
+        <name>Create_Related_Opportunity</name>
+        <label>Create Related Opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Create_Opportunity_Record</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,21 @@
+<template>
+  <template if:true={isLoading}>
+    <lightning-spinner
+      alternative-text="Loading Accounts"
+      size="Medium"
+    ></lightning-spinner>
+  </template>
+  <template if:false={isLoading}>
+    <template if:true={accounts.length}>
+      <lightning-datatable key-field="Id" data={accounts} columns={columns}>
+      </lightning-datatable>
+    </template>
+    <template if:false={accounts.length}>
+      <lightning-button
+        label="Load Accounts"
+        onclick={handleLoad}
+        variant="Brand"
+      ></lightning-button>
+    </template>
+  </template>
+</template>

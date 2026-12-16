@@ -1,0 +1,4 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global">
+    <lightning:workspaceAPI aura:id="workspace" />
+    <lightning:button label="Open Tab with Subtab" onclick="{! c.openTabWithSubtab }" />
+ </aura:component>

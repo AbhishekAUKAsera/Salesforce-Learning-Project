@@ -1,12 +1,9 @@
 import { LightningElement, api} from 'lwc';
 
 export default class ChildComponent extends LightningElement {
+    @api itemName = 'child Salesforce Noob';
 
-    @api receivedMessage;
-    sendData(){
-        const event = new CustomEvent('message', {
-            detail : {text : 'Hello from child!'}
-        });
-        this.dispatchEvent(event);
+    @api handleChangeValue(){
+        this.itemName = 'The Copyblogger blog is a part of the Copyblogger company\'s website focused on providing learning resources and services related to content marketing.';
     }
 }

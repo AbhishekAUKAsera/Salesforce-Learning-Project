@@ -1,0 +1,18 @@
+<apex:page controller="AgentListController" sidebar="false" action="{!LoadDataExcel}" contentType="application/vnd.ms-excel#Agentlist.xls">
+ <table style="width:100%;border:19px solid;">
+  <tr style="text-align:center;border:1px solid;">
+   <th>Name</th>
+   <th>Rating</th>
+   <th>Industry</th>   
+  </tr>
+  
+  <apex:repeat value="{!datalist}" var="acc">
+   <tr style="text-align:center; border:18px solid;">
+    <td>{!acc.Name}</td>
+    <td>{!acc.Rating}</td>
+    <td>{!acc.Industry}</td>
+   </tr>
+  </apex:repeat>
+ </table>
+  
+</apex:page>

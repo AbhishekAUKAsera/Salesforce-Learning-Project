@@ -1,0 +1,22 @@
+<template>
+    <lightning-combobox
+            name="progress"
+            label="Status"
+            value={value}
+            placeholder="Select Progress"
+            options={options}
+            onchange={handleKeyChange} ></lightning-combobox>
+    
+    <lightning-input label="Search Contact" value={value} onchange={handleKeyChange}></lightning-input>
+
+    <lightning-button label="FIND CONTACTS" onclick={handleSearch} ></lightning-button>
+    <lightning-card title="ApexImperativeMethod" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <template if:true={contacts}>
+                <template for:each={contacts} for:item="contact">
+                    <p key={contact.Id}>{contact.Name}</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

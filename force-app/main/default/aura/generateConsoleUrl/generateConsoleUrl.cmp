@@ -1,0 +1,4 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+    <lightning:workspaceAPI aura:id="workspaceAPI" />
+    <lightning:button label="Get Console URL" onclick="{! c.generateConsoleUrl }" />
+</aura:component>

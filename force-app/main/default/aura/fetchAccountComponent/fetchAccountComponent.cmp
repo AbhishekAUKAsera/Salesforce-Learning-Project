@@ -1,0 +1,9 @@
+<aura:component controller="AccountHelper" >
+    <aura:Attribute name="AccountObj" type="Account[]"/>
+    <lightning:button label="FetchAccounts" onclick="{!c.getAccounts}"/>
+
+    <aura:iteration var="acc" items="{!v.AccountObj}">
+        <h1> ACC IS : {!acc.Name}</h1>
+    </aura:iteration>
+
+</aura:component>

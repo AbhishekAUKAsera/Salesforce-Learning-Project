@@ -1,0 +1,28 @@
+<aura:component controller="VehicleListController">
+    <aura:attribute name="Books" type="Book__c[]"/><!--List Of Vehicles-->
+    <aura:handler name="init" value="{!this}" action="{!c.getBook}" /><!--Client-side Controller-->
+    <table class="slds-table slds-table--bordered slds-max-medium-table--stacked-horizontal"><!--Table must be responsive-->
+        <thead>
+            <tr class="slds-text-heading--label ">
+                <th class="" scope="col">Book Name</th>
+                <th class="slds-is-sortable" scope="col">Book Price</th>
+                <th class="slds-is-sortable" scope="col">Author</th>
+                <th class="slds-is-sortable" scope="col">Created By Id</th>
+                <th class="slds-is-sortable" scope="col">Owner Name</th>                
+            </tr>  
+        </thead>
+        <tbody>
+            <aura:iteration items="{!v.Books}" var="bk">
+                <tr class="slds-hint-parent">
+                    <td class="" data-label="Book Name" >
+                        <a href="{! '#/sObject/' + bk.Id + '/view'}">{!bk.Name}</a>
+                    </td>
+                    <td data-label="Book Price" style="padding-left:0;"><ui:outputNumber value="{!bk.Price__c}" /></td>
+                    <td data-label="Author" style="padding-left:0;">{!bk.Author__r.Name}</td>
+                    <td data-label="Created By Id" style="padding-left:0;">{!bk.CreatedById}</td>
+                    <td data-label="Owner Name CreatedBy.Name" style="padding-left:0;">{!bk.CreatedBy.Name}</td>                
+                </tr>
+            </aura:iteration>
+        </tbody>
+    </table>
+</aura:component>

@@ -1,16 +1,18 @@
 <template>
-    <lightning-card title="Fetch Example" icon-name="custom:custom63">
-        <div class="slds-m-around_medium">
-            <template if:true={data}>
-                <ul>
-                    <template for:each={data} for:item="post">
-                        <li key={post.id}>{post.title}</li>
-                    </template>
-                </ul>
-            </template>
-            <template if:true={error}>
-                <p class="slds-text-color_error">{error}</p>
-            </template>
-        </div>
-    </lightning-card>
+  <lightning-card title="Fetch Example" icon-name="custom:custom63">
+    <div class="slds-m-around_medium">
+      <!--Display the fetched data if available-->
+      <template if:true={data}>
+        <ul>
+          <template for:each={data} for:item="post">
+            <li key={post.id}>{post.title}</li>
+          </template>
+        </ul>
+      </template>
+      <!--Display an error message if an error occurs-->
+      <template if:true={error}>
+        <p class="slds-text-color_error">Error: {error}</p>
+      </template>
+    </div>
+  </lightning-card>
 </template>

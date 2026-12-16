@@ -1,0 +1,16 @@
+<aura:component implements="force:appHostable,lightning:isUrlAddressable" Controller="BeerSearchAuraService">
+    <!--Handling the Event in Parent Component.. -->
+    <!--Name of Register event from BeerSearch.cmp -->
+    <aura:handler name="BeerEvent" event="c:SearchEvent" action="{!c.handleCompEvent}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.handleCompEvent}"/>
+    <aura:attribute name="BeerList" type="object"/>
+    <div>
+        <c:HeaderComponent Tagline="Beer Explorer" Message="Search and get Your Beer"/>
+    </div> 
+    <div>
+        <c:BeerSearch/>
+    </div>
+    <div>
+        <c:BeerListComponent RecordList = "{!v.BeerList}"/> <!--this will display the list of Beers.. -->
+    </div>
+</aura:component>

@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="searchRecords">
+        <div class="c-container">
+            <lightning-layout horizontal-align="space">
+                <lightning-layout-item flexibility="auto" padding="around-small" size="5">
+                    <lightning-input type="text" name="accName" label="Account Name" placeholder="type here..." value={accName} onchange={handleAccName}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small" size="5">
+                    <template if:true={industryValues.data}>
+                        <lightning-combobox name="Industry" label="Industry" value={industryValue} placeholder="Select industry"
+                            options={industryValues.data.values} onchange={handleChange}>
+                        </lightning-combobox>
+                    </template>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small" size="2">
+                    <div style="height: 20px;"></div>
+                    <lightning-button variant="brand" label="Search Records" title="search Records" onclick={handleSearchRecs} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+
+    </lightning-card>
+    
+</template>

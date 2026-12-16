@@ -1,57 +1,79 @@
-/**
- * ContactController.cls
- * 
- * Apex controller providing server-side data to the contactCard LWC.
- * Methods annotated with @AuraEnabled(cacheable=true) can be used
- * with the Lightning Data Service wire adapters.
- */
 public with sharing class ContactController {
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> getContacts(String accId) {
+    try {
+      List<Contact> contactList = [
+        SELECT Id, AccountId, FirstName, LastName
+        FROM CONTACT
+        WHERE AccountId = :accId
+        WITH SECURITY_ENFORCED
+      ];
+      return contactList;
+    } catch (Exception e) {
+      throw new AuraHandledException(e.getMessage());
+    }
+  }
 
-    /**
-     * getContacts - returns a list of contacts.
-     * cacheable=true enables client-side caching via LDS.
-     */
-    @AuraEnabled(cacheable=true)
-    public static List<ContactWrapper> getContacts() {
-        List<Contact> contacts = [
-            SELECT Id, Name, Email, Phone, Account.Name
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> fetchContact() {
+    try {
+      List<Contact> ContactList = new List<Contact>();
+      ContactList = [
+        SELECT id, Name, Phone, Picture__c, Email, LeadSource, AccountId
+        FROM Contact
+        ORDER BY Name ASC
+        LIMIT 10
+      ];
+      return ContactList;
+    } catch (Exception e) {
+      throw new AuraHandledException(e.getMessage());
+    }
+  }
+  /*@AuraEnabled(cacheable=true)
+    public static List<sobject> getContactList(String name)
+    {
+        String key = '%' + name + '%';
+        String query = 'Select id, Name, email, phone from Contact where Name like : key';
+        return Database.query(query);
+    }*/
+
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> getContactList() {
+    return [
+      SELECT Id, FirstName, LastName, Title, Phone, Email
+      FROM Contact
+      WHERE Email != NULL AND Phone != NULL
+      ORDER BY CreatedDate
+      LIMIT 20
+    ];
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static List<sobject> getAccountList(String name) {
+    String key = '%' + name + '%';
+    String query = 'Select Id, Name, Industry, Phone from Account where name like : key';
+    return Database.query(query);
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> getRelatedContactsByFilter(
+    Id accountId,
+    String key
+  ) {
+    String query =
+      'select Id,Name, Phone, Email from Contact where AccountId=:accountId and Name like \'%' +
+      key +
+      '%\'';
+    return Database.query(query);
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> getRecentContacts() {
+    return [
+            SELECT Id, Name, CreatedDate
             FROM Contact
-            WHERE IsDeleted = false
-            ORDER BY Name
-            LIMIT 50
+            ORDER BY CreatedDate DESC
+            LIMIT 10
         ];
-
-        List<ContactWrapper> result = new List<ContactWrapper>();
-        for (Contact c : contacts) {
-            result.add(new ContactWrapper(
-                String.valueOf(c.Id),
-                c.Name,
-                c.Email,
-                c.Phone,
-                c.Account != null ? c.Account.Name : ''
-            ));
-        }
-        return result;
-    }
-
-    /**
-     * ContactWrapper - serializable wrapper exposing contact fields
-     * in camelCase to match the LWC datatable fieldName values.
-     */
-    public class ContactWrapper {
-        @AuraEnabled public String id;
-        @AuraEnabled public String name;
-        @AuraEnabled public String email;
-        @AuraEnabled public String phone;
-        @AuraEnabled public String account;
-
-        public ContactWrapper(String id, String name, String email,
-                              String phone, String account) {
-            this.id = id;
-            this.name = name;
-            this.email = email;
-            this.phone = phone;
-            this.account = account;
-        }
-    }
+  }
 }

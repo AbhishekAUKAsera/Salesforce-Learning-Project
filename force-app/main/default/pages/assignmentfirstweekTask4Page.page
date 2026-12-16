@@ -1,0 +1,15 @@
+<apex:page Controller="assignmentfirstweekTask4Controller">
+ <apex:form >
+  <apex:selectList multiselect="false" size="1" value="{!Selectedval}">
+  </apex:selectList>
+  <apex:outputPanel id="frontTable">
+   <table border="1">
+    <tr>
+     <th>Mentor Name</th>
+     <th colspan="2">Designation</th>
+    </tr>
+   </table>
+  </apex:outputPanel>
+ </apex:form>
+  
+</apex:page>

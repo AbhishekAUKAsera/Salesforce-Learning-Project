@@ -1,0 +1,8 @@
+<template>
+    <div class="slds-m-around_medium">
+        <!--mode = edit, view, readonly-->
+        <lightning-record-form object-api-name="Account" 
+        layout-type="full" columns="2" onerror={handleError} onsuccess={handleSuccess}
+        onsubmit={handleSubmit} mode="edit"></lightning-record-form>
+    </div>
+</template>

@@ -1,0 +1,4 @@
+<!--<aura:tokens extends="c:backgroundColorTokens"> -->
+<aura:tokens >
+	<aura:token name="myTextColor" value="yellow"/>
+</aura:tokens>

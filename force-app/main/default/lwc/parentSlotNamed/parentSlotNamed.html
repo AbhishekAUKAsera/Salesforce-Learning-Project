@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Named slots">
+        <div class="slds-p-around_X-small">
+            <div class="flex-container" style="display:flex;">
+                <c-child-slot-named>
+                    <h2 slot="heading" class="slds-text--heading_medium"> JOHN WILLIAMS</h2>
+                    <p slot="contactInfo">Email: johnwilliams@gmail.com</p>
+                    <p>This is a slot Without Name For John Williams</p>
+                    <p slot="componentName" class="slds-align_absolute-center">
+                        <strong>John Williams</strong>
+                    </p>
+                </c-child-slot-named>
+
+                <c-child-slot-named>
+                    <h2 slot="heading" class="slds-text-heading_medium">Orlando Bloom</h2>
+                    <p slot="contactInfo"> Email: OrlandoBloom@ob.com</p>
+                    <p>This is the Slot Without Name for Orlando Bloom</p>
+                    <p slot="componentName" class="slds-align_absolute-center">
+                        <strong>Orlando Bloom</strong>
+                    </p>
+                </c-child-slot-named>
+            </div>
+        </div>
+    </lightning-card>
+</template>

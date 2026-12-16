@@ -1,0 +1,41 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" 
+                controller="AttributeTypes">
+    
+    <aura:attribute name="daty" type="Date" default="2021-09-6"/>
+    <aura:attribute name="truthy" default="true" type="Boolean"/>
+    <aura:attribute name="ColoursList" type="List" default="['Black', 'Blue', 'Pink', 'Orange', 'Yellow']"/>
+    <aura:attribute name="MapVar" type="List"/>    
+    <aura:attribute name="favoriteColors" type="String[]" default="['red','green','blue','cyan','yellow','magenta']"/>
+    
+   <!-- <aura:iteration items="{!v.favoriteColors}" var="s">
+        <h1 class="skyblue">{!s}</h1> <br/>
+    </aura:iteration>  -->
+    
+   <!--  <div class="slds-p-around_large">
+       <h1>{!v.daty}</h1> 
+        <h1  class="h1">I am in Lightning Component</h1>
+        <p class="red" style="background-color:red;color:white;">i am inside Paragraph</p>
+        <div class="Green">I am inside Div Tag</div>
+        <span class="blue">i am inside span tag</span>
+    </div>-->
+    
+   <!-- <aura:if isTrue="{!v.truthy}">
+       <h1>Abhi Attribute ki Value True Assign Hai.</h1> 
+        <aura:set attribute="else">
+           <h1> Abhi Attribute ki Value False Assign Hai.</h1>
+        </aura:set>
+    </aura:if>
+    <br/>
+    
+     <aura:iteration items="{!v.ColoursList}" var="item">
+        <h1 style="color:red">{!item}<br/></h1> 
+    </aura:iteration>
+    <br/>-->
+    
+    <aura:iteration items="{!v.MapVar}" var="map">
+        KEY: {!map.key} and VALUE: {!map.value}<br/>
+    </aura:iteration>
+    
+    <lightning:button label="CreateMap" onclick="{!c.doCreateMap}"/> 
+    <!--<lightning:button label="Update" onclick="{!c.getString}"/>-->
+</aura:component>

@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Call Next Chunk" icon-name="utility:connected_apps">
+        <div class="slds-m-around_medium">
+            <lightning-button label="Next Result set" onclick={callNextChunkFromCursor}></lightning-button>
+            <p class="slds-m-top_medium">current cursor position : {cursorWrapper.position}</p>
+            <p class="slds-m-top_medium">cursor chunk size: {cursorWrapper.batchSize}</p>
+            <p class="slds-m-top_medium">cursor results</p>
+            <template lwc:if={cursorWrapper.records} for:each={cursorWrapper.records} for:item="contact">
+                <p key={contact.Id}>{contact.Name}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

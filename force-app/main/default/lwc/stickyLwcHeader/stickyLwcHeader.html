@@ -1,0 +1,82 @@
+<template>
+    <div class="top-container">
+        <h1>Scroll Down</h1>
+        <p>Scroll down to see the sticky effect.</p>
+    </div>
+    <div class="header myStickyHeader sticky" id="myHeader" style={stickyMargin}>
+        <div class="slds-page-header slds-page-header_record-home">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-account">
+                                <lightning-icon icon-name="standard:account" alternative-text="Account" title="Account">
+                                </lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>Opportunity</span>
+                                        <span class="slds-page-header__title slds-truncate"
+                                            title="Acme - 1,200 Widgets">Acme - 1,200 Widgets</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <ul class="slds-button-group-list">
+                                <li>
+                                    <button class="slds-button slds-button_neutral">Edit</button>
+                                </li>
+                                <li>
+                                    <button class="slds-button slds-button_neutral">Delete</button>
+                                </li>
+                                <li>
+                                    <button class="slds-button slds-button_neutral">Clone</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__row slds-page-header__row_gutters">
+                <div class="slds-page-header__col-details">
+                    <ul class="slds-page-header__detail-row" style="padding: 10px;">
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Field 1">Field 1</div>
+                            <div class="slds-truncate"
+                                title="Description that demonstrates truncation with a long text field.">
+                                Description that demonstrates truncation with a long text field.</div>
+                        </li>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Field 2">Field 2</div>
+                            <div class="slds-truncate" title="Hyperlink">
+                                <a href="#">Hyperlink</a>
+                            </div>
+                        </li>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Field 3">Field 3</div>
+                            <div class="slds-truncate" title="Description (2-line truncation—must use JS to truncate).">
+                                Description
+                                (2-line truncati...</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style={contentPadding}>
+        <lightning-card title="">
+            <lightning-record-form record-id="0015g00000VfPqNAAV" object-api-name="Account" layout-type="Full"
+                mode="view">
+            </lightning-record-form>
+        </lightning-card>
+    </div>
+</template>

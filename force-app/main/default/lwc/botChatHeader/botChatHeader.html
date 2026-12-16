@@ -1,0 +1,20 @@
+<template>    
+    <h2 aria-live="polite">
+        {text}
+        <template if:true={isLiveChatButtonDisplay}>
+            <button onclick={handleClick} aria-live="off">
+                <lightning-icon icon-name="standard:messaging_user"   
+                        alternative-text="Live Chat!" 
+                        class="slds-m-left_xx-small" title="Live Chat!">
+                </lightning-icon>
+            </button>
+        </template>
+    </h2> 
+
+    <button onclick={minimize} aria-live="off">
+        <lightning-icon icon-name="utility:minimize_window"></lightning-icon>
+    </button>
+    <button onclick={close} aria-live="off">
+        <lightning-icon icon-name="utility:close"></lightning-icon>
+    </button>
+</template>

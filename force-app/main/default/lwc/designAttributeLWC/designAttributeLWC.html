@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title={strTitle} icon-name="custom:custom14">
+        <div>
+            <p class="ColorClass">  Hello , {firstName} </p>
+        </div>
+        <div>
+            <template if:true={showImage}>
+                <img src={imgUrl} width="400" height="400"/>
+            </template>
+        </div>
+    </lightning-card>
+</template>

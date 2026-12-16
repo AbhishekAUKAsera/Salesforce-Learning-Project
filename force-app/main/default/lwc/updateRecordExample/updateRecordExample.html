@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Update Record Example" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+
+            <template if:true={account.data}>
+
+                <lightning-input label="Account Name" value={name} data-field="Name" onchange={handleChange}
+                    class="slds-m-bottom_x-small" required></lightning-input>
+
+                <lightning-input label="Phone" type="phone" value={phone} data-field="Phone" onchange={handleChange}
+                class="slds-m-bottom_x-small" required></lightning-input>
+
+                <lightning-input label="Website" type="url" value={website} data-field="Website" onchange={handleChange}
+                    class="slds-m-bottom_x-small" required></lightning-input>
+
+                <lightning-button label="Update Account" variant="brand" onclick={updateAccount} disabled={disabled}>
+                </lightning-button>
+            </template>
+
+            <template if:true={account.error}>
+                Error loading account.
+            </template>
+
+            {data}
+            
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,30 @@
+<apex:page showHeader="false" lightningStylesheets="true">
+    <html>
+        <head>
+            <apex:includeLightning />
+        </head>
+        <body class="slds-scope">
+            <div id="flowContainer" />
+         <script>
+            var statusChange = function (event) {
+               if(event.getParam("status") === "FINISHED") {
+                  var outputVariables = event.getParam("outputVariables");
+                  var key;
+                  for(key in outputVariables) {
+                     if(outputVariables[key].name === "myOutput") {
+                     }
+                  }
+               }
+            };
+            $Lightning.use("c:LightningSurveyApp", function() {
+               $Lightning.createComponent("lightning:flow", {"onstatuschange":statusChange},
+                  "flowContainer",
+                  function (component) {
+                     component.startFlow("Survey", );
+                  }
+               );
+            });
+         </script>
+      </body>
+   </html>
+</apex:page>

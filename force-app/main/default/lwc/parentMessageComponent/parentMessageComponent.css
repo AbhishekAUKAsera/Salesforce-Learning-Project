@@ -1,0 +1,21 @@
+h1{
+        font-size : xx-large;
+        background : black;
+        color : red;
+    }
+    .first{
+        font-size : xx-large;
+        background : purple;
+        color : skyblue;
+    }
+    .second{
+        font-size : xx-large;
+        background : green;
+        color : black;
+    }
+    /* if you want to apply styling for child from parent then go with this way*/
+/*
+    c-child-message-component{
+        display:block;
+        background:yellow;
+    }*/

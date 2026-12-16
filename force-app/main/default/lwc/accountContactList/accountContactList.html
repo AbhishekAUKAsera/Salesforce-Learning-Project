@@ -1,0 +1,23 @@
+<template>
+  <lightning-card title="Account with Contacts" icon-name="standard:account">
+    <template if:true={account}>
+        <div class="slds-box slds-box_xx-small">
+            <h3>{accountName}</h3>
+            <p><strong>Industry:</strong> {Industry}</p>
+        </div>
+        <!-- Display Contacts in a Table -->
+        <template if:true={contacts}>
+            <lightning-datatable
+                data={contacts}
+                columns={columns}
+                key-field="Id"
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </template>
+    </template>
+    <template if:true={error}>
+        <p class="slds-text-color_error">Error: {error.message}</p>
+    </template>
+    
+  </lightning-card>
+</template>

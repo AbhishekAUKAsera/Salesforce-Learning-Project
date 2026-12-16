@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Account Information" icon-name="standard:account">
+        <div class="slds-p-around_small">
+          <!-- <lightning-record-form record-id={recordId} object-api-name={objectApiName} layout-type="Compact" 
+            columns="2" mode="view" onsuccess={handleSuccess} fields={fields}>
+            </lightning-record-form> -->
+
+           <!-- <lightning-record-form record-id={recordId} object-api-name={objectApiName}  columns="2" mode="edit"
+             onsuccess={handleSuccess} fields={fields}>
+            </lightning-record-form>-->
+
+<!--*******If you want to create the record through Lightning-record-form dont provide the record-Id..********-->
+<!--if you want to display specific fields dont provide the layout-type and provide fields={fields}-->
+
+            <lightning-record-form object-api-name={objectApiName}  columns="2" mode="edit"
+             onsuccess={handleSuccess} layout-type="Full" fields={fields}>
+            </lightning-record-form>
+
+          <!--  <lightning-record-form object-api-name={objectApiName}  columns="2" mode="edit"
+             onsuccess={handleSuccess} fields={fields}>
+            </lightning-record-form> -->
+
+<!--in lightning record Edit form you need to provide the submit type button then it will save the record to the database.-->
+
+<lightning-record-edit-form object-api-name={objectApiName}>
+  <lightning-input-field field-name="Name"></lightning-input-field>
+  <lightning-input-field field-name="Industry"></lightning-input-field>
+  <lightning-input-field field-name="ParentId"></lightning-input-field>
+  <lightning-button type="submit" variant="brand" label="Edit Account"></lightning-button>
+</lightning-record-edit-form>
+           <!-- <lightning-record-edit-form record-id={recordId} object-api-name={objectApiName}>
+                <lightning-input-field field-name="Name"></lightning-input-field>
+                <lightning-input-field field-name="Industry"></lightning-input-field>
+                <lightning-input-field field-name="ParentId"></lightning-input-field>
+                <lightning-button type="submit" variant="brand" label="Edit Account"></lightning-button>
+            </lightning-record-edit-form> -->
+
+          <!-- <lightning-record-view-form record-id={recordId} object-api-name={objectApiName}>
+                <lightning-output-field field-name="Name"></lightning-output-field>
+                <lightning-output-field field-name="Industry"></lightning-output-field>
+            </lightning-record-view-form>-->
+
+        </div>
+
+    </lightning-card>
+    
+</template>

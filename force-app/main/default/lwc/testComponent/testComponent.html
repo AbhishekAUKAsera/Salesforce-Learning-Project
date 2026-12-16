@@ -1,0 +1,14 @@
+<template>
+    <template if:true={accObj.data}>
+        <lightning-datatable key-field="Id" 
+        data={accObj.data} 
+        columns={columns} 
+        onsave={saveHandleAction}
+        draft-values={fldsItemValues} 
+        hide-checkbox-column 
+        show-row-number-column>
+       </lightning-datatable>
+    </template>
+    <lightning-button label="Navigate" onclick={handleNavigateToAccountViewPage}
+    variant="brand"></lightning-button>
+</template>

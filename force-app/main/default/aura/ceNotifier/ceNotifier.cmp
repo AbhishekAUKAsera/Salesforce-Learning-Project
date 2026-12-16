@@ -1,0 +1,5 @@
+<aura:component>
+    <aura:registerEvent name="cmpEvent" type="c:compEvent"/>
+    <h1>SIMPLE COMPONENT EVENT SAMPLE</h1>
+    <p><lightning:button label="CLICK HERE TO FIRE THE COMPONENT" onclick="{!c.fireComponentEvent}"></lightning:button></p>
+</aura:component>

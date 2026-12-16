@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="CONDITION TEMPLATE IF:TRUE">
+        <div class="slds-p-around_small">
+            <lightning-combobox name="selectAccountName" label="Select Account to display:"
+            placeholder="Select Account" value={currentAccount} options={listValues}
+            onchange={accountChanged} ></lightning-combobox>
+
+            <br/>
+
+            <template for:each={lstAccounts} for:item="acc">
+                <c-card-cmp key={acc.Name} selected-account={currentAccount} account={acc}></c-card-cmp>
+            </template>
+        </div>
+    </lightning-card>
+</template>

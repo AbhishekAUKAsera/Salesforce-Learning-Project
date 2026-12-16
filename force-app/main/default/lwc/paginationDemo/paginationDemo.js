@@ -1,53 +1,41 @@
-import { LightningElement, track, wire} from 'lwc';
-import getContacts from '@salesforce/apex/ContactController.getContacts';
+import { LightningElement, wire } from 'lwc';
+import getContactList from '@salesforce/apex/DataController.getContactList'
+import getAccountList from '@salesforce/apex/DataController.getAccountList'
 export default class PaginationDemo extends LightningElement {
-    @track contacts = [];
-    @track paginatedData = [];
-    currentPage = 1;
-    pageSize = 10;
-    totalPages = 0;
+    totalContacts
+    visibleContacts
 
-    columns = [
-        {label : 'First Name', fieldName : 'FirstName'},
-        {label : 'Last Name', fieldName : 'LastName'},
-        {label : 'Email', fieldName : 'Email'}
-    ];
-
-    @wire(getContacts)
-    wiredContacts({error, data}){
-        if(data){
-            this.contacts = data;
-            this.totalPages = Math.ceil(data.length / this.pageSize);
-            this.updatePaginatedData();
+    totalAccounts
+    visibleAccounts
+    @wire(getContactList)
+    wiredContact({error, data}){
+        if(data){ 
+            this.totalContacts = data
+            console.log('Saare Contacts ' + JSON.stringify(this.totalContacts));
+        }
+        if(error){
+            console.error(error)
         }
     }
 
-    updatePaginatedData(){
-        const start = (this.currentPage - 1) * this.pageSize;
-        const end = start + this.pageSize;
-        this.paginatedData = this.contacts.slice(start, end);
-    }
-    
-    handlePrevious(){
-        if(this.currentPage > 1){
-            this.currentPage--;
-            this.updatePaginatedData();
+    @wire(getAccountList)
+    wiredaccount({error, data}){
+        if(data){ 
+            this.totalAccounts = data
+            console.log('Saare Account ' + JSON.stringify(this.totalAccounts));
+        }
+        if(error){
+            console.error(error)
         }
     }
 
-    handleNext(){
-        if(this.currentPage < this.totalPages){
-            this.currentPage++;
-            this.updatePaginatedData();
-        }
+    updateContactHandler(event){
+        console
+        this.visibleContacts=[...event.detail.records]
+        console.log('event.detail.records IN updateContactHandler ' + JSON.stringify(event.detail.records));
     }
-
-    get isPreviousDisabled(){
-       return this.currentPage === 1;
+    updateAccountHandler(event){
+        this.visibleAccounts=[...event.detail.records]
+        console.log('event.detail.records IN updateContactHandler ' + JSON.stringify(event.detail.records));
     }
-
-    get isNextDisabled(){
-       return this.currentPage === this.totalPages;
-    }
-
 }

@@ -1,0 +1,81 @@
+@media only screen and (min-width:992px) and (max-width:1054px)
+{
+#labelStyle
+{
+float: left;
+width: 18.6%; /*19.5 - Changed this on 15-06-2015 to solve issue on Warranty Claims Form page*/
+font-size: 10.6px;
+line-height: 12px;
+}
+
+.selectric
+{
+margin-left: 20.7%!important;
+}
+}
+
+@media only screen and (min-width:1920px) and (max-width:1920px)
+{
+.underline_text_Style2
+{
+top:25px;
+width: 100px;
+border: 1px solid red;
+}
+}
+
+@media only screen and (min-width:1055px) and (max-width:1280px)
+{
+#labelStyle
+{
+float: left;
+width: 19.5%;
+font-size: 12px;
+line-height: 12px;
+}
+
+.selectric
+{
+margin-left: 21%!important;
+}
+}
+
+@media only screen and (min-width:1281px) and (max-width:1366px)
+{
+#labelStyle
+{
+float: left;
+width: 19.5%;
+font-size: 12px;
+line-height: 12px;
+}
+
+.selectric
+{
+margin-left: 21.3%!important;
+}
+}
+
+@media only screen and (min-width:768px) and (max-width:991px)
+{
+#labelStyle {
+  float: left;
+  width: 19.5%;
+  font-size: 12px;
+  line-height: 13px;
+}
+
+.selectric
+{
+margin-left: 21.3%!important;
+}
+}
+
+@media only screen and (min-width:2549px) and (max-width:2565px)
+{
+.selectric
+{
+width:70.5%!important;
+margin-left:18.5%!important;
+}
+}

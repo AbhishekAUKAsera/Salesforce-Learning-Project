@@ -1,0 +1,14 @@
+<aura:component controller="ContactInsertClass" implements="flexipage:availableForAllPageTypes,force:hasRecordId">
+    <aura:attribute name="firstName" type="string"/>
+    <aura:attribute name="lastName" type="string"/>
+    <aura:attribute name="email" type="string"/>
+
+    <lightning:input label="Enter First Name" aura:id="contactField" value="{!v.firstName}"/>
+    <lightning:input label="Enter Last Name" messageWhenValueMissing="Last Name is required" aura:id="contactField" 
+    value="{!v.lastName}" required="true"/>
+    <lightning:input label="Enter Email" type="Email" aura:id="contactField" messageWhenTypeMismatch="Enter valid email" 
+    value="{!v.email}" />
+
+    <lightning:button label="Add contact" onclick="{!c.addContact}"/>
+
+</aura:component>

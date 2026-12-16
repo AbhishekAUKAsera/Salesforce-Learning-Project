@@ -1,0 +1,8 @@
+<aura:component >
+    <aura:attribute name="onclick" type="Aura.Action"/>
+    <aura:method name="child" action="{!c.handleChild}" access="public">
+        <aura:attribute name="param1" type="String"/>
+    </aura:method>
+    <!--Here below in onclick we are passing the attribute defined above name="onclick" -->
+    <lightning:button label="Pass The Action" value="Pass The Action" onclick="{!v.onclick}"/>
+</aura:component>

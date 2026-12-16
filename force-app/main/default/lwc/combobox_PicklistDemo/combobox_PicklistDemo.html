@@ -1,0 +1,72 @@
+<template>
+<lightning-card>
+    <lightning-layout horizontal-align="center" vertical-align="end">
+        <div class="slds-var-p-right_medium">
+            <lightning-layout-item size="4" padding="around-small">
+                <lightning-combobox name="Object_Names" label="All Object Names" value={value} placeholder="Select any object from Combobox" 
+                options={AllObjects} onchange={SelectingObject} ></lightning-combobox>  
+            </lightning-layout-item>
+        </div>
+        <div class="slds-var-p-right_medium">
+            <lightning-layout-item size="4" padding="around-small">
+                <lightning-combobox name="All_Picklist_Fields" label="All Picklist Fields" value={value} placeholder="Select any Picklist Field from Combobox" 
+                options={picklistFieldsListofMap} onchange={SelectedPickListFieldValues} ></lightning-combobox> 
+            </lightning-layout-item>    
+        </div>
+        <div class="slds-var-p-right_medium">
+            <lightning-layout-item size="4" padding="around-small">
+                <lightning-combobox name="Selected_Picklist_Fields_Values" label="Select the Picklist Fields" value={value} placeholder="Select any Picklist Field Value from Combobox" 
+                options={PicklistFieldValues} onchange={selectedPicklistSelectedValue}></lightning-combobox> 
+            </lightning-layout-item>
+        </div>
+    </lightning-layout>
+    <div class="slds-align_absolute-center" style="height:1rem">
+        <lightning-button label="Save" title="Save" onclick={SaveButtonFunctionality}></lightning-button> 
+    </div> 
+    <div class ="divScroll slds-var-m-top_small">
+    <div class="row">
+        <div class="column">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_col-bordered slds-table_striped">
+                <thead>
+                    <tr class="slds-text-title_caps">                  
+                        <th scope="col">
+                            <div title="Key">Reference Fields</div>
+                        </th>  
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={ReferenceFieldsListofMap} for:item="refelem">
+                        <tr key={refelem.label}>
+                            <th scope="col">
+                                <lightning-input type="checkbox" label={refelem.value} name={refelem.value} onchange={handleRefElementChange} ></lightning-input>
+                            </th> 
+                        </tr>
+                    </template>                
+                </tbody>
+            </table>
+        </div>
+        <div class="column">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_col-bordered slds-table_striped">
+                <thead>
+                    <tr class="slds-text-title_caps">                   
+                        <th scope="col">
+                            <div title="Key">NonReference Fields</div>
+                        </th>  
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={NonReferenceFieldsListofMap} for:item="nonrefelem">
+                        <tr key={nonrefelem.label}>
+                            <th scope="col">
+                                <lightning-input type="checkbox" label={nonrefelem.value} name={nonrefelem.value} onchange={handleRefElementChange}></lightning-input>
+                            </th> 
+                        </tr>
+                    </template>                
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</lightning-card>
+
+</template>

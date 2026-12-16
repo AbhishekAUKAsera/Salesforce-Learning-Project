@@ -1,0 +1,16 @@
+form.index-search-form {
+    position: relative;
+    display: inline-flex;
+  }
+  
+  button[name="submit"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  
+  input.search-box {
+    width: 250px;
+    font-family: FontAwesome;
+    padding: 2px 0;
+  }

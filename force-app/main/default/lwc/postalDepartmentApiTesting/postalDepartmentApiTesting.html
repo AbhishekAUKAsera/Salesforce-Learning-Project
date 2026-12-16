@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Mere Hisab se design Kiya hua">
+        <lightning-input type="number" name="Pincode" label="Please Enter Pincode to Search PostOffice Details" value={pinCode}
+        onchange={fetchPinCode}></lightning-input>
+        <br/>
+        <lightning-input type="text" name="BranchName" label="Please Enter BranchName to Search PostOffice Details" value={branchName}
+        onchange={fetchBranchName}></lightning-input>
+        <br/>
+        <lightning-button varian="success" label="Get Postal Details" title="Get Postal Details"
+        onclick={getPostalBranchDetails}></lightning-button>
+    </lightning-card>
+</template>

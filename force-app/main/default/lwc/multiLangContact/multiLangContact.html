@@ -1,8 +1,12 @@
 <template>
     <div class="slds-p-around_medium">
-        <h1>{label.GREETING}</h1>
-        <p>{welcomeText}</p>
+        <h1>{labels.GREETING}</h1>
+        <p>{WelcomeText}</p>
 
-        <lightning-button variant="brand" label={label.CONTACT_BUTTON} onclick={handleContact}></lightning-button>
+        <lightning-button
+            variant="brand"
+            label={labels.CONTACT_BUTTON}
+            onclick={handleContact}>
+        </lightning-button>
     </div>
 </template>

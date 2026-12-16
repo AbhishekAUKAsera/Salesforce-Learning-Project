@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="UI Record API" icon-name="custom:custom12">
+        <lightning-layout>
+            <lightning-layout-item>
+                <div class="slds-m-around_medium">
+                    {NameInfo}
+                    <br/>
+                </div>
+                <div class="slds-m-around_medium">
+                    {FirstNameInfo}
+                    <br/>
+                </div>
+                <div class="slds-m-around_medium">
+                    {LastNameInfo}
+                    <br/>
+                </div>
+                <div class="slds-m-around_medium">
+                    {PhoneInfo}
+                    <br/>
+                </div>
+                <div class="slds-m-around_medium">
+                    {EmailInfo}
+                    <br/>
+                </div>
+                <div class="slds-m-around_medium">
+                    {AccountNameInfo}
+                    <br/>
+                </div>
+                <lightning-button variant="brand" label="Create Contact" onclick={handleSave}></lightning-button>
+                
+
+            </lightning-layout-item>
+        </lightning-layout>
+        
+
+    </lightning-card>
+    
+</template>

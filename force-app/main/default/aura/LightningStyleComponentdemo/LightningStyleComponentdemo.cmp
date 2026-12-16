@@ -1,0 +1,29 @@
+<aura:component >
+    <aura:attribute name="textvalue" type="String" default="Initial value"/>
+    <lightning:input value="{!v.textvalue}" onchange="{!c.handleInputChange}"/>
+    
+    <lightning:button label="ShowActiveSectionName" onclick="{!c.handleShowActiveSectionName}"/>
+    <lightning:button label="openSecondSection" onclick="{!c.OpenSectionSecond}"/>
+    <lightning:button label="Neutral" title="Neutral action" onclick="{!c.handleClick}"/>
+    
+    <lightning:accordion aura:id="accordion" activeSectionName="Teesra Section">
+        <lightning:accordionSection name="First Section" label="Pehla Section">
+            Pehla Accordion Section
+        </lightning:accordionSection>
+        <lightning:accordionSection name="Second Section" label="Dusra Section">
+            Dusra Accordion Section
+        </lightning:accordionSection>
+        <lightning:accordionSection name="Third Section" label="Teesra Section">
+            Teesra Accordion Section
+        </lightning:accordionSection>
+        <lightning:badge label="Abhi Kasera" iconName="standard:buyer_account"/>
+    </lightning:accordion>
+    
+    <lightning:breadcrumbs>
+        <lightning:breadcrumb label="Parent Account" href="https://ksolvesindialtd9-dev-ed.lightning.force.com/lightning/r/Account/0015g00000TqhfbAAB/view" 
+                              onclick="{! c.navigateToCustomPage1 }"/>
+        <lightning:breadcrumb label="Case" href="https://ksolvesindialtd9-dev-ed.lightning.force.com/lightning/r/Lead/00Q5g000008l2RWEAY/view"
+                              onclick="{! c.navigateToCustomPage1 }"/>
+    </lightning:breadcrumbs>
+	
+</aura:component>

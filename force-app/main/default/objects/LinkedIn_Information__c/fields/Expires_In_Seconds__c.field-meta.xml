@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expires_In_Seconds__c</fullName>
+    <description>This field will define when the Access token will get Expires</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This field will define when the Access token will get Expires</inlineHelpText>
+    <label>Expires(In Seconds)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

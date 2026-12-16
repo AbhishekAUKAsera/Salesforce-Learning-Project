@@ -1,0 +1,26 @@
+<template>
+   <!-- <lightning-card title={account.Name} icon-name="standard:account">
+        <lightning-layout vertical-align="center">
+            <lightning-layout-item padding="around-small">
+                <p>
+                    <lightning-formatted-text value={account.Name}></lightning-formatted-text>
+                </p>
+                <p>
+                    <lightning-formatted-phone value={account.Phone}></lightning-formatted-phone>
+                </p>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card> -->
+    <a href="JavaScript:void(0);" onclick={handleSelect}>
+        <lightning-layout vertical-align="center">
+            <lightning-layout-item padding="around-small">
+                <div>
+                    <p>{account.Name}</p>
+                    <p>{account.Industry}</p>
+                    <p>{account.Id}</p>
+                </div>
+              </lightning-layout-item>
+        </lightning-layout>        
+    </a>
+    
+</template>

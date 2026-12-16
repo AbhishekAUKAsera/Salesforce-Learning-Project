@@ -1,0 +1,16 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" controller="AccountController">
+    <aura:attribute name="accountResults" type="Account[]"/>
+    <aura:handler name="init" value="{!this}" action="{!c.myAction}"/>
+    <lightning:messageChannel type="AccountMessageChannel__c" aura:id="accountMessageChannel"></lightning:messageChannel>
+    <!--type will be same $MessageChannel.AccountMessageChannel__c we have passed in subscriber or publisher..-->
+
+    <lightning:card title="Account List - AURA Publisher">
+        <p class="slds-var-p-horizontal_small">
+            <aura:iteration items="{!v.accountResults}" var="acc">
+                <lightning:tile>
+                    <a data-value="{!acc.id}" onnclick="{!c.handleOnClick}" href="#">{!acc.Name}</a>
+                </lightning:tile>
+            </aura:iteration>
+        </p>
+    </lightning:card>
+</aura:component>

@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Student_History_Correspond_To_Student">
+        <div class="slds-m-around_medium">
+            <template if:true={StudentsHistory.data}>
+                <template for:each={StudentsHistory.data} for:item="StudentHistory">
+                    <p key={StudentHistory.id}>{StudentHistory.name} &nbsp; {StudentHistory.New_Value__c} &nbsp; 
+                        {StudentHistory.Old_Value__c} &nbsp; {StudentHistory.Student__c}&nbsp; {StudentHistory.Record_Id__c} </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="I am Listening with Parameters" icon-name="utility:user">
+        <div class="slds-var-m-around_medium">
+            Default Message : {msg} <br/><br/>
+        Count of Clicks : {count}
+        <c-child-Component-Custom-Eventwith-Data onincreasecount={handleEventChange}>
+
+        </c-child-Component-Custom-Eventwith-Data >
+        </div>
+    </lightning-card>
+</template>

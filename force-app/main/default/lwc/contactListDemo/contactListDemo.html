@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="ContactList" icon-name="standard:contact">
+        <lightning-layout vertical-align="center">
+            <lightning-layout-item padding="around-small">
+                <lightning-input label="Find Contact" value={searchKey} onchange={handlechange}></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout vertical-align="center">
+            <template for:each={contacts} for:item="contact">
+                <lightning-layout-item key={contact.Id} padding="around-small">
+                    <div>
+                        <p>{contact.Name}</p>
+                        <p><lightning-formatted-email value={contact.Email}></lightning-formatted-email></p>
+                        <p><lightning-formatted-phone value={contact.Phone}></lightning-formatted-phone></p>
+                    </div>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+    </lightning-card>
+
+    <lightning-card title="AccountList" icon-name="standard:account">
+        <lightning-layout>
+            <lightning-layout-item padding="around-small">
+                <template if:true={selectedAccount}>
+                    <p>{selectedAccount.Name}</p>
+                    <p>{selectedAccount.Phone}</p>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout vertical-align="center">
+            <lightning-layout-item padding="around-small">
+                <lightning-input label="Find Account" value={searchKeyAccount}
+                    onchange={handlechangeAccounts}></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout vertical-align="center">
+            <lightning-layout-item padding="around-small">
+                <lightning-button label="Find Accounts" variant="brand" onclick={findAccounts}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout vertical-align="center">
+            <template for:each={Accounts} for:item="account">
+                <c-account-tile key={account.Id} onselect={handleSelectRec} account={account}></c-account-tile>
+                    <lightning-layout-item key={account.Id} padding="around-small">
+                    </lightning-layout-item> 
+            </template>
+            <!--  <lightning-layout-item padding="around-small">
+               <c-account-tile></c-account-tile>
+            </lightning-layout-item>-->
+        </lightning-layout>
+    </lightning-card>
+
+</template>

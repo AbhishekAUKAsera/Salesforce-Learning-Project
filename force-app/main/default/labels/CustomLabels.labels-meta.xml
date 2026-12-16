@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Account_Description</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Account Description</shortDescription>
+        <value>THIS IS A DESCRIPTION FOR FLOW PURPOSE TO USE IT INSIDE THE Autolaunched Flow</value>
+    </labels>
+    <labels>
+        <fullName>Aura_Label</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Aura Label</shortDescription>
+        <value>This value is for how to fetch custom label value in aura Component</value>
+    </labels>
+    <labels>
+        <fullName>ContactButton</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ContactButton</shortDescription>
+        <value>Contact Support</value>
+    </labels>
+    <labels>
+        <fullName>CustomLookup_Loading</fullName>
+        <categories>CustomLookUp</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>CustomLookup_Loading</shortDescription>
+        <value>Loading...</value>
+    </labels>
+    <labels>
+        <fullName>DUMMYID</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>DUMMY ID</shortDescription>
+        <value>0014x0000061xdyAAA</value>
+    </labels>
+    <labels>
+        <fullName>Discount_Message</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Discount Message</shortDescription>
+        <value>&quot;Congratulations! A Discount of {0}% has been applied. Your price : {1}&quot;</value>
+    </labels>
+    <labels>
+        <fullName>DropBoxKey</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>DropBoxKey</shortDescription>
+        <value>sl.BF21B3anfYxc7UkEvtN_cIPjSxXxoMA_x765NFVu42CfDdMKo15Lkk2qeDFGzrKgTPTb4zJ9QBOOMHHobdo-Id6ftpgus-4O1xH1EYBSzuYeFslWRaGxXfBP6t3_RSwfeEr0BhE</value>
+    </labels>
+    <labels>
+        <fullName>FBAppSecret</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>FBAppSecret</shortDescription>
+        <value>803989eaf5037e8378208c2aaddaad76</value>
+    </labels>
+    <labels>
+        <fullName>Greeting</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Greeting</shortDescription>
+        <value>Hello</value>
+    </labels>
+    <labels>
+        <fullName>HomePageNewsLabel</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>HomePageNewsLabel</shortDescription>
+        <value>Your home page news</value>
+    </labels>
+    <labels>
+        <fullName>MulesoftGroup</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Mulesoft Integration using Flow</shortDescription>
+        <value>0F9J10000000P4tKAE</value>
+    </labels>
+    <labels>
+        <fullName>MulesoftGroupId</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>MulesoftGroupId</shortDescription>
+        <value>0F95g0000002DVPCA2</value>
+    </labels>
+    <labels>
+        <fullName>NewCaseLabel</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NewCaseLabel</shortDescription>
+        <value>New Case</value>
+    </labels>
+    <labels>
+        <fullName>ProductNameSearchFormHelpText</fullName>
+        <categories>searchExternalAccountsFormLwc</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Product Name Search Form HelpText</shortDescription>
+        <value>The search will conduct and find an Exact match to the words and characters typed in this field. Please Enter full product name to increase search accuracy</value>
+    </labels>
+    <labels>
+        <fullName>ProductNameSearchFormPlaceHolder</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ProductNameSearchFormPlaceHolder</shortDescription>
+        <value>searchExternalProductsFormLwc</value>
+    </labels>
+    <labels>
+        <fullName>Product_Name_Search_Form</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Product Name Search Form</shortDescription>
+        <value>Product Name</value>
+    </labels>
+    <labels>
+        <fullName>VerifyNum</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>VerifyNum</shortDescription>
+        <value>=68c1af58ba605eabf0ab2628be45a3eb&amp;</value>
+    </labels>
+    <labels>
+        <fullName>VerifyNumUrl</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>VerifyNumUrl</shortDescription>
+        <value>http://apilayer.net/api/validate?access_key</value>
+    </labels>
+    <labels>
+        <fullName>WHATSAPPTOKEN</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>WHATSAPPTOKEN</shortDescription>
+        <value>meatyhamhock</value>
+    </labels>
+    <labels>
+        <fullName>WelcomeNoteLabel</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>WelcomeNoteLabel</shortDescription>
+        <value>Welcome to SFDCPOINT</value>
+    </labels>
+    <labels>
+        <fullName>Welcome_Message</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Welcome Message</shortDescription>
+        <value>Welcome, {0}!</value>
+    </labels>
+    <labels>
+        <fullName>testLabel</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>testLabel</shortDescription>
+        <value>I always wanted to be somebody, but now I realize I should have been more specific.</value>
+    </labels>
+</CustomLabels>

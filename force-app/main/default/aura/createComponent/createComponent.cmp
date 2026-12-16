@@ -1,0 +1,8 @@
+<aura:component >
+     <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+     <p>Dynamically created button</p>
+    {!v.body}
+    
+    <lightning:button label="Create New Button" value="Create New Button" onclick="{!c.createButton}"/>
+	
+</aura:component>

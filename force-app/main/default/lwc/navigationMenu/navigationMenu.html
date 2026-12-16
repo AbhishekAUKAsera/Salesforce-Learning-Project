@@ -1,0 +1,33 @@
+<template>
+    <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open slds-grid slds-wrap">
+        <div class="slds-dropdown slds-dropdown_left ">
+            <ul class="slds-dropdown__list" role="menu" aria-label="Show More">
+                <c-left-menu onselect={getData}></c-left-menu>
+                <li class="slds-dropdown__item slds-has-submenu" role="presentation">
+                    <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="true" tabindex="-1">
+                        <span class="slds-truncate" title="Menu Item Three"></span>
+                        <svg class="slds-icon slds-icon_x-small slds-icon-text-default slds-m-left_small slds-shrink-none"
+                            aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#right"></use>
+                        </svg>
+                    </a>
+                    <template if:true={subItem}>
+                        <div class="slds-dropdown slds-dropdown_submenu slds-dropdown_submenu-right"
+                            style="position:absolute; background-color: rgb(242, 242, 242); margin-top:-220px;">
+                            <ul class="slds-dropdown__list" role="menu" aria-label="Menu Item Three">
+                                <li class="slds-dropdown__item" role="presentation">
+                                    <a href="#" role="menuitem" tabindex="0" onclick={displaySubItem}>
+                                        <span class="slds-truncate" title="Submenu Item One">
+                                            <c-display-navigation-data title={labelValue} subtitle={descriptionValue}>
+                                            </c-display-navigation-data>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </template>
+                </li>
+            </ul>
+        </div>
+    </div>
+</template>

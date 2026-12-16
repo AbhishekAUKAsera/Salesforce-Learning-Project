@@ -1,31 +1,50 @@
-trigger LeadTrigger on Lead (after Update) {
+//Prefix FirstName with Dr when new Lead is Created or Updated..
+trigger LeadTrigger on Lead (before insert, before update) {
+   /* if(Trigger.isBefore && Trigger.isInsert){
+        for(Lead ld : Trigger.New){
+            ld.firstName = 'Dr. ' + ld.firstName;
+        }
+    }*/
+   
+    if(Trigger.isBefore &&(Trigger.isInsert || Trigger.isUpdate))
+    {        
+        for(Lead ld : Trigger.New)
+        {            
+            if(ld.LeadSource == 'Web')
+            {
+                ld.Rating = 'Cold';
+            }
+            else
+            {
+               ld.Rating = 'Hot'; 
+            }
+          
+            List<Contact> lstContacts = [Select id, FirstName, LastName, Email from Contact];
+            for(Contact con : lstContacts)
+            {
+                if(ld.Email == con.Email)
+                {
+                    ld.AddError('You can\'t insert or update the Leads with the Email id already existing in Contacts Object Record..' + con.Id + con.FirstName);
+                }
+            }
+        }
+    }   
 
-    /*
-    I’ll write the trigger with all four conversion approaches, selectable in one place. Here’s the design:
-
-Approach 1: New Account + new Contact (standard convertLead with no target IDs)
-Approach 2: Attach to existing Account + Contact (match by Email or Company name, pass IDs to convertLead)
-Approach 3: New Account + new Contact + Opportunity (createOpportunity = true)
-Approach 4: Attach to existing Account + new Contact + Opportunity (match Account, create Opportunity)
-    */
-    List<Lead> toConvert = new List<Lead>();
-
-    for(Lead newLead : trigger.New){
-        Lead oldLead = trigger.OldMap.get(newLead.Id);
-
-        Boolean statusChanged = newLead.Status != oldLead.Status;
-        Boolean nowClosedConverted = newLead.Status == 'Closed - Converted';
-        Boolean notAlreadyConverted = !newLead.isConverted;
-
-        if(statusChanged && nowClosedConverted && notAlreadyConverted){
-            toConvert.add(newLead);
+    //2nd way of checking Lead duplicate with contacts.
+    Map<String, Contact> mapofContact = new Map<String, Contact>();
+    List<Contact> con = [Select id, email from Contact];
+    for(Contact c : con)
+    {
+        mapofContact.put(c.Email, c);
+    }
+    for(lead ld : Trigger.New)
+    {
+        if((ld.email != null) && (Trigger.isInsert || (ld.email != trigger.oldMap.get(ld.id).email)))
+        {
+            if(mapofContact.containsKey(ld.email))
+            {
+                ld.email.addError('Email Already Exists');
+            }
         }
     }
-
-    if(!toConvert.isEmpty()){
-        LeadConversionService.convertLeads(toConvert);
-    }
-
-    LeadHandler.afterUpdate(Trigger.New);
-
 }

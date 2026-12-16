@@ -1,0 +1,15 @@
+<aura:component >
+    handleComponent
+    <aura:handler name="SourceComponent" event="c.compEvent" action="{!c.handleEvent}" includeFacets="true"
+                  phase="bubble"/>
+    <!--includeFacets="true" means it will travel all components that are added on application page. -->
+    <div class="slds-p-around_small">
+        <!--<c:SourceComponent/>-->
+        {!v.body} <!--we are adding this so that we can get the data from the child component i.e SourceComponent there in the application. -->
+        
+        <!--like:  <c:handleComponent>
+        <c:SourceComponent/>
+    </c:handleComponent> -->
+        
+    </div>
+</aura:component>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <assignments>
+        <name>Add_Account_to_Collection</name>
+        <label>Add Account to Collection</label>
+        <locationX>264</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>AccountCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>AccountSingle</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_ids</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Now we will assign values for the the accounts which have selected on the List View, plus anything we have selected on our Screen Flow.</description>
+        <name>Assign_Account</name>
+        <label>Assign Account</label>
+        <locationX>264</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>AccountSingle.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_ids</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountSingle.CustomerPriority__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Customer_Priority</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_Account_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>High</name>
+        <choiceText>&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;font-size: 11pt;&quot;&gt;High&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>High</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Low</name>
+        <choiceText>&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;font-size: 11pt;&quot;&gt;Low&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</choiceText>
+        <dataType>String</dataType>
+        <userInput>
+            <isRequired>false</isRequired>
+            <promptText>Low</promptText>
+        </userInput>
+        <value>
+            <stringValue>Low</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Medium</name>
+        <choiceText>&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;font-size: 11pt;&quot;&gt;Medium&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</choiceText>
+        <dataType>String</dataType>
+        <userInput>
+            <isRequired>false</isRequired>
+            <promptText>Medium</promptText>
+        </userInput>
+        <value>
+            <stringValue>Medium</stringValue>
+        </value>
+    </choices>
+    <environments>Default</environments>
+    <interviewLabel>Screen Flow - Update Account Field {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Screen Flow - Update Account Field</label>
+    <loops>
+        <description>Now we will create a Loop, which will use ids variable to loop through all the records we have selected on the List View.</description>
+        <name>Loop_ids</name>
+        <label>Loop ids</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <collectionReference>ids</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Account</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordUpdates>
+        <name>Update_Records</name>
+        <label>Update Records</label>
+        <locationX>176</locationX>
+        <locationY>650</locationY>
+        <inputReference>AccountCollection</inputReference>
+    </recordUpdates>
+    <screens>
+        <name>Input_Screen</name>
+        <label>Input Screen</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Loop_ids</targetReference>
+        </connector>
+        <fields>
+            <name>Customer_Priority</name>
+            <choiceReferences>Low</choiceReferences>
+            <choiceReferences>Medium</choiceReferences>
+            <choiceReferences>High</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Customer Priority</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Input_Screen</targetReference>
+        </connector>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <description>It will be used to bulk update records in Salesforce to not hit Salesforce governor limits (to comply with Salesforce Flow best practices)</description>
+        <name>AccountCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <description>It will be used for the assignment element and added to AccountCollection.</description>
+        <name>AccountSingle</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <description>This Will  allows you to pass multiple record ids into it When Salesforce passes values to the ids variable, they are separated by a comma. To avoid complicated extraction of record ids from text variables use the Collection Variable type of variable in the flow</description>
+        <name>ids</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

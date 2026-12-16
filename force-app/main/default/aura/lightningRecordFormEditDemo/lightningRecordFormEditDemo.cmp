@@ -1,0 +1,10 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="fields" type="String[]" default="['Name','Industry']" />
+    <lightning:recordForm
+        recordId="{!v.recordId}"
+        objectApiName="Account"
+        layoutType="Compact"
+        fields="{!v.fields}"
+        columns="3"
+        mode="edit" />
+</aura:component>

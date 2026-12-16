@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <logo>allPokemons</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>https://www.youtube.com/watch?v=xFA80aVt5eY&amp;list=PLVILwsgb1PomkLiLDQOCb9MKDW3le7I5N&amp;index=40</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Pokemon Tracker App</label>
+    <navType>Standard</navType>
+    <tabs>standard-Contact</tabs>
+    <tabs>Pokemon__c</tabs>
+    <tabs>Customer_Visit__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Pokemon_Tracker_App_UtilityBar1</utilityBar>
+</CustomApplication>

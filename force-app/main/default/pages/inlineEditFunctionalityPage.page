@@ -1,0 +1,14 @@
+<apex:page StandardController="Account" recordSetVar="Accounts">
+    <apex:form >
+        <apex:pageblock >
+            <Apex:pageblockTable value="{!Accounts}" var="acc">
+                <Apex:column headerValue="AccountNumber">
+                    <apex:outputLink value="/{!acc.id}"> {!acc.accountnumber} </apex:outputLink>
+                </apex:column>
+                <apex:column headerValue="Account Name">
+                    <apex:outputField value="{!acc.Name}"/>
+                </apex:column>
+            </Apex:pageblockTable>
+        </apex:pageblock>
+    </apex:form>
+</apex:page>

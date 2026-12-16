@@ -1,0 +1,15 @@
+<template>
+    <lightning-card>
+        <lightning-dual-listbox name="Industries" label="Select Industries" source-label="Available Options"
+            selected-label="Selected Options" field-level-help="Select your preferred Industries" options={lstOptions}
+            onchange={handleChange}>
+        </lightning-dual-listbox>
+
+        <template if:true={lstSelected}>
+            <strong>You Selected: </strong>
+            <template for:each={lstSelected} for:item="sel">
+                <p key={sel}>{sel}</p>
+            </template>
+        </template>
+    </lightning-card>
+</template>

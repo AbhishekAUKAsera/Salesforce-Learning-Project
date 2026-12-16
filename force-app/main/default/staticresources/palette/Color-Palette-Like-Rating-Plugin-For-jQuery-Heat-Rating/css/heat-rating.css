@@ -1,0 +1,103 @@
+.heat-rating {
+	margin: 0px auto;
+	width: 600px;
+       
+}
+.rating-block {
+	height: 30px;
+	width: 31px;
+	display: inline-block;
+	float: left;
+	cursor: pointer;
+	opacity: 0.2;
+}
+.ratings {
+	font-size: 14px;
+	line-height: 20px;
+	margin-left: 10px;
+	display: inline-block;
+}
+.one {
+	background-color: #cb202d;
+      font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.one-half {
+	background-color: #DE1D0F;
+         font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+
+}
+.two {
+	background-color: #FF7800;
+        font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.two-half {
+	background-color: #FFBA00;
+         font-size: 15px;
+	padding-left: 8px;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.three {
+	background-color: #EDD614;
+         font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.three-half {
+	background-color: #9ACD32;
+         font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.four {
+	background-color: #5BA829;
+         font-size: 15px;
+         text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+}
+.four-half {
+	background-color: #3F7E00;
+         font-size: 15px;
+         text-align:center;       
+        padding-top: 5px;
+        display: inline-block;
+
+
+}
+.five {
+	background-color: #305D02;
+         font-size: 15px;
+  text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+
+}
+.five-half {
+	background-color: #32CD32;
+         font-size: 15px;
+  text-align:center;
+        padding-top: 5px;
+        display: inline-block;
+
+
+}

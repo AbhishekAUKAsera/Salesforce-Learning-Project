@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Design Attribute Demo" icon-name="custom:custom5">
+        <div class="slds-p-around_x-small">
+            {greeting}
+            {heading}
+            {message}
+            <p>
+                {label.testLabel}
+            </p>
+            <p>
+               <img src={label.testResource}/>
+            </p>
+            <p>
+              User ID is:  {label.userId} 
+            </p>
+            <h1>
+              Account Object API Name is:   {label.ACCOUNT_OBJECT.objectApiName}
+            </h1>
+            <h2>
+              Account Name Field is:   {label.NAME_FIELD.fieldApiName} 
+            </h2>
+            <p>
+                <img src={label.SalesforceBearImage}/>
+             </p>
+            <lightning-layout vertical-align="center">
+                <lightning-layout-item padding=around-small>
+                    {label.lang}
+                </lightning-layout-item>
+                <lightning-layout-item padding=around-small>
+                    {label.locale}
+                </lightning-layout-item>
+                <lightning-layout-item padding=around-small>
+                    {label.currency}
+                </lightning-layout-item>
+                <lightning-layout-item padding=around-small>
+                    {label.timezone}
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+    
+</template>

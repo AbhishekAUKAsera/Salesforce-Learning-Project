@@ -1,0 +1,11 @@
+<template>
+    <div class='slds-m-around_medium'>
+        Value from Child: {msg} <br/>
+        Value From Another event : {anotherventmsg}<br/>
+        <c-child-component2 onmycustomevent={handleCustomEvent}></c-child-component2>
+        <c-child-component2 onsimple={handleSimpleEvent}></c-child-component2>
+
+        <lightning-button label="ALERT" onclick={myCustomevent}></lightning-button>
+    </div>
+    
+</template>

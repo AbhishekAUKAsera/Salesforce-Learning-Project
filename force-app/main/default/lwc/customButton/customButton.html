@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Button Example">
+
+        <button class="custom-button" onclick={handleClick}>Custom Button</button>
+
+        <div class="slds-p-around_medium">
+            <lightning-button class="slds-m-top_medium" label="Submit" onclick={handleClick}></lightning-button>
+        </div>
+
+        <lightning-input label="Enter Your Name" value={name} onchange={handleChange} class="custom-input">
+        </lightning-input>
+
+        <div class="slds-p-around_medium slds-border_bottom slds-text-heading_small">
+            Hello, {name}, How are you?
+          </div>
+    </lightning-card>
+</template>

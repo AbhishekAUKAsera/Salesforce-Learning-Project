@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Leads" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <template lwc:if={leadRecords.data}>
+                <lightning-datatable key-field="Id" columns={columns} data={leadRecords.data}></lightning-datatable>
+            </template>
+            <template lwc:if={leadRecords.error}>
+                <!-- Handle Apex error -->
+            </template>
+        </div>
+    </lightning-card>
+
+    <lightning-button label="Export Leads" onclick={handleExport}></lightning-button>
+</template>

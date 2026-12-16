@@ -1,7 +1,23 @@
 <template>
-    <lightning-card title="Products" icon-name="standard:product">
-        <div class="slds-var-p-around_medium">
-            <c-enhanced-data-table key-field="id" data={products} columns={columns} hide-checkbox-column="true"></c-enhanced-data-table>
-        </div>
-    </lightning-card>
+  <lightning-card title="Product List From Apex">
+    <template if:true={products}>
+      <ul>
+        <template for:each={products} for:item="product">
+          <li key={product.Id}>
+            {product.Name}
+            <lightning-button
+              label="View Details"
+              onclick={handleViewDetails}
+              data-id={product.Id}
+              class="slds-m-left_small"
+            >
+            </lightning-button>
+          </li>
+        </template>
+      </ul>
+    </template>
+    <template if:true={error}>
+      <p class="slds-text-color_error">Error : {error}</p>
+    </template>
+  </lightning-card>
 </template>

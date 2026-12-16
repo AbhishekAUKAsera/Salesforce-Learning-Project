@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Books_having_Price_Populated</fullName>
+    <columns>NAME</columns>
+    <columns>Author__c</columns>
+    <columns>Price__c</columns>
+    <columns>Discount__c</columns>
+    <columns>Final_Price__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Price__c</field>
+        <operation>greaterThan</operation>
+        <value>INR 0</value>
+    </filters>
+    <label>Books having Price Populated</label>
+</ListView>

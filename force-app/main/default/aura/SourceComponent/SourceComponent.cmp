@@ -1,0 +1,6 @@
+<aura:component >
+    SourceComponent
+    <aura:registerEvent name="SourceComponent" type="c:compEvent" />
+    <lightning:button value="Fire Component Event" label="Fire Component Event" variant="brand" 
+                      onclick="{!c.executeEvent}"/>
+</aura:component>

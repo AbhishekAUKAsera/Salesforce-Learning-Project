@@ -1,34 +1,30 @@
 public class AccountsHelper {
     public void CreateNewAccount(){
         Account acc = new Account();
-        acc.Name = 'Apex Account Record';
-        acc.Rating = 'Cold';
-        acc.Industry = 'Energy';
-        acc.AnnualRevenue = 760039;
-        acc.Type = 'Installation Partner';
-        acc.Phone = '9973930331';
-        acc.Fax = '7683920210';
-        acc.Website = 'www.gmail.com';
-        acc.BillingCity = 'San Frasciso';
+        acc.Name = 'Indore Thadi';
+        acc.Rating = 'Hot';
+        acc.Industry = 'Finance';
+        acc.AnnualRevenue = 7800000;
+        acc.Type = 'Customer - Direct';
+        acc.Phone = '1111111111111111';
         acc.Active__c = 'Yes';
         
         insert acc;
         
         if(acc.Id != null){
-            System.debug('Account Record inserted Successfully with id ' + acc.Id);
-            
             Case cs = new Case();
-            cs.Subject = 'Unable to log in';
-            cs.Description = 'Customer reports an error when logging in to the portal.';
-            cs.Priority = 'Medium';
+            cs.Subject = 'My Samsung Galaxy s29 is not working';
+            cs.Description = 'The System was Faulty';
+            cs.Priority = 'High';
             cs.Status = 'New';
-            cs.Origin = 'Web';
+            cs.Origin = 'Phone';
             
-            cs.AccountId = acc.Id;
+            cs.AccountId = Acc.Id;
             
-            insert cs;
+            Insert cs;
+            
             if(cs.Id != null){
-             	System.debug('Created Case Id: ' + cs.Id);   
+                System.debug('Case inserted With Id ' + cs.Id);
             }
         }
     }

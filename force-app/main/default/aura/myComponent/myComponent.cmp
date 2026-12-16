@@ -1,0 +1,13 @@
+<aura:component>
+   &nbsp; Hello World!
+    &nbsp;
+    <br/>
+    &nbsp;&nbsp;
+    <aura:Attribute name="numbers" type="List"/>
+    <lightning:button label="Display Numbers" onclick="{!c.getNumbers}"/>
+    &nbsp;&nbsp;
+    <br/>
+    <aura:iteration var="num" items="{!v.numbers}">
+        {!num.value}<br/>
+    </aura:iteration>
+</aura:component>

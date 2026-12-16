@@ -1,158 +1,150 @@
-    /**
-     * @description Utility class for common database operations on Lead records.
-     */
-    public with sharing class DatabaseUtility {
-
-    /**
-     * @description Retrieves all Lead records accessible to the running user
-     * and writes their key details to the debug log. Uses user mode so that
-     * CRUD and field-level security are enforced.
-     */
-    public static void getAllLeadRecords() {
-    List<Lead> lstLeads = [
-        SELECT Id, FirstName, LastName, Company, Status, Email, Phone, Fax
-        FROM Lead
-        WITH USER_MODE
-    ];
-    System.debug('Collection Size is ' + lstLeads.size());
-
-    if (!lstLeads.isEmpty()) {
-        for (Lead ld : lstLeads) {
-            System.debug('Lead Id ' + ld.Id);
-            System.debug('Lead Name ' + ld.FirstName + ' ' + ld.LastName);
-            System.debug('Company Name is ' + ld.Company);
-            System.debug('Lead Status is ' + ld.Status);
-            System.debug('Contact Number is ' + ld.Phone);
-            System.debug('Fax Number is ' + ld.Fax);
-            System.debug('Email id.. ' + ld.Email);
-        }
-    }
-    }
-
-    /**
-     * @description Retrieves all User records and writes each one to the debug log.
-    */
-    public static void getUserRecords() {
-    for (User u : [SELECT Id, FirstName, LastName, Email, Username, Profile.Name, IsActive FROM User WITH USER_MODE]) {
-        System.debug('User Record is ' + u);
-    }
-    }
-
-    /**
-     * @description Retrieves all Position__c records and writes their details
-     * to the debug log. Uses user mode so that CRUD and field-level security
-     * are enforced for the running user.
-     */
-    public static void getPositionDetails() {
-    Map<Id, Position__c> mapPositions = new Map<Id, Position__c>([
-        SELECT Id, Hiring_Manager__c, Hiring_Manager__r.Name, Location_Name__c,
-                Maximum_Pay__c, Milestone_Date__c, Minimum_Pay__c,
-                Number_of_Candidates_related_to_this_Pos__c, Name
-        FROM Position__c
-        WITH USER_MODE
-    ]);
-
-    System.debug('Collections size is ' + mapPositions.size());
-
-    if (!mapPositions.isEmpty()) {
-        for (Id recordId : mapPositions.keySet()) {
-            System.debug('Position Record Id is ' + recordId + '--Record ' + mapPositions.get(recordId));
-            System.debug('Position Name is ' + mapPositions.get(recordId).Name);
-        }
-
-        for (Position__c p : mapPositions.values()) {
-            System.debug('Position record is.. ' + p);
-        }
-    }
-    }
-
-    /**
-    * @description Retrieves positions for the given city and logs each record.
-    * @param cityName The location name used to filter Position__c records.
-    */
-    public static void getPositionsbyLocation(String cityName){
-    if(cityName != null && cityName != ''){
-        List<Position__c> lstPositions = [SELECT Id, Name, Hiring_Manager__c, Location_Name__c, Maximum_Pay__c, Milestone_Date__c,
-        Minimum_Pay__c, Number_of_Candidates_related_to_this_Pos__c FROM Position__c WHERE Location_Name__c =: cityName WITH USER_MODE];
-
-        if(!lstPositions.isEmpty()){
-            for(Position__c pos :lstPositions ){
-                System.debug('Position Record is ' + pos);
+public class DatabaseUtility {
+    
+    public static void GetContactsByIndustry(String IndustryName){
+        if(IndustryName != null && IndustryName != ''){
+            Map<Id, Account> mapAccounts = new Map<Id, Account>([SELECT Id, Name, Industry FROM Account WHERE
+                                                                 Industry =: IndustryName]);
+            System.debug('Based on Industry Account Map collection ' + mapAccounts);
+            
+            if(!mapAccounts.KeySet().isEmpty()){
+                List<contact> lstContacts = [SELECT Id, FirstName, LastName, Email, Phone, Fax, AccountId, Account.Name
+                                             FROM Contact WHERE AccountId IN : mapAccounts.KeySet()];
+                
+                if(!lstContacts.isEmpty()){
+                    System.debug('Collection Size: ' + lstContacts.size());
+                    for(Contact con : lstContacts){
+                        System.debug('Associated Account Name -> ' + con.Account.Name +  ' every contact record=> ' + con);
+                    }
+                }
+                
             }
         }
     }
+    
+    public static void GetHrsByLocation(String CityName){
+        if(CityName != null || CityName != ''){
+            String HrsQuery = 'SELECT Id, Name, Contact_Number__c, Email_Id__c, Location__c, Positions_under_HR__c ' +
+                ' FROM Hiring_Manager__c WHERE Location__c =: CityName ';
+            List<Hiring_manager__c> lstHrs = Database.Query(HrsQuery);
+            
+            if(!lstHrs.isEmpty()){
+                for(Hiring_manager__C hr : lstHrs){
+                    System.debug('HR Data ' + hr);
+                }
+            }
+        }  
     }
-
-    /**
-     * @description Retrieves and logs all Accounts whose Name starts with the given prefix.
-     * Respects the running user's CRUD and field-level security.
-     * @param startingChar The starting character(s) to match against Account Name.
-     */
-    public static void getAccountsByStartingChar(String startingChar) {
-    if (String.isNotBlank(startingChar)) {
-    String searchKey = startingChar + '%';
-
-    List<Account> lstAccounts = [
-        SELECT Id, Name, Rating, Industry, AnnualRevenue, Active__c
-        FROM Account
-        WHERE Name LIKE :searchKey
-        WITH USER_MODE
-    ];
-
-    System.debug('Collection size is : ' + lstAccounts.size());
-
-    for (Account acc : lstAccounts) {
-        System.debug('Account Record is ' + acc);
-    }
-    }
-    }
-   /**
- * @description Retrieves and logs all Contacts that belong to Accounts
- * in the given industry. Queries run in user mode, so the running user's
- * CRUD, FLS and sharing rules are enforced.
- * @param industryName The Account Industry value to filter on
- */
-public static void getContactsByIndustryName(String industryName) {
-    if (String.isNotBlank(industryName)) {
-        Map<Id, Account> mapAccounts = new Map<Id, Account>(
-            [SELECT Id, Name, Industry
-             FROM Account
-             WHERE Industry = :industryName
-             WITH USER_MODE]
-        );
-        System.debug('Collection size is: ' + mapAccounts.size());
-
-        if (!mapAccounts.isEmpty()) {
-            List<Contact> lstContacts = [
-                SELECT Id, FirstName, LastName, Email, Phone, Fax, AccountId
-                FROM Contact
-                WHERE AccountId IN :mapAccounts.keySet()
-                WITH USER_MODE
-            ];
-
-            if (!lstContacts.isEmpty()) {
-                System.debug('Contact Collection size is ' + lstContacts.size());
-
-                for (Contact con : lstContacts) {
-                    System.debug('Contact Record is ' + con);
+    
+    public static void GetLeadRecordsBySearchText(String searchText){
+        if(searchText != null && searchText != ''){
+            String leadsQuery = 'SELECT Id, FirstName, LastName, Email, Status, Company, Phone FROM Lead WHERE ';
+            if(pattern.Matches('[a-zA-Z0-9.+_-]+@[a-zA-Z.-]+.[a-zA-Z]{2,4}', searchText)){
+                leadsQuery += ' email=:searchText ';
+                System.debug('LEADS Query  ' + leadsQuery);
+            }
+            else{
+                searchText += '%';
+                leadsQuery += ' lastName Like: searchText order by LastName ';
+                System.debug('LEADS Query1  ' + leadsQuery);
+            }
+            List<Lead> lstLeads = Database.Query(leadsQuery);
+            System.debug('Leads List ' + lstleads);
+            
+            if(!lstLeads.isEmpty()){
+                for(Lead ld : lstLeads){
+                    System.debug('Lead Record ' + ld);
                 }
             }
         }
     }
-}
-
-/**
- * Retrieves a page of Account records ordered by Name.
- *
- * @param limitValue  Maximum number of Account records to return.
- * @param offsetValue Number of records to skip before returning results.
- */
-public static void getRecordsByLimits(Integer limitValue, Integer offsetValue) {
-    List<Account> accounts = [SELECT Id, Name, Rating, Industry, AnnualRevenue, Active__c, Phone, Fax FROM Account ORDER BY Name LIMIT :limitValue OFFSET :offsetValue];
-
-    for (Account acc : accounts) {
-        System.debug('Account Record is ' + acc);
+    
+    public static void GetAccountIndustryWithRecordsCount(){
+        AggregateResult[] aggResult = [SELECT Industry, Count(id) RecordsCount FROM Account Group by Industry Having
+                                       Count(id) >= 2];
+        System.debug('Collection Size ' + aggResult.Size());
+        
+        for(AggregateResult res : aggResult){
+            System.debug('Industry Name..: ' + res.get('Industry') + '-->Count ' + res.get('RecordsCount'));
+        }
     }
-}
-
+    
+    public static void GetDuplicateAccounts(){
+        AggregateResult [] results = [SELECT name, Count(id)recordsCount FROM Account Group By Name Having
+                                      Count(id) > 1];
+        System.debug('Duplicate Account Result ' + results.Size());
+        for(AggregateResult agg : results){
+            system.debug('Name -> ' + agg.get('name') + ' Total Records -> ' + agg.get('recordsCount'));
+        }
+    }
+    
+    public static void GetCaseAndRelatedParentDetails(String CsNumber){
+        if(CsNumber != Null && CsNumber != ''){
+            List<Case> lstCases = [SELECT Id, CaseNumber, Priority, Status, Origin, Contact.FirstName, Contact.Email,
+                                   Contact.Account.Name, Contact.Account.Industry, Contact.Account.Owner.Email, Contact.Account.Owner.Profile.Name
+                                   FROM Case WHERE CaseNumber =: CsNumber];
+            if(!lstCases.isEmpty()){
+                for(Case cs : lstCases){
+                    System.debug('Case Record is... ' + cs);
+                    System.debug('Contact email Id.. ' + cs.Contact.Email);
+                    System.debug('Account Name... ' + cs.Contact.Account.Name);
+                    System.debug('Owner Details.. ' + cs.Contact.Account.Owner.Email);
+                    System.debug('Profile Name.. ' + cs.Contact.Account.Owner.Profile.Name);
+                }
+            }
+        }
+    }
+    
+    public static void GetParentAndChildRecordsByName(String AccountName){
+        if(accountName != null && accountName != ''){
+            List<Account> lstAccounts = [SELECT Id, Name, Rating, Industry, AnnualRevenue, Active__c, Phone, Fax,
+                                         (SELECT Id, FirstName, LastName, Email, Phone, Fax FROM Contacts),
+                                         (SELECT Id, Name, Amount, StageName FROM Opportunities),
+                                         (SELECT Id, CaseNumber, Priority, Status, Origin FROM Cases)
+                                         FROM Account WHERE Name =: AccountName];
+            System.debug('Collection Size is : ' + lstAccounts.Size());
+            if(!lstAccounts.isEmpty()){
+                for(Account acc : lstAccounts){
+                    System.debug('Account Record is : ' + acc);
+                    System.debug('Number of Related Contacts ' + acc.Contacts.Size());
+                    for(Contact con : acc.Contacts){
+                        System.debug('Related Contact Records are: ' + con);
+                    }
+                    system.debug('Number of Related Cases ' + acc.Cases.Size());
+                    for(Case cas : acc.Cases){
+                        System.debug('Related Case Records are ' + cas);
+                    }
+                    for(Opportunity opp : acc.Opportunities){
+                        System.debug('Number of Related Opportunities ' + acc.Opportunities.size());
+                        System.debug('Related Opportunity Records are ' + Opp);
+                    }
+                }
+            }
+        }
+    }
+    
+    Public static void GetPositionDetails(){
+        Map<Id, Position__c> mapPositions = new Map<Id, Position__c>([SELECT Id, Name, Position_Name__c, Hiring_Manager__c, Location__c,
+                                                                      Max_Pay__c, Min_Pay__c, Open_Date__c FROM Position__c]);
+        System.debug('MAp Collection ' + mapPositions);
+        if(!mapPositions.isEmpty()){
+            for(Id recordId : mapPositions.keySet()){
+                System.debug('Position Record ID ' + recordId + '--> Record --> ' + mapPositions.get(recordId));
+                Position__c pos = mapPositions.get(recordId);
+                System.debug('Position Name ' + pos.Name + '--> Name --> ' + pos.Position_Name__c);    
+            }
+            for(Position__c p : mapPositions.values()){
+                System.debug('Position record is ' + p);
+            }
+        }
+    }
+    
+    public static void GetRecordsByLimits(Integer LimitValue, Integer offsetValue){
+        List<Account> lstAccounts = [SELECT Id, Name, Rating, Industry, AnnualRevenue FROM Account
+                                     Order By Name Limit : LimitValue Offset:offsetValue];
+        if(!lstAccounts.isEmpty()){
+            for(Account acc : lstAccounts){
+                System.debug('Record is : ' + acc);
+            }
+        }
+    }
 }

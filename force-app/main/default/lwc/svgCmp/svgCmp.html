@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="SVG in Lightning Web Component">
+        <div class="slds-p-left_medium">
+            <div class="slds-p-left_medium">
+                <div>
+                    <p class="slds-text-heading_small">Using HTML:</p>
+                    <svg version="1.1" baseProfile="full" width="300" height="150" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="50" fill="orange" />
+                        <circle cx="150" cy="75" r="25" stroke="blue" stroke-width="1" fill="white" />
+                        <rect width="100%" height="50" y="100" fill="green" />
+                    </svg>
+                </div>
+                <br />
+                <p class="slds-text-heading_small">Using Static Resource: </p>
+                <svg xmlns="http://www.w3.org/2000/svg">
+                    <use xlink:href={sampleSvg}></use>
+                </svg>
+            </div>
+        </div>
+    </lightning-card>
+</template>

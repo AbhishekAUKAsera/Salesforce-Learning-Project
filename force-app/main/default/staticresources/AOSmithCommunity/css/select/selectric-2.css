@@ -1,0 +1,551 @@
+/*======================================
+  Selectric
+======================================*/
+.selectricWrapper {
+  position: relative;/*relative*/
+  cursor: pointer;
+  margin-top: 2%;
+}
+
+.selectricResponsive {
+  width: 100%;
+}
+
+.selectric {
+  border: 1px solid #809D42;
+  background: #F8F8F8;
+  position: relative;
+  /* margin-right: -136%; */
+  -webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+            -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+            box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  margin-left: 9%;
+  margin-top:-54px;
+  height:40px;
+  width: 47.6%;
+}
+.selectric .label {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 38px 0 10px;
+  font-size: 14px;
+  line-height: 38px;
+  color: #000;
+  font-weight:normal;
+  height: 38px;
+  padding: .2em .16em .3em;
+}
+.selectric .button {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 65px;
+  height: 40px;
+  color: #fff;
+  text-align: center;
+  font: 0/0 a;
+  *font: 20px/38px Lucida Sans Unicode, Arial Unicode MS, Arial;
+  /* IE10 Consumer Preview */ 
+background-image: -ms-linear-gradient(top, #A8C768 0%, #809D42 100%);
+
+/* Mozilla Firefox */ 
+background-image: -moz-linear-gradient(top, #A8C768 0%, #809D42 100%);
+
+/* Opera */ 
+background-image: -o-linear-gradient(top, #A8C768 0%, #809D42 100%);
+
+/* Webkit (Safari/Chrome 10) */ 
+background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #A8C768), color-stop(1, #809D42));
+
+/* Webkit (Chrome 11+) */ 
+background-image: -webkit-linear-gradient(top, #A8C768 0%, #809D42 100%);
+
+/* W3C Markup, IE10 Release Preview */ 
+background-image: linear-gradient(to bottom, #A8C768 0%, #809D42 100%);
+}
+.selectric .button:after {
+  content: " ";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  border-bottom: none;
+}
+
+.selectricHover .selectric {
+  border-color: #C4C4C4;
+}
+.selectricHover .selectric .button {
+  color: #fff;
+}
+.selectricHover .selectric .button:after {
+  border-top-color: #fff;
+}
+
+.selectricOpen {
+  z-index: 9999;
+}
+.selectricOpen .selectric {
+  border-color: #C4C4C4;
+}
+.selectricOpen .selectricItems {
+  display: block;
+  border-radius: 18px;
+  margin-left: 10%;
+  width: 45.5%!important;
+  top:-13px;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) 
+{ 
+::i-block-chrome,.selectricOpen .selectricItems
+
+{
+    margin-top: 54px!important;
+}
+
+}
+
+.selectricDisabled {
+  filter: alpha(opacity=50);
+  opacity: 0.5;
+  cursor: default;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+}
+
+.selectricHideSelect {
+  position: relative;
+  overflow: hidden;
+  width: 0;
+  height: 0;
+}
+.selectricHideSelect select {
+  position: absolute;
+  left: -100%;
+  display: none;
+}
+
+.selectricInput {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  outline: none !important;
+  border: none !important;
+  *font: 0/0 a !important;
+  background: none !important;
+}
+
+.selectricTempShow {
+  position: absolute !important;
+  visibility: hidden !important;
+  display: block !important;
+}
+
+/* Items box */
+.selectricItems {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #F8F8F8;
+  border: 1px solid #C4C4C4;
+  z-index: -1;
+  box-shadow: 0 0 10px -6px;
+}
+.selectricItems .selectricScroll {
+  height: 100%;
+  overflow: auto;
+  border-radius: 18px;
+}
+.selectricAbove .selectricItems {
+  top: auto;
+  bottom: 54px;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) 
+{ 
+::i-block-chrome,.selectricAbove .selectricItems 
+
+{
+    
+top: auto;
+bottom: 100%;
+
+}
+
+}
+
+.selectricItems ul, .selectricItems li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  min-height: 20px;
+  text-align:left;
+}
+.selectricItems li {
+  display: block;
+  padding: 8px;
+  border-top: 1px solid #FFF;
+  border-bottom: 1px solid #EEE;
+  color: #666;
+  cursor: pointer;
+}
+.selectricItems li.selected {
+  background: #DDE4CE;
+  color: #444;
+}
+.selectricItems li:hover {
+  background: #DDE4CE;
+  color: #444;
+}
+.selectricItems .disabled {
+  filter: alpha(opacity=50);
+  opacity: 0.5;
+  cursor: default !important;
+  background: none !important;
+  color: #666 !important;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+}
+.selectricItems .selectricGroup .selectricGroupLabel {
+  font-weight: bold;
+  padding-left: 10px;
+  cursor: default;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+  background: none;
+  color: #444;
+}
+.selectricItems .selectricGroup.disabled li {
+  filter: alpha(opacity=100);
+  opacity: 1;
+}
+.selectricItems .selectricGroup li {
+  padding-left: 25px;
+}
+
+@media only screen and (min-width:320px) and (max-width:349px)
+{
+.selectric
+{
+  margin-left: 7%;
+  height: 36px;
+  margin-top:-29px;
+  width:184%!important;
+}
+
+.selectric .label
+{
+margin-top:-6px;
+}
+
+.selectric .button
+{
+right: -13%;
+}
+
+.selectric .button
+{
+height: 38px;
+  width: 55px;
+  margin-top: -2px;
+}
+
+.selectricOpen .selectricItems
+{
+width: 242%!important;
+}
+}
+
+/*@media only screen and (min-width:559px) and (max-width:573px)
+{
+.selectric 
+{
+  margin-right: -58%!important;
+  margin-left: 17%!important;
+  height: 36px!important;
+}
+
+.selectricWrapper
+{
+margin-top: 4%!important;
+}
+
+#edit_span
+{
+margin-left: 16%!important;
+  top: 212%!important;
+  position: absolute!important;
+}
+
+#separator2
+{
+margin-top: 7%!important;
+}
+}*/
+
+@media only screen and (min-width:1780px) and (max-width:1870px)
+{
+.selectric 
+{
+  border: 1px solid #809D42;
+  background: #F8F8F8;
+  position: relative;
+  /* margin-right: -226%/*-223%*/; */
+  -webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  /* margin-left: 54%/*47%*/; */
+  /* margin-top: -50px/*-42px*/; */
+  height: 40px;
+  width: 46%;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 45.5%!important;
+}
+}
+
+@media only screen and (min-width:1871px) and (max-width:1924px)
+{
+.selectric 
+{
+  border: 1px solid #809D42;
+  background: #F8F8F8;
+  position: relative;
+  /* margin-right: -236%/*-223%*/; */
+  -webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+  /* margin-left: 54.9%/*47%*/; */
+  margin-top: -50px/*-42px*/;
+  height: 40px;
+  width: 45.6%;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 45.5%!important;
+}
+}
+
+@media only screen and (min-width:2549px) and (max-width:2565px)
+{
+.selectric
+{
+width:44.8%!important;
+}
+
+#tooltipButton
+{
+margin-left:3%;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 44.5%!important;
+}
+}
+
+@media only screen and (min-width:1659px) and (max-width:1687px)
+{
+.selectric
+{
+width: 46.4%!important;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 45.5%!important;
+}
+}
+
+@media only screen and (min-width:1591px) and (max-width:1607px)
+{
+.selectric
+{
+width: 46.7%!important;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 46.5%!important;
+}
+}
+
+@media only screen and (min-width:1433px) and (max-width:1441px)
+{
+.selectric
+{
+width: 47.1%!important;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 45.5%!important;
+}
+}
+
+@media only screen and (min-width:1130px) and (max-width:1161px)
+{
+.selectric
+{
+width: 48.5%!important;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 46.5%!important;
+}
+
+}
+
+@media only screen and (min-width:1011px) and (max-width:1027px)
+{
+.selectric
+{
+width: 49.5%!important;
+}
+
+.selectricOpen .selectricItems
+{
+margin-left: 9%;
+width: 45.5%!important;
+}
+}
+
+/*View Label issue*/
+@media only screen and (min-width:900px) and (max-width:1006px)
+{
+.selectric
+{
+margin-left: 11.5%!important;
+}
+
+#search_styleD
+{
+margin-left: 3%!important;
+}
+}
+
+/*View label is getting hidden behind Picklist, Picklist and second Search Box are overlapping*/
+@media only screen and (min-width:553px) and (max-width:573px)
+{
+.selectric
+{
+margin-left: 11.5%!important;
+width: 44%;
+}
+
+#search_styleD
+{
+margin-left: 0!important;
+}
+}
+
+@media only screen and (min-width:574px) and (max-width:584px)
+{
+.selectric
+{
+margin-left: 12%!important;
+width: 44%;
+}
+}
+
+@media only screen and (min-width:585px) and (max-width:799px)
+{
+.selectric
+{
+margin-left: 12%!important;
+}
+
+#search_styleD
+{
+margin-left: 38.5%!important;
+}
+}
+
+@media only screen and (min-width:800px) and (max-width:899px)
+{
+.selectric
+{
+margin-left: 12%!important;
+}
+
+#search_styleD
+{
+margin-left: 33.5%!important;
+}
+}
+
+@media only screen and (min-width:900px) and (max-width:1006px)
+{
+
+#search_styleD
+{
+margin-left: 38%!important;
+}
+}
+
+@media only screen and (min-width:1011px) and (max-width:1026px)
+{
+
+#search_styleD
+{
+margin-left: 31%!important;
+}
+}
+
+@media only screen and (min-width:1027px) and (max-width:1027px)
+{
+#search_styleD
+{
+margin-left: 2%!important;
+}
+}
+
+@media only screen and (min-width:1028px) and (max-width:1161px)
+{
+
+.selectric
+{
+margin-left: 10%!important;
+}
+
+#search_styleD
+{
+margin-left: 26%!important;
+}
+}

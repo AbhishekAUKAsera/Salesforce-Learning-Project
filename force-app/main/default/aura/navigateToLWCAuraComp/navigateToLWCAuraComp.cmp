@@ -1,0 +1,5 @@
+<aura:component implements="force:lightningQuickAction">
+
+    <c:navToNewContactWithDefaultValues></c:navToNewContactWithDefaultValues>
+
+</aura:component>

@@ -1,0 +1,18 @@
+h1{
+    font-size : xx-large;
+    color: rosybrown;
+}
+
+.first{
+    font-size : xx-large;
+    color: darkgray; 
+}
+.second{
+    font-size : xx-large;
+    color: royalblue; 
+}
+/*If You want to apply css to complete child component from parent component then
+c-child-example{
+    display: block;
+    background: mediumaquamarine;
+}*/

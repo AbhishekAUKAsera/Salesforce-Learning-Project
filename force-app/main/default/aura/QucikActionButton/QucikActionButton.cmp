@@ -1,0 +1,10 @@
+<aura:component implements="force:lightningQuickAction">
+    <aura:attribute name="message" type="String"/>
+    <p>Message of the day: {!v.message}</p>
+    <div>
+        <lightning:button label="i have created."
+            onclick="{!c.handleClick}"/>
+        <lightning:button label="Today is message!"
+            onclick="{!c.handleClick}"/>
+    </div>
+</aura:component>

@@ -1,0 +1,7 @@
+<template>
+  <lightning-card title="Parent LWC" icon-name="standard:account">
+    <p class="slds-text-align_center">COUNT:{countValue}</p>
+    <c-child-lwc-by-salesforce-noob onsubstract={handleDecrement} onadd={handleIncrement}
+    onmultiply={handleMultiply}></c-child-lwc-by-salesforce-noob>
+  </lightning-card>
+</template>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Here we are calling the LeadConvert Method of AutoConvertLeads Class</description>
+        <name>Calling_AutoConvertLeads_class_LeadConvert_Method</name>
+        <label>Calling AutoConvertLeads class LeadConvert Method</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>AutoConvertLeads</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>leadIds</name>
+            <value>
+                <elementReference>varLeadRecordIds</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>AutoConvertLeads</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <description>https://www.pantherschools.com/how-to-use-lightning-flow-as-list-view-in-salesforce</description>
+    <environments>Default</environments>
+    <interviewLabel>Convert Lead using List View Button {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Convert Lead using List View Button</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Pop_up_to_Show_Banner</name>
+        <label>Pop up to Show Banner</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Calling_AutoConvertLeads_class_LeadConvert_Method</targetReference>
+        </connector>
+        <fields>
+            <name>Message</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Click Next to Convert the Selected Lead Records&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Pop_up_to_Show_Banner</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>vaLeadRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead</objectType>
+    </variables>
+    <variables>
+        <name>varLeadRecordIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

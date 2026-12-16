@@ -1,0 +1,58 @@
+<template>
+    <div>
+            <lightning-card class="divSize"> 
+            <div style="text-align: center;">SalesforceCodex Field's Access Explorer</div>
+    
+            <lightning-layout multiple-rows>
+                    <lightning-layout-item size="2" padding="around-small">
+                                            <lightning-combobox
+                                            name="Users"
+                                            label="Users"
+                                            value=""
+                                            placeholder="Select User"
+                                            options={users}
+                                            onchange={handleUserChange}
+                                            required
+                     >
+                    </lightning-combobox>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2" padding="around-small">
+                            <lightning-combobox name="objectName" 
+                            label="Object"
+                            value="" 
+                            placeholder="Select Object" 
+                            options={objects} 
+                            onchange={handleObjectChange}
+                            required></lightning-combobox>
+                    </lightning-layout-item>
+                     <lightning-layout-item size="2" padding="around-small">
+                            <lightning-combobox
+                            name="Fields"
+                            label="Fields"
+                            value=""
+                            placeholder="Select Field"
+                            options={fields}
+                            onchange={handleFieldChange}
+                    ></lightning-combobox> 
+                     </lightning-layout-item>
+                    
+                    <lightning-layout-item size="4" padding="around-small">
+                            <div class="slds-m-around--medium">
+                            <lightning-button label="Get Users Access" title="Get Users Access" onclick={handleClick}>
+                            </lightning-button>
+                            </div>
+                    </lightning-layout-item>
+            </lightning-layout>
+            </lightning-card>
+            <lightning-card title="Field Access">
+                    <br />
+                    <div style="width: auto;">
+                          <lightning-datatable data={data}
+                                               columns={columns}
+                                               key-field="Id">
+                          </lightning-datatable>
+              
+                    </div>
+                  </lightning-card>
+    </div>
+</template>

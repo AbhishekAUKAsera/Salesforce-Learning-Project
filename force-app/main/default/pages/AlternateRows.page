@@ -1,0 +1,37 @@
+<apex:page standardStylesheets="false" controller="AlternateRowsController" renderAs="pdf">
+     <style>
+        .alternateRow:nth-child(even) { background-color: green; }
+        .alternateRow:nth-child(odd) { background-color: skyblue; }
+    </style>
+    <!--
+    <table border = "1px" style="text-align: center">
+        <tr style="font-weight:bold">
+            <td>Name</td>
+            <td>Account Number</td>
+            <td>Website</td>
+        </tr>
+        <apex:repeat value="{!lstAccounts}" var="acc">
+            <tr class="alternateRow">
+                <td>{!acc.Name}</td>
+                <td>{!acc.AccountNumber}</td>
+                <td>{!acc.Website}</td>
+        	</tr>
+        </apex:repeat>
+    </table> -->
+    <apex:variable value="{!1}" var="counter" />
+    <table border="1px" style="text-align: center">
+    <tr style="font-weight: bold">
+        <td>Name</td>
+        <td>Account Number</td>
+        <td>Website</td>
+    </tr>
+    <apex:repeat value="{!lstAccounts}" var="acc">
+        <tr style="background-color:{!IF(mod(counter,2)==0, '#e0edd8','#dbcfce')}">
+            <td>{!acc.Name}</td>
+            <td>{!acc.AccountNumber}</td>
+            <td>{!acc.Website}</td>
+        </tr>
+        <apex:variable value="{!counter+1}" var="counter" />
+    </apex:repeat>
+</table>
+</apex:page>

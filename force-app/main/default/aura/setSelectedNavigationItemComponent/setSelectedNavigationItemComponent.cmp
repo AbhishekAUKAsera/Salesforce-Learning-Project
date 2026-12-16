@@ -1,0 +1,4 @@
+<aura:component implements="flexipage:availableForAllPageTypes" description="My Lightning Component">
+    <lightning:navigationItemAPI aura:id="navigationItemAPI" />
+    <lightning:button label="Set Navigation Item" onclick="{! c.setSelectedNavigationItem }" />
+</aura:component>

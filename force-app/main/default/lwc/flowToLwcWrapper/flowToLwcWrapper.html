@@ -1,0 +1,24 @@
+<template>
+    <lightning-tabset>
+        <lightning-tab label="SObject">
+            <div class="scroller slds-card">
+                <pre>{jsonInputValue}</pre>
+            </div>
+        </lightning-tab>
+        <lightning-tab label="SObject List">
+            <div class="scroller slds-card">
+                <pre>{jsonInputValueList}</pre>
+            </div>
+        </lightning-tab>
+        <lightning-tab label="Apex Wrapper">
+            <div class="scroller slds-card">
+                <pre>{jsonInputApexType}</pre>
+            </div>
+        </lightning-tab>
+        <lightning-tab label="Apex Wrapper List">
+            <div class="scroller slds-card">
+                <pre>{jsonInputApexTypeList}</pre>
+            </div>
+        </lightning-tab>
+    </lightning-tabset>
+</template>

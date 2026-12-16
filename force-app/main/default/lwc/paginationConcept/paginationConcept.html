@@ -1,0 +1,25 @@
+<template>
+    <lightning-card>
+        <lightning-input class="searchbar" label="Search" value={keyword}
+        onchange={handleKeyWordChange}></lightning-input>
+
+        <lightning-combobox class="combobox" name="Number of Records" value={recordsPerPage}
+        placeholder={recordsPerPage} options={comboBoxOptions} onchange={handleComboboxChange}></lightning-combobox>
+
+        <lightning-datatable class="datatable" columns={columns} key-field="Id" data={data}
+        onsort={handleSort} sorted-by={sortedField} sorted-direction={sortDirection}>
+        </lightning-datatable>
+
+        <div class="nav-buttons">
+            <template if:false={isFirstPage}>
+                <button onclick={handlePreviousPage}>Previous Page</button>
+            </template>
+            <template if:false={isLastPage}>
+                <button onclick={handleNextPage}>Next Page</button>
+            </template>
+        </div>
+        <div class="page-info">
+            Total
+        </div>
+    </lightning-card>
+</template>

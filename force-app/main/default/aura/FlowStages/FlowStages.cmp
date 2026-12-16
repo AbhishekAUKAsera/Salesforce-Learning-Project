@@ -1,0 +1,9 @@
+<aura:component implements="lightning:availableForFlowScreens">
+    <aura:attribute name="currentStage" type="String" />
+    <aura:attribute name="activeStages" type="String[]" />
+	<lightning:progressIndicator currentStep="{!v.currentStage}" type="base" variant="base"> <!--hasError="true" -->
+       <aura:iteration items="{!v.activeStages}" var="step">
+           <lightning:progressStep label="{!step}" value="{!step}"/>
+       </aura:iteration>
+   </lightning:progressIndicator>
+</aura:component>

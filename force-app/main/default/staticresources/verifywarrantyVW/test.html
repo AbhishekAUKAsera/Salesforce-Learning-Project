@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Verify Warranty</title>
+<link rel="stylesheet" href="bootstrapFix.css">
+<link rel="stylesheet" href="verify-warranty.css">
+<link rel="stylesheet" href="search-boxVW.css">
+<style>
+html, body{padding:0px; margin:0px;}
+.zeroBox{padding:0px; margin:0px;}
+</style>
+</head>
+<body>
+<div class="container">
+	<div class="row">
+    	<div class="col-xs-12 col-sm-3 col-sm-offset-3 col-md-2 col-md-offset-4 col-lg-2 col-lg-offset-4" style="padding:0px;">
+		<div id="searchContainer"><label id="labelStyle" style=" padding-right:10px;">Enter Asset Serial #</label></div>
+		</div>
+      	<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" style="padding:0px;">
+        	<div id="searchContainer">
+				<input type="text" id="search" placeholder="Type here" size="21" maxlength="120"><input type="button" onclick="validateSearchBox();" value="search" id="submit">
+			</div>
+        </div>
+    </div>
+    <div class="row">
+    	<div class="col-xs-12 col-sm-8 col-sm-offset-4 col-md-8 col-md-offset-4 col-lg-8 col-lg-offset-4" style="color: red !important; padding:10px;">
+        	We are unable to locate the entered Asset Serial Number. Please try again.
+        </div>
+    </div>
+    <div class="row">
+    	<div class="col-xs-12 col-sm-8 col-sm-offset-4 col-md-8 col-md-offset-4 col-lg-8 col-lg-offset-4">
+            <span xmlns="http://www.w3.org/1999/xhtml" id="j_id0:j_id4:idOutputPanel">
+                <span id="j_id0:j_id4:idAssetInfoPage"><span id="j_id0:j_id4:idAssetInfo">
+                    <p class="topHeading">Warranty Validation Information</p> 
+                    <div id="formId">
+                        <ul>
+                            <li class="clsli"><span class="clsSpanHeading">Serial Number</span> <span class="clsSpan">0838T428043</span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Material Number</span> <span class="clsSpan">100028497</span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Model</span> <span class="clsSpan">E1F50RD045V STP USC NC '05</span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Manufacture Date</span> <span class="clsSpan">09/25/2008</span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Warranty Tank Expiration Date</span> <span class="clsSpan"></span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Warranty Parts Expiration Date</span> <span class="clsSpan"></span></li>
+                            <li class="clsli"><span class="clsSpanHeading">Warranty Disclaimers</span> <span class="clsSpan"></span></li>
+                        </ul>
+                    </div>
+                </span>
+                <div id="formId1" style="height: 53px; display:none; margin-top: 8%;">
+                    <ul>
+                        <li style="margin-left: -1.5em; font-size: 112%; font-weight: bold; color:red;">We are unable to locate the entered Asset Serial Number. Please try again.</li>
+                    </ul>
+                </div>
+                </span>
+           </span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<template>
+    <div class="slds-card">
+        <lightning-input label="Name" name="name" onchange={getName}></lightning-input>
+    </div>  
+    <div class="slds-card" if:true={showButton}>
+        <lightning-button label="Simple button" name="Simple button" ></lightning-button>
+    </div>
+</template>

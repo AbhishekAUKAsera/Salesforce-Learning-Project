@@ -1,0 +1,70 @@
+.select-wrapper{
+		/*float: left;*/
+		display: inline-block;
+		border: 0px solid #d8d8d8;            
+		background: url("dropdown.png") no-repeat right center;
+		cursor: pointer;
+		border-top-right-radius: 15px 13px;
+  		border-bottom-right-radius: 15px 13px;
+		border-top-left-radius: 10px 10px;
+  		border-bottom-left-radius: 10px 10px;
+		margin-left:2%;
+	}
+	.select-wrapper, .select-wrapper select{
+		width: 52%;
+		height: 34px;
+		line-height: 33px;
+		
+		
+	}
+	/*.select-wrapper:hover{
+		background: url("dropdown-hover.png") no-repeat right center;
+		border-color: #239fdb;
+
+	}*/
+	.select-wrapper .holder{
+		display: block;
+		margin: 0 22px 0 0px;
+		padding-left:5px;
+		white-space: nowrap;            
+		overflow: hidden;
+		cursor: pointer;
+		position: relative;
+		z-index: 10;
+		border-radius:10px;
+		border:1px solid #d8d8d8;
+		background:#fff;
+		height:33px;
+	}
+	.select-wrapper select{
+		margin: 0;
+		position: absolute;
+		z-index: 2;            
+		cursor: pointer;
+		outline: none;
+		opacity: 0;
+		/* CSS hacks for older browsers */
+		_noFocusLine: expression(this.hideFocus=true); 
+		-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+		filter: alpha(opacity=0);
+		-khtml-opacity: 0;
+		-moz-opacity: 0;
+	}
+    /* Let's Beautify Our Form */
+	form{
+        margin: 20px;
+    }
+    /*input[type="submit"]{
+        float: left;
+        background: #d8d8d8;
+        border: 1px solid #c4c4c4;
+        margin-left: 10px;
+        padding: 4px 10px;
+        cursor: pointer;
+        outline: none;
+    }
+    input[type="submit"]:hover{
+        color: #fff;
+        border-color: #1b7aa9;
+        background-color: #239fdb;
+    }*/

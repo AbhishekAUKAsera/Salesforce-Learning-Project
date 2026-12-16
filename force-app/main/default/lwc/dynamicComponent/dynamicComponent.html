@@ -1,0 +1,12 @@
+<template>
+    <lightning-card variant="Narrow" title="Dynamic Component" icon-name="standard:account">
+        <lightning-button-icon icon-name="utility:down" variant="border-filled"> </lightning-button-icon>
+            <p class="slds-p-horizontal_small">
+                This is a Parent Component named -> dynamicComponent
+                <br/>
+                <lightning-button variant="neutral" label="Switch Template" icon-name="utility:setup" onclick={handleClick}></lightning-button>
+            </p>
+            <p slot="footer">Card Footer</p>
+
+    </lightning-card>
+</template>

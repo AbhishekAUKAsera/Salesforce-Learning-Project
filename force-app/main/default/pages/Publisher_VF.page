@@ -1,0 +1,24 @@
+<apex:page controller="AccountController">
+    <script>
+        //Load the Message Channel Token in a Variable..
+        var ACCOUNTLMC = "{!$MessageChannel.AccountMessageChannel__c}";
+        function handleOnClick(accountId)
+        {
+            const payload = {
+                recordId : accountId,
+                recordData : {value : "MESSAGE FROM PUBLISHER VF PAGE"},
+                recordSource : "VF Page"
+            }
+            sforce.one.publish(ACCOUNTLMC, payload);
+        }
+    </script>
+    <apex:form >
+        <apex:pageblock >
+            <apex:pageBlockTable value="{!Accounts}" var="accObj">
+                <apex:column headerValue="Account Name">
+                    <a href="#" onclick="handleOnClick('{!accObj.Id}');" >{!accObj.name}</a>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageblock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,33 @@
+.globalHeaderBar .zen-select .zen-trigger
+{
+padding: 0 4px 0 18px!important;
+font-size: 12px!important;
+}
+
+.globalHeaderBar .zen-options a
+{
+padding: 0 4px 0 18px!important;
+font-size: 12px!important;
+}
+
+.globalHeaderBar
+{
+margin: -20px -10px!important;
+}
+
+.zen .zen-tabMenu a
+{
+font-size: 0.9em!important;
+}
+
+/*Logo issue in Mozilla - 12-06-2015 Start*/
+
+@-moz-document url-prefix() 
+{
+    body #AppBodyHeader .phHeaderCustomLogo /*.zen #appHeaderTop.zen-headerTop*/
+    {       
+        margin-top:20px!important;
+    }
+}
+
+/*Logo issue in Mozilla - 12-06-2015 End*/

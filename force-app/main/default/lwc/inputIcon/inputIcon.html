@@ -1,0 +1,38 @@
+<template>
+  <lightning-card title="LWC Input with icons">
+    <div class="slds-var-p-around_medium">
+      <div class="slds-is-relative">
+        <lightning-icon
+          size="x-small"
+          icon-name="utility:email"
+          title="Email"
+          alternative-text="Email"
+          class="input-icon icon-right"
+        >
+        </lightning-icon>
+        <lightning-input
+          type="text"
+          label="Email"
+          class="icon-right"
+        ></lightning-input>
+      </div>
+      <!--Password Field-->
+      <div class="slds-is-relative">
+        <lightning-icon
+          size="x-small"
+          icon-name={passwordIcon}
+          title="Email"
+          alternative-text="Email"
+          class="input-icon icon-right"
+          onclick={passwordHandler}
+        >
+        </lightning-icon>
+        <lightning-input
+          type={passwordType}
+          label="Password"
+          class="icon-right"
+        ></lightning-input>
+      </div>
+    </div>
+  </lightning-card>
+</template>

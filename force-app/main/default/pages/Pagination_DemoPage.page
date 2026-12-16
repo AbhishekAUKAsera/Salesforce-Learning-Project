@@ -1,0 +1,19 @@
+<apex:page StandardController="Opportunity" recordSetVar="Opportunities" Extensions="Oppne">
+ <apex:pageblock title="Viewing Opportunites">
+  <apex:form id="theForm">
+   <apex:pageblockSection >
+    <apex:dataList value="{!Opportunities}" var="Opp">
+     {!Opp.Name}
+    </apex:dataList>
+   </apex:pageblockSection>
+   
+   <Apex:panelGrid columns="4">
+    <apex:commandLink action="{!first}">First</apex:commandLink>
+    <apex:commandLink action="{!Next}">Next</apex:commandLink>
+    <apex:commandLink action="{!Previous}">Previous</apex:commandLink>
+    <apex:commandLink action="{!last}">Last </apex:commandLink>
+   </Apex:panelGrid>
+  </apex:form>
+ </apex:pageblock>
+  
+</apex:page>

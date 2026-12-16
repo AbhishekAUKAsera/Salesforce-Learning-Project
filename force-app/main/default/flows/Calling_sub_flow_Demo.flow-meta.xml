@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <description>Autolaunched Flow called as sub Flow in Record trigger Flow</description>
+    <environments>Default</environments>
+    <interviewLabel>Calling sub flow Demo {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Calling sub flow Demo</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Call_SubFlow</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <subflows>
+        <description>calling Demo_Autolaunched_Flow as sub flow in record trigger flow</description>
+        <name>Call_SubFlow</name>
+        <label>Call SubFlow</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <flowName>Demo_Autolaunched_Flow</flowName>
+    </subflows>
+</Flow>

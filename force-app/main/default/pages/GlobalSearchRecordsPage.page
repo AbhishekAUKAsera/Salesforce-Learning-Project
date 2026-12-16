@@ -1,0 +1,54 @@
+<apex:page Controller="GlobalSearchRecordsController" setup="false" sidebar="false" showheader="true" tabstyle="Position__c">
+  <apex:sectionHeader title="Search" subtitle="Global Search"/>
+  <apex:form >
+    <apex:pageBlock title="Global Search Block">
+        <apex:pageBlockSection title="SearchRecords" columns="2" collapsible="false">
+            <apex:inputText label="Enter Search Text : " html-placeholder="Enter Search Text" value="{!searchText}"/>
+            <apex:commandButton value="Search Records" action="{!SearchRecords}" rerender="accBlock, conBlock, ldBlock, posBlock"/>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+    <apex:pageBlock title="Matching Accounts : ({!lstAccounts.size})" id="accBlock">
+        <apex:pageBlockTable value="{!lstAccounts}" var="acc">
+            <apex:column value="{!acc.Name}"/>
+            <apex:column value="{!acc.Rating}"/>
+            <apex:column value="{!acc.Industry}"/>
+            <apex:column value="{!acc.AnnualRevenue}"/>
+            <apex:column value="{!acc.Type}"/>
+            <apex:column value="{!acc.Phone}"/>
+            <apex:column value="{!acc.Fax}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    <apex:pageBlock title="Matching Contacts : ({!lstContacts.size})" id="conBlock">
+        <apex:pageBlockTable value="{!lstContacts}" var="con">
+            <apex:column value="{!con.FirstName}"/>
+            <apex:column value="{!con.LastName}"/>
+            <apex:column value="{!con.Title}"/>
+            <apex:column value="{!con.Email}"/>
+            <apex:column value="{!con.Fax}"/>
+            <apex:column value="{!con.MailingCity}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    <apex:pageBlock title="Matching Leads : ({!lstLeads.size})" id="ldBlock">
+        <apex:pageBlockTable value="{!lstLeads}" var="ld">
+            <apex:column value="{!ld.FirstName}"/>
+            <apex:column value="{!ld.LastName}"/>
+            <apex:column value="{!ld.Title}"/>
+            <apex:column value="{!ld.Company}"/>
+            <apex:column value="{!ld.Status}"/>
+            <apex:column value="{!ld.Rating}"/>
+            <apex:column value="{!ld.Industry}"/>
+            <apex:column value="{!ld.AnnualRevenue}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    <apex:pageBlock title="Matching Positions : ( {!lstPositions.size})" id="posBlock">
+        <apex:pageBlockTable value="{!lstPositions}" var="pos">
+            <apex:column value="{!pos.Name}"/>
+            <apex:column value="{!pos.Location__c}"/>
+            <apex:column value="{!pos.Hr_Contact_Number__c}"/>
+            <apex:column value="{!pos.Status__c}"/>
+            <apex:column value="{!pos.Max_Pay__c}"/>
+            <apex:column value="{!pos.Milestone_Date__c}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>

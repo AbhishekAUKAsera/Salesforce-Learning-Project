@@ -1,0 +1,38 @@
+<apex:page showHeader="false" controller="WrapperListSortCntrl" >
+    <html>  
+        <head>  
+          <apex:slds />  
+        </head>  
+        <body>  
+          <apex:form >  
+            
+       
+               My Product  
+
+               <table class="slds-table slds-table--bordered">  
+                <thead>  
+                  <tr>  
+                    <th> Select</th>  
+                    <th> Name </th>  
+                    <th> Product Family </th>  
+                    <th> Description</th>  
+                    <th> Active</th>  
+                  </tr>  
+                </thead>  
+                <tbody>  
+                    <apex:repeat value="{!ProductList}" var="p">  
+                      <tr>  
+                        <td><apex:inputcheckbox value="{!p.selectcheck }" styleClass="slds-checkbox"/></td>  
+                        <td>{!p.prd.Name}</td>  
+                        <td>{!p.prd.Family}</td>  
+                        <td>{!p.prd.Description}</td>  
+                        <td>{!p.prd.IsActive}</td>  
+                      </tr>  
+                    </apex:repeat>  
+                  </tbody>  
+                </table>
+         </apex:form>
+         </body>
+    </html>
+              
+</apex:page>

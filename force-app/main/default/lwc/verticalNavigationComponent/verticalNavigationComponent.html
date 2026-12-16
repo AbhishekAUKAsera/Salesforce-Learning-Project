@@ -1,0 +1,40 @@
+<template>
+    <!--<lightning-card>-->
+    <div class="demo-only" style="width:320px">
+        <nav class="slds-nav-vertical" aria-label="Sub page">
+            <div class="slds-nav-vertical__section">
+                <!--<h2 id="entity-header" class="slds-nav-vertical__title"></h2>-->
+                <!--<ul aria-describedby="entity-header">-->
+                <template for:each={menus} for:item="menu">
+                    <!--******OLD APPROACH*******-->
+                    <!--  
+                        <li class='slds-nav-vertical__item' key={menu.name} data-id={menu.Id} data-name={menu.name}
+                            data-label={menu.label} data-description={menu.description} onclick={shareDetail}>
+                            <div>
+                                <a href="#" class="slds-nav-vertical__action slds-text-heading_small slds-nav-vertical_radio-faux">{menu.label}</a>
+                                <span class="slds-nav-vertical__action slds-text-body_regular slds-nav-vertical_radio-faux"
+                                    style="line-height: 0.1;">{menu.description}</span>
+                            </div>
+                        </li> -->
+                    <!--******OLD APPROACH*******-->
+
+                    <!--******NEW APPROACH*******-->
+                    <div key={menu.Id}>
+                        <fieldset class="slds-nav-vertical">
+                            <span class="slds-nav-vertical__item">
+                                <input type="radio" id={menu.Id} value={menu.Id}
+                                    name="unique-id-example" checked="" />
+                                <label class="slds-nav-vertical__action" for={menu.Id}>
+                                    <span class="slds-nav-vertical_radio-faux" data-id={menu.Id} data-name={menu.name}
+                                    data-label={menu.label} data-description={menu.description} onclick={shareDetail}>{menu.label}<br/>{menu.description}</span>
+                                </label>
+                            </span>
+                        </fieldset>
+                    </div>
+                </template>
+                <!--</ul>-->
+            </div>
+        </nav>
+    </div>
+    <!--</lightning-card>-->
+</template>

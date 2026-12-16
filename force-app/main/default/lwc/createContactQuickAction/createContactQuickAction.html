@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Quick Create Contact">
+      <div class="slds-p-around_small">
+        <lightning-input label="Last Name" value={lastName} onchange={handleLastName}></lightning-input>
+        <lightning-input label="Email" type="email" value={email} onchange={handleEmail}></lightning-input>
+      </div>
+      <div class="slds-p-around_small slds-text-align_right">
+        <lightning-button label="Cancel" onclick={handleCancel} variant="neutral"></lightning-button>
+        <lightning-button label="Save" onclick={handleSave} variant="brand"></lightning-button>
+      </div>
+    </lightning-card>
+  </template>

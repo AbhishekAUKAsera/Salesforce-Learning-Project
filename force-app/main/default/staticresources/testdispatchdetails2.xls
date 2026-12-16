@@ -1,0 +1,3 @@
+ASP Code,Invoice Number,Invoice Date (DD-MM-YYYY),Part Code,Qty,Verified By,Verified Date,Audited By,Audited Date,Courier Name,Docket Number,Docket Date (DD-MM-YYYY),Dispatched Date (DD-MM-YYYY),No of Boxes,Total Weight,Mode Of Transport,ETA,Status,SRI Number,SRI Date
+ASP-6755,INV10210851,,183382-009,10,Verified By,11-06-2019,Audited By,12-06-2019,Fedex,2334,13-06-2019,14-06-2019,1,23,Road,,Sent,,
+ASP-6755,INV10210862,,327783-001,5,Verified By,11-06-2019,Audited By,12-06-2019,Fedex,2334,13-06-2019,14-06-2019,1,23,Road,,SRI,2,14-06-2019

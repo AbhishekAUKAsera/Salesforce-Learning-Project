@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Apex imperative Testing" icon-name="custom:custom14">
+        <div class="slds-var-m-around_medium">
+            <lightning-button label="Load Accounts" onclick={loadAccounts}></lightning-button>
+        </div>
+        <template if:true={Accounts}>
+            <template for:each={Accounts} for:item="acc">
+                <p key={acc.Id}>{acc.Name}</p>
+            </template>
+        </template>
+        <template if:true={Error}>
+            <p>{Error}</p>
+        </template>
+    </lightning-card>
+</template>

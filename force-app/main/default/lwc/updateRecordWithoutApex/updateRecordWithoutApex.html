@@ -1,0 +1,16 @@
+<template>
+  <lightning-card title="Update Record Without Apex">
+    <div class="slds-m-around_medium">
+      <lightning-input label="Id" onchange={handleIdChange}></lightning-input>
+      <lightning-input
+        label="Name"
+        onchange={handleNameChange}
+      ></lightning-input>
+      <lightning-button
+        label="Update Account"
+        variant="brand"
+        onclick={handleUpdateAccount}
+      ></lightning-button>
+    </div>
+  </lightning-card>
+</template>

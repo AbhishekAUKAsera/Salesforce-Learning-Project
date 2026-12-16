@@ -1,0 +1,15 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+    <aura:attribute name="message" type="String"></aura:attribute>
+    <c:greetingService aura:id="greetingService"></c:greetingService>
+
+    <lightning:card title="AURA COMPONENT">
+        <p class="slds-p-horizontal_small">
+            {!v.message}
+        </p>
+
+        <aura:set attribute="actions">
+            <lightning:button variant="brand" label="Click Me" title="Click Me" 
+            onclick="{!c.greetingHandler}"/>
+        </aura:set>
+    </lightning:card>
+</aura:component>

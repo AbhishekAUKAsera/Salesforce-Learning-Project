@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Github</label>
+    <protected>false</protected>
+    <values>
+        <field>Auth_URL__c</field>
+        <value xsi:type="xsd:string">https://github.com/login/oauth/authorize</value>
+    </values>
+    <values>
+        <field>Callback_URL__c</field>
+        <value xsi:type="xsd:string">https://aufinancebank-dev-ed.my.salesforce.com/services/authcallback/Github</value>
+    </values>
+    <values>
+        <field>Consumer_Key__c</field>
+        <value xsi:type="xsd:string">Ov23lifLB8qnC5oFDgv2</value>
+    </values>
+    <values>
+        <field>Consumer_Secret__c</field>
+        <value xsi:type="xsd:string">c1b17277ecd730f355bbf6a6d5ebf2e16bc3279c</value>
+    </values>
+    <values>
+        <field>Scope__c</field>
+        <value xsi:type="xsd:string">repo user gist</value>
+    </values>
+    <values>
+        <field>Token_URL__c</field>
+        <value xsi:type="xsd:string">https://github.com/login/oauth/access_token</value>
+    </values>
+    <values>
+        <field>User_Info_URL__c</field>
+        <value xsi:type="xsd:string">https://api.github.com/user</value>
+    </values>
+</CustomMetadata>

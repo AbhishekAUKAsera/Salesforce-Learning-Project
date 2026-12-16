@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Input for Creating Record" icon-name="custom:custom63">
+        <div class="slds-var-m-around_medium">
+            <lightning-input label="check1" type="checkbox" onchange={handleChange1} checked={check1}>
+            </lightning-input>
+            <lightning-input label="check2" type="checkbox" onchange={handleChange2} checked={check2}>
+            </lightning-input>
+            <!--
+            <lightning-input-field field-name="checkbox_1__c" class="slds-hide" checked onchange={handleSubmit}>
+            </lightning-input-field>
+            <lightning-input-field field-name="checkbox_2__c" class="slds-hide" value=true onchange={handleSubmit}>
+            </lightning-input-field> -->
+
+            <lightning-button label="Save" onclick={saveData} value={}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

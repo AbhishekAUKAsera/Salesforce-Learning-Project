@@ -1,0 +1,27 @@
+<apex:page controller="OAuthGetCaseDetailsController" setup="false" sidebar="false" showheader="true" tabStyle="Order">
+<apex:sectionHeader title="OAuth Authentication" subtitle="Case Details"/> 
+<apex:form >
+    <apex:pageblock title="Case Details Block">
+        <apex:Pageblocksection title="Case Details" columns="2" Collapsible="false">
+            <apex:inputtext label="Enter Case Record ID : " html-placeholder="Enter Case ID" value="{!caseRecordID}"/>
+            <apex:commandButton value="Search Details" action="{!GetCaseDetails}" rerender="pgBlock"/>
+        </apex:Pageblocksection>
+    </apex:pageblock>
+    
+    <apex:pageblock title="Case Details" id="pgBlock">
+        <apex:outputlabel >Access Token Response: {!accessTokenResponse}</apex:outputlabel><br/>
+        <apex:outputlabel > Case Response : {!caseDetailsJSON}</apex:outputlabel> 
+        <apex:PageblockSection title="Case Details" columns="1" collapsible="false">
+            <apex:outputlabel >Case ID : {!caseID}</apex:outputlabel>
+            <apex:outputlabel >Case Number: {!caseNumber}</apex:outputlabel>
+            <apex:outputlabel >Case Status : {!caseStatus}</apex:outputlabel>
+            <apex:outputlabel >Case Priority : {!casePriority}</apex:outputlabel>
+            <apex:outputlabel >Case Type : {!caseType}</apex:outputlabel>
+            <apex:outputlabel >Case Origin : {!caseOrigin}</apex:outputlabel>
+            <apex:outputlabel >Case Reason : {!caseReason}</apex:outputlabel>
+            <apex:outputlabel >Case Subject : {!caseSubject}</apex:outputlabel>
+            <apex:outputlabel >Case Description : {!caseDescription }</apex:outputlabel>
+        </apex:PageblockSection>
+    </apex:pageblock>
+</apex:form>
+</apex:page>

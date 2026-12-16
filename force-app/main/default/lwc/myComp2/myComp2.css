@@ -1,0 +1,10 @@
+@import 'c/cssLibrary';
+
+:host {   /*:host is to apply css to whole component */
+    background: blue;
+    color: white;
+}
+:host(.active1) { /*if the component is called with class active1 then this css will apply or else above one will apply */
+    background: green;
+    color: white;
+}

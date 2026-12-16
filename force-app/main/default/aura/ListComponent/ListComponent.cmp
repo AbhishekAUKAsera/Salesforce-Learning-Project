@@ -1,0 +1,22 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global"
+                controller="ListController">
+
+    <!-- Attributes to store Sobject name, list of records in data attribute, list of columns in columns attribute -->
+    <aura:attribute name="strSobjectName" type="String" default="Account"/>
+    <aura:attribute name="strFieldSet" type="String" default=""/>
+    <aura:attribute name="data" type="Object"/>
+	<aura:attribute name="columns" type="List"/>
+    
+    <!-- Init Handler -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <lightning:card>
+        <h1 class="slds-align_absolute-center">{!v.strSobjectName} Records</h1> <br/>
+        
+        <!-- To display list of records -->
+        <lightning:datatable data="{!v.data}" 
+            columns="{!v.columns}" 
+            keyField="id"/>
+    </lightning:card>
+    
+</aura:component>

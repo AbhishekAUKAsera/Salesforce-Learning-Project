@@ -1,0 +1,6 @@
+<apex:page showHeader="false" sidebar="false" standardController="Case" lightningStylesheets="true">
+    <!--Pass Flow API Name and define Flow Finish Path/Location -->
+    <flow:interview name="Case_Screen" finishLocation="/{!Case.Id}" buttonLocation="bottom">
+    	<apex:param name="CaseId" value="{!Case.Id}"></apex:param> <!--Pass Flow Input Variable CaseId -->
+    </flow:interview>
+</apex:page>

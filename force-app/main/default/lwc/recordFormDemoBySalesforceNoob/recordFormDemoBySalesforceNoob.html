@@ -1,0 +1,36 @@
+<template>
+  <lightning-card title="Record form - ReadOnly Mode">
+    <!--DEFAULT MODE -->
+
+    <!--<lightning-record-form
+      object-api-name={objectApiName}
+      columns="2"
+      layout-type="Full"
+    ></lightning-record-form> -->
+
+    <!--EDIT MODE-->
+    <!--onsubmit -> kisi particular player ka data edit krke save krte hai then onsubmit will get fire.-->
+    <!--<lightning-record-form
+      object-api-name={objectApiName}
+      columns="2"
+      fields={fields}
+      mode="edit"
+      record-id={recordId}></lightning-record-form>-->
+
+       <!--VIEW MODE-->
+      <!--<lightning-record-form
+      object-api-name={objectApiName}
+      columns="2"
+      fields={fields}
+      mode="view"
+      record-id={recordId}></lightning-record-form>-->
+
+      <lightning-record-form
+      object-api-name={objectApiName}
+      columns="2"
+      fields={fields}
+      mode="readonly"
+      record-id={recordId}></lightning-record-form>
+
+  </lightning-card>
+</template>

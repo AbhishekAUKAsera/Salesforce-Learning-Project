@@ -1,0 +1,6 @@
+<aura:component>    
+    <div aura:id="Cmp">
+    <lightning:button aura:id="button1" onclick="{!c.addCSS}" label="Add Style" />
+    <lightning:button aura:id="button2" onclick="{!c.removeCSS}" label="Remove Style" />
+    </div>
+</aura:component>

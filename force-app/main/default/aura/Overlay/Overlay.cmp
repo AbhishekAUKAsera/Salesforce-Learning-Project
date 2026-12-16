@@ -1,0 +1,37 @@
+<!--Lightning Overlay Library will not work in Lightning: Application. It will work in Lightning environment and Community.
+ Lightning Overlay Library is used to open the modal.
+-->
+<aura:component implements="flexipage:AvailableForAllPageTypes,force:hasRecordId">
+    <lightning:overlayLibrary aura:id="overLayLib"/>
+    <lightning:button value="Create Modal" label="Create Modal" onclick="{!c.createModal}"/>
+    <br/>
+    <lightning:navigation aura:id="navigation"/>
+    <lightning:button value="Navigate" label="Navigate" onclick="{!c.navigateURL}"/>
+    
+    {!v.body}
+    
+   <!-- <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Account">
+        <div class="slds-box">
+            <lightning:outputField fieldName="Name" />
+            <lightning:outputField fieldName="Industry" />
+            <lightning:outputField fieldName="Rating" />
+            <lightning:outputField fieldName="SLA__c" />
+            <lightning:outputField fieldName="Phone" />
+        </div>
+    </lightning:recordViewForm> -->
+    
+    <!-- <lightning:recordEditForm onload= "{!c.handleLoad}" recordId="{!v.recordId}" objectApiName="Account" onsubmit="{!c.handleSubmit}"
+      onsuccess="{!c.handleSuccess}">    
+        <lightning:messages /> 
+        
+        <lightning:inputField fieldName="Name" />    
+        <lightning:inputField fieldName="Industry" />
+         <lightning:inputField fieldName="parentId" /> 
+         <div>
+             <lightning:button class="slds-m-top_small" type="submit" label="Create Account" /> 
+         </div>   
+    </lightning:recordEditForm> -->
+    
+    <lightning:button label="Create New Button" value="Create New Button" onclick="{!c.createButton}"/>
+    
+</aura:component>

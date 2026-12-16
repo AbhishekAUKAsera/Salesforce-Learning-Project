@@ -1,0 +1,33 @@
+<!--This component is used to display List if Beers.. -->
+<aura:component >
+    <lightning:overlayLibrary aura:id="overLayLib"/>
+    <aura:attribute name="RecordList" type="Object"/> 
+    <aura:attribute name="beerId" type="String"/>
+    <div>
+        <div class="slds-grid slds-wrap">
+            <aura:iteration items="{!v.RecordList}" var="item">
+                <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                    <lightning:card title="{!item.Name}" footer="{!item.Brewery_Name__c}" iconName="custom:custom7">
+                    <p class="slds-p-horizontal_small">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-3">
+                                <img src="{!$Resource.BeerPic}"/>
+                            </div>
+                            <div class="slds-col slds-size_2-of-3">
+                                Id: {!item.Id__c}<br/>
+                                Name: {!item.Name}<br/>
+                                Alcohol%: {!item.Alcohol__c}                               
+                            </div>
+                        </div>                       
+                    </p> 
+                    <aura:set attribute="actions">
+<!--by passing item in name attribute of lightning:button we are getting the complete detail  -->
+                       <!-- <lightning:button name="{!item}" label="View Details" value="View Details" variant="brand" onclick="{!c.showInfo}"/> -->
+                       <lightning:button name="{!item.Id}" label="View Details" value="View Details" variant="brand" onclick="{!c.showInfo}"/>
+                    </aura:set>
+                </lightning:card>
+                </div>
+            </aura:iteration>
+        </div> 
+    </div>
+</aura:component>

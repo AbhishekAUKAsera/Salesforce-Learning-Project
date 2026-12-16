@@ -1,0 +1,10 @@
+<aura:component>
+    <div>
+        I am Parent Aura Component.
+    </div>
+
+    <c:childLwcComp aura:id="childLwcCompId"></c:childLwcComp>
+
+    <lightning:button label="call child LWC Comp" variant="brand" onclick="{!c.callChildMethod}"></lightning:button>
+
+</aura:component>

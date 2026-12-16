@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="getListUI Adapter Demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Id</th>
+                    <th>Account Name</th>
+                    <th>Type</th>
+                    <th>Billing Street</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template if:true={accResult}>
+                    <template for:each={accResult} for:item="item">
+                        <tr key={item.fields.Id.value}>
+                            <td>{item.fields.Id.value}</td>
+                            <td>{item.fields.Name.value}</td>
+                            <td>{item.fields.Type.value}</td>
+                            <td>{item.fields.BillingStreet.value}</td>
+                        </tr>
+                    </template>
+                </template>
+                <template if:false={accResult}>
+                    <p>List View has no data</p>
+                </template>
+            </tbody>
+        </table>
+    </lightning-card>
+</template>

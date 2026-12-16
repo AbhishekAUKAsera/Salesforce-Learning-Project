@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>With this we will be able to switch to Lightning experience user interface</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Switch to Lightning Experience Permission Set</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LightningExperienceUser</name>
+    </userPermissions>
+</PermissionSet>

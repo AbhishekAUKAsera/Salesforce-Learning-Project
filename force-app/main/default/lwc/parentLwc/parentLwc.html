@@ -1,5 +1,25 @@
 <template>
-    <lightning-card title="Account Dashboard">
-        <c-account-contacts record-id={recordId}></c-account-contacts>
-    </lightning-card>
+  <lightning-card title="Parent LWC">
+    <lightning-input
+      class="slds-p-horizontal_small"
+      label="Set Counter"
+      type="number"
+      min="0"
+      max="100000"
+      value={startCounter}
+      onchange={handleStartChange}
+    >
+    </lightning-input>
+
+    <lightning-button
+      class="slds-p-horizontal_small"
+      label="Add 100 to counter"
+      onclick={handleMaximizeCounter}
+    ></lightning-button>
+
+    <!--Calling Child Component-->
+    <c-child-lwc counter={startCounter}></c-child-lwc>
+
+    <c-account-contacts record-id={recordId}></c-account-contacts>
+  </lightning-card>
 </template>

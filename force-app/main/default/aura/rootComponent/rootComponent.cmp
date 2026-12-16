@@ -1,0 +1,13 @@
+<aura:component >
+    rootComponent
+	<aura:handler name="SourceComponent" event="c.compEvent" action="{!c.handleEvent}" includeFacets="true"
+                  phase="capture"/>
+    <!--using phase="capture" we can change after source component  phase="capture" define component will called first
+  then  phase="bubble"  . -->
+    <div class="slds-p-around_small">
+        <!--<c:handleComponent/> -->
+        {!v.body}
+ <!--we are adding {!v.body} includeFacets="true" this so that we can get the data from the child component i.e handleComponent there in the application. -->
+        
+    </div>
+</aura:component>

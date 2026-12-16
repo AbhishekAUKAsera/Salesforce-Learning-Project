@@ -1,0 +1,10 @@
+.container {
+    overflow: hidden;
+    color: red;
+}
+
+.bar {
+    margin-left: 4px;
+    height: 36px; 
+    background-color: #f5b041;
+}

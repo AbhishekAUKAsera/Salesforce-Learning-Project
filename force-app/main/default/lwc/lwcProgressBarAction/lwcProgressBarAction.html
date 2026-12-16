@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Create Custom Progress Bar Action control by Start/Stop button in Lightning Web Component -- LWC" icon-name="custom:custom18" size="small">  
+        <div class="slds-p-around--medium">        
+     
+            <div class="slds-col slds-size_9-of-12 slds-m-bottom--medium">
+                <lightning-progress-bar value={progress}></lightning-progress-bar>
+            </div>
+            <div class="slds-col slds-size_9-of-12 slds-text-align_center slds-m-top_large">
+               <lightning-button variant="brand" label={computedLabel} onclick={actionToggleBar} class="slds-m-top_medium"></lightning-button>
+            </div> 
+        </div>
+    </lightning-card>
+</template>

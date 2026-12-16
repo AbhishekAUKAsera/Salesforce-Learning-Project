@@ -1,0 +1,4 @@
+<aura:component >
+    <!--Handling Application event -->
+    <aura:handler event="c:aeEvent" action="{!c.doInit}"/>
+</aura:component>

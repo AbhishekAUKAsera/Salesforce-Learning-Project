@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Car Color Picker" icon-name="standard:account">
+        <img src={SelectedImage} alt="Car image" width="700px"
+        class={selectedClass}/>
+        <p slot="footer">
+            <template for:each={colors} for:item="color">
+                <span key={color} class={color} data-color={color} onclick={selectedHandler}></span>
+            </template>
+        </p>
+    </lightning-card>
+</template>

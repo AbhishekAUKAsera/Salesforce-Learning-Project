@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Combobox Demo By Salesforce Noob">
+        <!--lightning Combobox-->
+        <lightning-combobox label="Accounts" value={value} placeholder="Please Select an Account"
+        options={options} onchange={handleChange}></lightning-combobox>
+
+        <lightning-combobox label="Status" value={statusValue} placeholder="Please Select an Status"
+        options={Statusoptions} onchange={handleStatusChange}></lightning-combobox>
+
+        <p>Selected Value is:</p> <b>{value}</b>
+    </lightning-card>
+</template>

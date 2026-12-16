@@ -1,0 +1,5 @@
+<apex:page standardController="Account">
+  <apex:form >
+    External ID Label From VF PAge: <apex:outputField value="{!Account.External_Id__c}"/>
+  </apex:form>
+</apex:page>

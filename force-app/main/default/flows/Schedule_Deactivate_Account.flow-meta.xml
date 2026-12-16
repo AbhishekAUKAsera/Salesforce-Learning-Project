@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <decisions>
+        <description>Here we are checking if the Account is created 30 days ago</description>
+        <name>D01_Check_if_Account_is_Created_30_days_ago</name>
+        <label>D01: Check if Account is Created 30 days ago</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Not Created 30 Days Ago- ACTIVE</defaultConnectorLabel>
+        <rules>
+            <name>Created_30_Days_Ago_INACTIVE</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CreatedDate</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>fmTodayMinus30Days</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR01_Deactivating_the_Account_Record</targetReference>
+            </connector>
+            <label>Created 30 Days Ago - INACTIVE</label>
+        </rules>
+    </decisions>
+    <description>https://www.youtube.com/watch?v=-L515YG6fnY&amp;list=PL3Rr8DM87XnBlDaaTLZuH-qqQDtLmHPuE&amp;index=39
+DAY38 - Scheduled &amp; Time Based Flows in ‪@salesforce‬ Lightning Flows #salesforceflow #salesforce</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>check if it is 30 days old</description>
+        <name>fmTodayMinus30Days</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} - 30</expression>
+    </formulas>
+    <interviewLabel>Deactivate AcCount {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Schedule: Deactivate Account</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Here we are deactivating the Account record created 30 days ago</description>
+        <name>UR01_Deactivating_the_Account_Record</name>
+        <label>UR01: Deactivating the Account Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>SF01_Log_Error_in_Salesforce_Log_Object</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Active__c</field>
+            <value>
+                <stringValue>No</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>D01_Check_if_Account_is_Created_30_days_ago</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Yes</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <schedule>
+            <dayOfMonthToRun>0</dayOfMonthToRun>
+            <frequency>Once</frequency>
+            <frequencyNumber>0</frequencyNumber>
+            <startDate>2026-04-02</startDate>
+            <startTime>20:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Draft</status>
+    <subflows>
+        <name>SF01_Log_Error_in_Salesforce_Log_Object</name>
+        <label>SF01: Log Error in Salesforce Log Object</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>SubFlow_Log_Error_in_Salesforce_Log_Object</flowName>
+        <inputAssignments>
+            <name>varAffectedUser</name>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varErrorContent</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varErrorTitle</name>
+            <value>
+                <stringValue>Error While Updating Account Record To Inactive Interview Id</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varFlowInterviewId</name>
+            <value>
+                <elementReference>$Flow.InterviewGuid</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varFlowName</name>
+            <value>
+                <stringValue>Schedule: Deactivate Account   - V2</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varFlowNode</name>
+            <value>
+                <elementReference>UR01_Deactivating_the_Account_Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varFlowTypePick</name>
+            <value>
+                <stringValue>scheduled Triggered Flow</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varSeverity</name>
+            <value>
+                <stringValue>Error</stringValue>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>

@@ -1,0 +1,18 @@
+:host {display:block; padding: 1rem; background: var(--bg); color: var(--text-primary); min-height: 150px;}
+.controls {margin-bottom: 0.75rem;}
+.demoCard {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.title { margin:0 0 0.5rem 0; }
+.cta {
+  display:inline-block;
+  margin-top:0.75rem;
+  padding:0.5rem 0.75rem;
+  border-radius:6px;
+  text-decoration:none;
+  background: var(--brand-primary);
+  color: white;
+}

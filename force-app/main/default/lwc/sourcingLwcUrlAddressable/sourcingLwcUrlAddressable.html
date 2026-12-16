@@ -1,0 +1,11 @@
+<template>
+    <lightning-card variant="Narrow" title="Source LWC Component" icon-name="standard:recipe">
+        <div class="slds-p-horizontal_small">
+            <lightning-input type="text" variant="standard" name="name" label="Name" onchange={handleNameChange}></lightning-input>
+            <lightning-input type="email" variant="standard" name="email" label="Email" onchange={handleEmailChange}></lightning-input>
+
+            <lightning-button variant="brand" label="Navigate to another LWC" title="Navigate To another LWC"
+            onclick={navigateToTargetLwc} class="slds-m-left_x-small slds-m-top_medium"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Visual Picker" icon-name="custom:custom63">
+        <div class="slds-var-m-around_large">
+            <fieldset class="slds-form-element">
+                <legend class="slds-form-element__legend slds-form-element__label">
+                    Single Select Visual Picker Example with Small Size
+                </legend>
+
+                <div class="slds-form-element__control">
+                    <template for:each={plansListForSingleSelect} for:item="plan">
+                        <c-reusable-visual-picker-element key={plan.name} picker-size="slds-visual-picker slds-visual-picker_small"
+                        picker-type="radio" picker-input-id={plan.id} onvalueselected={handleSelectSingle}>
+                        <span slot="pickertext"> 
+                            <p class="slds-text-heading_large">{plan.amount}</p>
+                            <p class="slds-text-title">{plan.amountinfo}</p>
+                        </span>
+                        <span slot="pickerbody">
+                            <p class="slds-text-heading_small">{plan.name}</p>
+                            <p class="slds-text-title">{plan.helptext}</p>
+                        </span>                    
+                    </c-reusable-visual-picker-element>
+                    </template>
+                </div>
+            </fieldset>
+            <template for:each={plansListForSingleSelect} for:item="plan">
+                <p key={plan.id}>{plan.name} - Selected : {plan.selected}</p>
+            </template>
+            <fieldset class="slds-form-element">
+                <legend class="slds-form-element__legend slds-form-element__label">
+                    Multi Select Visual Picker Example with Medium Size
+                </legend>
+                <div class="slds-form-element__control">
+                    <template for:each={plansListForMultiSelect} for:item="plan">
+                        <c-reusable-visual-picker-element key={plan.name} 
+                            picker-type="checkbox" picker-input-id={plan.id} onvalueselected={handleSelectMulti}>
+                            <span slot="pickertext"> 
+                                <p class="slds-text-heading_large">{plan.amount}</p>
+                                <p class="slds-text-title">{plan.amountinfo}</p>
+                            </span>
+                            <span slot="pickerbody">
+                                <p class="slds-text-heading_small">{plan.name}</p>
+                                <p class="slds-text-title">{plan.helptext}</p>
+                            </span>                    
+                        </c-reusable-visual-picker-element>
+                    </template>
+                </div>
+            </fieldset>
+            <template for:each={plansListForMultiSelect} for:item="plan">
+                <p key={plan.id}>{plan.name} - Selected : {plan.selected}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

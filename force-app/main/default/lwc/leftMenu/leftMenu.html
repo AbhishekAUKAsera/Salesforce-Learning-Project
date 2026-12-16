@@ -1,0 +1,20 @@
+<template>
+    <lightning-card >
+        <div class="slds-nav-vertical__section" style="height:calc(100vh - 150px)">
+            <template for:each={menus} for:item="menu" for:index="index">
+                <div key={menu.name}>
+                    <fieldset class="slds-nav-vertical">
+                        <span class="slds-nav-vertical__item">
+                            <input type="radio" id={menu.name} value={menu.name}
+                                name="unique-id-example" checked="" />
+                            <label class="slds-nav-vertical__action nav-label" for={menu.name}>
+                                <span class="slds-nav-vertical_radio-faux nav-menu" data-index={index} onclick={shareDetail}>{menu.label}</span>
+                                <span class="nav-description" data-index={index} onclick={shareDetail}>{menu.description}</span>
+                            </label>
+                        </span>
+                    </fieldset>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

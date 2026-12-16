@@ -1,0 +1,30 @@
+<template>
+    <div class="slds-grid slds-grid_vertical-stretch">
+        <!--c-container-->
+        <div class="slds-col slds-size_2-of-12" vertical-align="stretch">
+            <span>
+                <c-left-menu onselect={handleMenuSelect}></c-left-menu>
+            </span>
+        </div>
+        <div class="slds-col" vertical-align="stretch">
+            <span>
+                <template if:true={displayData}>
+                    <c-menu1 title={nameValue} description={descriptionValue}></c-menu1>
+                </template>
+            </span>
+        </div>
+    </div>
+    <!--<div class="c-container">
+        <lightning-layout vertical-align="stretch" multiple-rows="true" class="x-large">
+            <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                <span><c-left-menu onselect={handleMenuSelect}></c-left-menu></span>
+            </lightning-layout-item>
+
+            <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                <template if:true={displayData}>
+                    <c-menu1 title={nameValue} description={descriptionValue}></c-menu1>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>-->
+</template>

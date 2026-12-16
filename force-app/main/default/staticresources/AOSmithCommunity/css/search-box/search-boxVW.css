@@ -1,0 +1,115 @@
+	#searchContainer{
+		padding-top:10px;
+	}
+	
+	#labelContainer{
+		padding-top:10px;
+		margin-top: 8.5%;
+		/*To reduce white space between Label & Text box - 12-06-2015 Start*/
+		text-align: right;
+		/*To reduce white space between Label & Text box - 12-06-2015 End*/
+}
+	
+	#search{
+		margin: 0;
+		padding: 5px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		border:1px solid #0076a3; border-right:0px;
+		border: 1px solid #8fae4e;
+		height:22px;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		-moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+	}
+	#submit {
+		margin: 0;
+		padding: 5px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		outline: none;
+		cursor: pointer;
+		text-align: center;
+		text-decoration: none;
+		color: #ffffff;
+		border: solid 1px #0076a3; border-right:0px;
+		background: #0095cd;
+		background-image: -ms-linear-gradient(top, #ACCB6C 0%, #809D42 100%);    
+		background-image: -moz-linear-gradient(top, #ACCB6C 0%, #809D42 100%);    
+		background-image: -o-linear-gradient(top, #ACCB6C 0%, #809D42 100%);    
+		background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ACCB6C), color-stop(1, #809D42));    
+		background-image: -webkit-linear-gradient(top, #ACCB6C 0%, #809D42 100%);    
+		background-image: linear-gradient(to bottom, #ACCB6C 0%, #809D42 100%);
+		height: 34px;
+		border: 1px solid #8fae4e;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		-moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+	}
+	#submit:hover {
+		text-decoration: none;
+		background: #007ead;
+		background-image: linear-gradient(#809D42, #AED659);
+	}
+	/* Fixes submit button height problem in Firefox */
+	#submit::-moz-focus-inner {
+	  border: 0;
+	}
+	.tfclear{
+		clear:both;
+	}
+	
+	@media only screen and (min-width:320px) and (max-width:349px)
+	{
+	#search
+	{
+	margin-left: 4%!important;
+	}
+	
+	#formId li
+	{
+	width:100%!important;
+	}
+	}
+	
+@media only screen and (min-width:320px) and (max-width:767px)
+{
+#labelContainer
+{
+text-align: center!important;
+margin: 0 auto;
+width: 100%;
+}
+
+#searchContainer
+{
+text-align: center!important;
+margin: 0 auto;
+width: 100%;
+}
+}
+
+/*Label & Text box is not centre aligned - 15-06-2015*/
+@media only screen and (min-width: 794px) and (max-width:800px)
+{
+.labelParent
+{
+margin-left: 10%!important;
+}
+}
+
+@media only screen and (min-width: 1015px) and (max-width:1024px)
+{
+.labelParent
+{
+margin-left: 23%!important;
+}
+}
+
+@media only screen and (min-width: 1145px) and (max-width:1155px)
+{
+.labelParent
+{
+margin-left: 25%!important;
+}
+}

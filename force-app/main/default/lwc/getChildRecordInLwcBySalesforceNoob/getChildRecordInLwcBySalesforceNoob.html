@@ -1,0 +1,17 @@
+<template>
+    <lightning-button
+        label={buttonLabel}
+        variant="brand"
+        onclick={handleShow}
+    ></lightning-button>
+
+    <template if:true={showDatatable}>
+        <lightning-datatable
+            key-field="id"
+            data={OpportunityData}
+            columns={columns1} hide-checkbox-column
+        ></lightning-datatable>
+
+        <lightning-datatable key-field="id" data={contactData} columns={columns2} hide-checkbox-column></lightning-datatable>
+    </template>
+</template>

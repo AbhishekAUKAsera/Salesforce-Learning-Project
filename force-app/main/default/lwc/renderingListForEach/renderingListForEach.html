@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Rendering List through For Each">
+        <ul class="slds-m-around_medium">
+            <template for:each={Contacts} for:item="contact">
+                <li key={contact.Id}>
+                    {contact.Name}, {contact.Title}
+                </li>
+            </template>
+        </ul>
+<!--Ordered List is not working in html case in lwc-->
+
+        <!--<ol class="slds-m-around_medium">
+            <template for:each={Contacts} for:item="contact">
+                <li key={contact.Id}>
+                    {contact.Name}, {contact.Title}
+                </li>
+            </template>
+        </ol>-->
+    </lightning-card>
+</template>

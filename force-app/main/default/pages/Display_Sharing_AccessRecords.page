@@ -1,0 +1,18 @@
+<apex:page StandardController="Account" Extensions="Display_Sharing_AccessRecordsExtension">
+ <apex:form >
+   <apex:pageblock >
+    <apex:pageBlockTable value="{!lstAccount}" var="acc">
+     <apex:column value="{!acc.Name}"/>
+     <apex:column value="{!acc.Rating}"/>
+     <apex:column value="{!acc.Industry}"/>
+    </apex:pageblockTable>
+    
+    <apex:pageblockTable value="{!sharedAccount}" var="accshar">
+     <apex:column value="{!accshar.UserOrGroupId}"/>
+     <apex:column value="{!accshar.AccountId}"/>
+     <apex:column value="{!accshar.AccountId}"/>
+    </apex:pageblockTable>
+   </apex:pageblock>
+ </apex:form>
+ 
+</apex:page>

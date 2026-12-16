@@ -1,0 +1,16 @@
+/*If You want to apply css to complete child in one go from child component then use :host in child css file  
+:host{
+    display: block;
+    background: maroon;
+}*/
+h1{
+    color: blueviolet;
+    font-size:xx-large;
+}
+:host{
+    display : block;
+    background : lightcyan;
+}
+:host(.active){
+    background-color: lightgoldenrodyellow;
+}

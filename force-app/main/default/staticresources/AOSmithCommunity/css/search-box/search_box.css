@@ -1,0 +1,646 @@
+.tftextinput{
+		margin: 0;
+		padding: 8px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		border:1px solid #8fae4e; 
+		width: 47.1%;
+		margin-left:9%;
+		height:38px;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+       -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+        box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+	}
+	
+	.tftextinput2{
+		margin: 0;
+		padding: 8px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		border:1px solid #8fae4e;
+		width: 70.6%;
+		margin-left:2%;
+		height:40px;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+       -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+        box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		z-index: 2;
+        position: relative;
+		margin-bottom:3%;
+	}
+	
+	.tftextinput3{
+		margin: 0;
+		padding: 8px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		border:1px solid #8fae4e; 
+		width:70.5%;/*70%*/
+		margin-left:2%;
+		height:40px;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+       -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+        box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+	}
+	
+	.tftextinput4{
+		margin: 0;
+		padding: 8px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		border:1px solid #8fae4e; 
+		width:77%;
+		margin-left:2%;
+		height:40px;
+		webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+       -moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+        box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+		margin-top: 3%;
+	}
+	
+	#search_style 
+	{
+		/*position: absolute;
+	  
+		left: 46.8%;
+		z-index: 2;
+		height: 40px;*/
+	  
+		/* width:43.5px; */
+		vertical-align: top;
+		margin-left: -5px;
+   }
+
+.searchIcon
+{
+
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png);
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), -webkit-gradient(linear, left top, left bottom, color-stop(0, #B7D873), color-stop(1, #809D42));
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), -moz-linear-gradient(top, #B7D873 0%, #809D42 100%);
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), -ms-linear-gradient(top, #B7D873 0%, #809D42 100%);
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), -o-linear-gradient(top, #B7D873 0%, #809D42 100%);
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), -webkit-linear-gradient(top, #B7D873 0%, #809D42 100%);
+background-image: url(http://myhealthopinion.com/template/images/search_icon_white.png), linear-gradient(to bottom, #B7D873 0%, #809D42 100%);
+background-repeat: no-repeat, no-repeat; 
+background-position: 6px 4px, 0 0;
+height: 38px!important;
+width:43.5px!important;
+-webkit-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+-moz-box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+box-shadow: 3px 4px 5px 0px rgba(50, 50, 50, 0.75);
+}
+   
+.searchText
+{
+/* IE10 Consumer Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		background-image: -ms-linear-gradient(top, #ACCB6C 0%, #809D42 100%);
+
+		/* Mozilla Firefox - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		background-image: -moz-linear-gradient(top, #ACCB6C 0%, #809D42 100%);
+
+		/* Opera - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		background-image: -o-linear-gradient(top, #ACCB6C 0%, #809D42 100%);
+
+		/* Webkit (Safari/Chrome 10) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		 background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ACCB6C), color-stop(1, #809D42));
+
+		/* Webkit (Chrome 11+) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		background-image: -webkit-linear-gradient(top, #ACCB6C 0%, #809D42 100%);
+
+		/* W3C Markup, IE10 Release Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		background-image: linear-gradient(to bottom, #ACCB6C 0%, #809D42 100%); 
+}
+#search_styleD
+      {
+    
+  height: 40px;
+  /*Search Box alignment - 12-06-2015 Starts*/
+  /*width:43.5px;*/
+  /*Search Box alignment - 12-06-2015 Starts*/
+   }
+#search_style2 
+	{
+    position: absolute;
+    /*Search Box alignment - 12-06-2015 Starts*/
+	left: 79.2%;/*77%*/
+	/*Search Box alignment - 12-06-2015 Starts*/
+	z-index: 2;
+	height: 40px;
+   }
+   
+   #search_style3 
+	{
+    position: absolute;
+    left: 79.5%;
+   z-index: 2;
+   height: 41px;
+   }
+   
+   #search_style4
+	{
+    position: absolute;
+  left: 77%;
+  z-index: 2;
+  height: 42px;
+  /*margin-top: -40px; */
+   }
+   
+   #search_style5
+	{
+    position: absolute;
+    left: 80%;
+   z-index: 2;
+   height: 41px;
+  margin-top: 2.9%;
+   }
+   
+    #search_style6
+	{
+    position: absolute;
+	float:left;
+    left: 40%;
+	margin-top:4%;
+   z-index: 2;
+   height: 42px;
+   }
+   
+   #search_style7
+     {
+	position: absolute;
+	left: 39%;
+	z-index: 2;
+	height: 41px;
+	margin-top: 5.9%;   
+   }
+   
+   .searchbutton {
+		margin: 0;
+		padding: 5px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		outline: none;
+		cursor: pointer;
+		text-align: center;
+		text-decoration: none;
+		color: #ffffff;
+		border: solid 1px #809D42; border-right:0px;
+		/* IE10 Consumer Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		/*background-image: -ms-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Mozilla Firefox - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/*background-image: -moz-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Opera - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		/*background-image: -o-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Webkit (Safari/Chrome 10) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ACCB6C), color-stop(1, #809D42)), url('https://support.apple.com/library/APPLE/APPLECARE_ALLGEOS/Product_Help/es_ES/PUBLIC_USERS/PP491/IL_spotlightmenu_osx.png')!important; ')*/;
+
+		/* Webkit (Chrome 11+) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: -webkit-linear-gradient(top, #ACCB6C 0%, #809D42 100%); */
+
+		/* W3C Markup, IE10 Release Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: linear-gradient(to bottom, #ACCB6C 0%, #809D42 100%); */
+		min-width:69px;
+	}
+	
+	.searchbuttonLookUp {
+		margin: 0;
+		padding: 5px 15px;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size:14px;
+		outline: none;
+		cursor: pointer;
+		text-align: center;
+		text-decoration: none;
+		color: #ffffff;
+		border: solid 1px #809D42; 
+		/* IE10 Consumer Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		/*background-image: -ms-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Mozilla Firefox - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/*background-image: -moz-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Opera - Disable it to replace Search text on Search box with Search icon - 15-06-2015 */ 
+		/*background-image: -o-linear-gradient(top, #ACCB6C 0%, #809D42 100%);*/
+
+		/* Webkit (Safari/Chrome 10) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #ACCB6C), color-stop(1, #809D42)), url('https://support.apple.com/library/APPLE/APPLECARE_ALLGEOS/Product_Help/es_ES/PUBLIC_USERS/PP491/IL_spotlightmenu_osx.png')!important; ')*/;
+
+		/* Webkit (Chrome 11+) - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: -webkit-linear-gradient(top, #ACCB6C 0%, #809D42 100%); */
+
+		/* W3C Markup, IE10 Release Preview - Disable it to replace Search text on Search box with Search icon - 15-06-2015  */ 
+		/* background-image: linear-gradient(to bottom, #ACCB6C 0%, #809D42 100%); */		
+	}
+	
+	/* all */
+::-webkit-input-placeholder { color:#f00; }
+::-moz-placeholder { color:#f00; } /* firefox 19+ */
+:-ms-input-placeholder { color:#f00; } /* ie */
+input:-moz-placeholder { color:#f00; }
+
+/* individual: webkit */
+#field2::-webkit-input-placeholder { color:#00f; }
+#field3::-webkit-input-placeholder { color:#090; background:lightgreen; text-transform:uppercase; }
+#field4::-webkit-input-placeholder { font-style:italic; text-decoration:overline; letter-spacing:3px; color:#999; }
+
+/* individual: mozilla */
+#field2::-moz-placeholder { color:#00f; }
+#field3::-moz-placeholder { color:#090; background:lightgreen; text-transform:uppercase; }
+#field4::-moz-placeholder { font-style:italic; text-decoration:overline; letter-spacing:3px; color:#999; }
+
+/*Media Queries*/
+@media only screen and (min-width:320px) and (max-width:349px)
+{
+.tftextinput
+{
+width:60%!important;
+margin-left:2%!important;
+height: 36px!important;
+}
+
+#search_style
+{
+/*margin-top:1%!important;*/
+/*height: 38px;
+left: 52.9%!important;*/
+}
+
+.tftextinput2
+{
+width:49%!important;
+height: 34px!important;
+font-size: 10px;
+}
+
+#search_style2
+{
+left: 67.9%!important;
+height: 36px!important;
+}
+
+#search_style4
+{
+left: 67.9%!important;
+height: 36px!important;
+margin-top: 0;
+}
+
+#search_style5
+{
+left: 67.9%!important;
+height: 35px!important;
+margin-top: 1.6%;
+}
+
+#search_style7
+     {	
+	left: 26.9%!important;	
+	height: 41px;
+	margin-top: 4.6%;   
+   }
+
+#search_style6
+{
+left: 6%!important;
+height: 36px!important;
+}
+
+#buttonStyle3
+{
+  background: none!important;
+  border: none!important;
+  margin-left: 97%!important;
+  top: -31px!important;
+  position: relative!important;
+}
+
+#buttonStyle5
+{
+  background: none!important;
+  border: none!important;
+  margin-left: 97%!important;
+  top: -31px!important;
+  position: relative!important;
+}
+
+.tftextinput3
+{
+width:72%!important;
+height: 34px!important;
+}
+
+.tftextinput4
+{
+width:64%!important;
+height: 34px!important;
+margin-top:2%;
+}
+
+#search_style3
+{
+left: 67.9%!important;
+height: 36px!important;
+}
+}
+
+@media only screen and (min-width:559px) and (max-width:573px)
+{
+.tftextinput2
+{
+width: 63%!important;
+}
+
+#search_style2
+{
+left: 74.9%!important;
+}
+
+#search_style5
+{
+left: 74.9%!important;
+height: 40px;
+  margin-top: 2.6%;
+}
+
+#search_style7
+{
+	
+	left: 33.9% !important;	
+	height: 41px;
+	margin-top: 5.6%;
+}
+
+#search_style6
+{
+left: 6%!important;
+}
+
+#search_style4
+{
+left: 74.9%!important;
+}
+
+#buttonStyle3
+{
+margin-left: 3%!important;
+}
+
+#search_style3
+{
+left: 72.9%!important;
+}
+
+/*.tftextinput
+{
+width: 64.3%!important;
+}
+
+#search_style
+{
+left: 64.9%!important;
+}*/
+
+.tftextinput4
+{
+width: 70%!important;
+}
+}
+
+/*MAC issues*/
+@media only screen and (min-width:1780px) and (max-width:1924px)
+{
+
+/*MAC - Issues in Safari - Alignment of First text box & Search Box is not proper - With & Without sidebar - START*/
+@media screen and (-webkit-min-device-pixel-ratio:0) 
+{
+.tftextinput2
+{
+width: 65.6%;
+}
+
+#search_style2
+{
+left: 75.3%;
+}
+}
+    
+/*MAC - Issues in Safari - Alignment of First text box & Search Box is not proper - With & Without sidebar - EBD*/
+    
+#search_style5
+{
+left: 75.9%;
+}
+
+#search_style7
+{
+left: 34.9%;
+}
+
+#search_style6
+{
+left: 75.9%;
+}
+
+.tftextinput3
+{
+width: 66%;
+}
+
+.tftextinput4
+{
+width: 66%;
+}
+
+#search_style3
+{
+left: 75.9%;
+}
+
+#search_style4
+{
+left: 75.9%
+}
+    
+/*MAC Safari issue (Chrome CSS affecting Safari) - Alignment of Second search box in Warranty Claims Info - 16-05-2015 - Start*/
+/*.safari.mac, #edit_span 
+{ 
+    top: -38.5px; 
+} */   
+/*MAC Safari issue - Alignment of Second search box in Warranty Claims Info -16-05-2015 - End*/
+    
+/*MAC Mozilla issue - Alignment of Second search box in Warranty Claims Info - 16-05-2015 - Start*/
+@-moz-document url-prefix() 
+{
+#edit_span 
+{ 
+    top: -52px!important; 
+}    
+/*MAC Mozilla issue - Alignment of Second search box in Warranty Claims Info -16-05-2015 - End*/
+    
+/*MAC Mozilla two issue - Alignment of Second search box in Warranty Claims Form -16-05-2015 - Start*/
+.tftextinput2    
+{
+width:65.5%!important;    
+}
+    
+#search_style2
+{
+left: 75.2%!important;   
+}
+/*MAC Mozilla two issue - Alignment of Second search box in Warranty Claims Form -16-05-2015 - End*/
+}
+}
+
+
+/*MAC Chrome issue - Alignment of First search box in Warranty Claims Info - 16-05-2015 - Start*/
+@media only screen and (min-width:1780px) and (max-width:1900px)
+{
+.tftextinput
+{
+width: 45.5%!important;
+}
+    
+#search_style
+{
+/*left: 46.3%!important;    */
+}
+}
+/*MAC Chrome issue - Alignment of First search box in Warranty Claims Info - 16-05-2015 - End*/
+
+/*MAC Safari issue - Alignment of First search box in Warranty Claims Info - 16-05-2015 - Start*/
+@media only screen and (min-width:1901px) and (max-width:1924px)
+{
+.tftextinput
+{
+width: 44.8%!important;
+}
+    
+#search_style
+{
+/*left: 45.9%!important;    */
+}
+}
+/*MAC Safari issue - Alignment of First search box in Warranty Claims Info - 16-05-2015 - End*/
+
+
+/*Desktop Resolutions - Media Query - Added on 15-06-2015, after changing Search text with Icon on Warranty Claims Entry page*/
+@media only screen and (min-width:1417px) and (max-width:1445px)
+{
+.tftextinput
+{
+  width: 46.9%!important;
+}
+
+#search_style
+{
+/*left: 46.6%!important;*/
+}
+
+#search_style2
+{
+left: 77.2%!important;
+}
+
+#search_style3
+{
+left: 78%!important;
+}
+}
+
+@media only screen and (min-width:1250px) and (max-width:1287px)
+{
+.tftextinput
+{
+  width: 46.5%!important;
+}
+
+#search_style
+{
+/*left: 46.4%!important;*/
+}
+
+#search_style2
+{
+left: 78.1%!important;
+}
+
+#search_style3
+{
+left: 78.4%!important;
+}
+}
+
+@media only screen and (min-width:1143px) and (max-width:1157px)
+{
+.tftextinput
+{
+  width: 47.5%!important;
+  margin-left: 10%;
+}
+
+#search_style
+{
+/*left: 47.4%!important; */
+}
+
+#search_style2
+{
+left: 76.9%!important;
+}
+
+#search_style3
+{
+left: 76.6%!important;
+}
+}
+
+@media only screen and (min-width:1011px) and (max-width:1027px)
+{
+.tftextinput
+{
+  width: 49%!important;
+}
+
+#search_style
+{
+/*left: 47.3%!important;*/
+}
+
+#search_style2
+{
+left: 74%;
+}
+
+#search_style3
+{
+left: 73.8%;
+height:40px!important;
+}
+}
+
+@media only screen and (min-width:787px) and (max-width:801px)
+{
+.tftextinput
+{
+  width: 47%!important;
+  margin-left: 11.9%;
+}
+
+#search_style
+{
+/*left: 47.3%!important;*/
+}
+
+#search_style2
+{
+left: 81%!important;
+}
+
+#search_style3
+{
+left: 81%!important;
+height: 40px!important;
+}
+}

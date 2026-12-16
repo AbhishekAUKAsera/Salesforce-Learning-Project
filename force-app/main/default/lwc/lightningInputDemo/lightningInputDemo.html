@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Hello Component" icon-name="standard:lightning_component">
+        <div class="slds-m-around_medium">
+            <p>Hello!</p>
+            <lightning-input label="Draft Message:" value={message} onchange={handlechange} placeholder="Type your message here"></lightning-input>
+            <hr>
+            <div>
+                <p class="background-grey"> Preview:</p>
+                <p>{message}</p>
+            </div>
+        </div>
+    </lightning-card>
+</template>

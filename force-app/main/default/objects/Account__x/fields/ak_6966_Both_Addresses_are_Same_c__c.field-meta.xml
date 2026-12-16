@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ak_6966_Both_Addresses_are_Same_c__c</fullName>
+    <defaultValue>false</defaultValue>
+    <externalDeveloperName>ak_6966__Both_Addresses_are_Same__c</externalDeveloperName>
+    <inlineHelpText>Upon selecting the Checkbox, it will Copy the Billing Address  information into shipping Address Fields.</inlineHelpText>
+    <isFilteringDisabled>false</isFilteringDisabled>
+    <isNameField>false</isNameField>
+    <isSortingDisabled>false</isSortingDisabled>
+    <label>Both Addresses are Same</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

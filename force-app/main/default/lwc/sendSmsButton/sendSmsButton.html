@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Send SMS via Twilio" icon-name="utility:sms">
+        <div class="slds-p-around_medium">
+            <lightning-input
+                type="tel"
+                label="Recipient Phone Number (E.164 format, e.g. +14155551234)"
+                value={toNumber}
+                onchange={handleNumberChange}
+                data-testid="sms-to-number-input"
+                required>
+            </lightning-input>
+
+            <lightning-textarea
+                label="Message"
+                value={message}
+                onchange={handleMessageChange}
+                max-length="1600"
+                data-testid="sms-message-input"
+                class="slds-m-top_small"
+                required>
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button
+                    variant="brand"
+                    label={buttonLabel}
+                    title="Send SMS"
+                    icon-name="utility:send"
+                    onclick={handleSendSms}
+                    disabled={isSending}
+                    data-testid="send-sms-button">
+                </lightning-button>
+            </div>
+
+            <template if:true={statusMessage}>
+                <div class={statusClass} data-testid="sms-status-message">
+                    {statusMessage}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

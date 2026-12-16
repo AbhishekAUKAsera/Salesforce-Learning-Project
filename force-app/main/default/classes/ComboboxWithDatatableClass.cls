@@ -1,0 +1,14 @@
+public with sharing class ComboboxWithDatatableClass {
+    
+    @AuraEnabled
+    public static List<Account> getAccountsForCombobox(){
+        List<Account> lstAccount = [SELECT Id, Name FROM Account];
+        return lstAccount;
+    }
+
+    @AuraEnabled
+    public static List<Contact> getContacts(String SelectedAccountId){
+        List<Contact> lstContact = [SELECT Id, Name, Email, AccountId From Contact WHERE AccountId =: SelectedAccountId];
+        return lstContact;
+    }
+}

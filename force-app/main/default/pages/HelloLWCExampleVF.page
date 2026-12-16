@@ -1,0 +1,16 @@
+<apex:page showHeader="false" sidebar="false">
+    <apex:includeLightning />
+    <div id="LightningComponentid"/>
+    
+    <script>
+     $Lightning.use("c.HelloLwcExampleApp", function(){
+         $Lightning.createComponent("c:helloComponentForVfLwc",
+                                    {
+                                    },
+                                    "LightningComponentid",
+                                    function(cmp){
+                                        console.log('LWC component added in Vf Page');   
+                                    });
+       });                         
+    </script>
+</apex:page>

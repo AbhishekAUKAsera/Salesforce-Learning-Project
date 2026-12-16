@@ -1,0 +1,11 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+    <aura:attribute name="msg" type="String" default="Aura"/>
+
+    Aura Component Says Hi!<br/>
+
+    <lightning:button label="Hi, Aura" variant="brand" onclick="{!c.userSaysHi}"></lightning:button>
+
+    <hr/>
+
+    Message : {!v.msg}
+</aura:component>

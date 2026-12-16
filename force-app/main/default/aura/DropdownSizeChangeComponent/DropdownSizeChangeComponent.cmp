@@ -1,0 +1,9 @@
+<aura:component>
+    <aura:attribute name="statusOptions" type="List" default="[]"/>
+    <aura:handler name="init" value="{! this }" action="{! c.loadOptions }"/>
+    <lightning:combobox aura:id="selectItem" name="status" label="Status"
+                      placeholder="Choose Color"
+                      value="new"
+                      options="{!v.statusOptions}"
+                      />
+</aura:component>

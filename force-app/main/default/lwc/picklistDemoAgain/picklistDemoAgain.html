@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Picklist Value Component" icon-name="custom:custom65">
+        <div class="slds-p-around_small">
+            <lightning-combobox name="progress" label="Account Source" value={value} placeholder="-Select"
+            options={picklistValues} onchange={handleChange}></lightning-combobox>
+
+            <lightning-combobox name="progress1" label="Industry by Record type" value={value} placeholder="-Select"
+            options={picklistValuesByRecordType} onchange={handleChange}></lightning-combobox>
+
+            <lightning-combobox name="progress2" label="Account Type By Record Type" value={value} placeholder="-Select"
+            options={AccountTypeByRecordType} onchange={handleChange}></lightning-combobox>
+        </div>
+    </lightning-card>
+    
+</template>

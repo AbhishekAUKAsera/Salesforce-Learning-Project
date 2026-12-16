@@ -1,0 +1,14 @@
+<template>
+    <lightning-card  title="Alerts in LWC">
+        <lightning-combobox name="progress" label="Status" value={value} placeholder="Select Progress" options={options}
+            onchange={handleChange}></lightning-combobox>
+
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="text" label={selectedLabel}></lightning-input>
+        </div>
+
+        <div class="slds-p-around_small">
+            <lightning-button variant="brand" onclick={handleButtonClick} label="Show Alert"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

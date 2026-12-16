@@ -1,0 +1,25 @@
+<aura:component>
+    <aura:attribute name="message" type="String" default="Everyone!!"/>
+    <p>Hello! {!v.message}</p>
+    <p>{!'Hello! ' + v.message}</p>
+    
+    <aura:set attribute="body">
+        <!--START BODY-->
+        <div>Body part</div>
+        <lightning:button label="Push Me" onclick="{!c.doSomething}"/>
+        <!--END BODY-->
+    </aura:set>
+    <lightning:tabset>
+    	<lightning:tab label="Tab 1">
+        	Hello world!
+    	</lightning:tab>
+	</lightning:tabset>
+    <lightning:tabset>
+    	<lightning:tab label="Tab 1">
+        	<aura:set attribute="body">
+            	Hello World!
+       		</aura:set>
+    	</lightning:tab>
+	</lightning:tabset>
+   
+</aura:component>

@@ -1,0 +1,4 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+    <aura:handler event="lightning:tabClosed" action="{! c.onTabClosed }"/>
+    <!--<aura:handler event="lightning:tabCreated" action="{! c.onTabCreated }"/>-->
+</aura:component>

@@ -1,0 +1,28 @@
+<template>
+    <lightning-card>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="Key">Key</div>
+                </th>
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="Value">Value</div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={mapkeyvaluestore} for:item="mapkey" for:index="index">
+                <tr key={mapkey.key}>
+                    <th scope="col">
+                     {mapkey.key}
+                    </th>
+                    <th scope="col">
+                      {mapkey.value}
+                    </th>
+                </tr>
+            </template>
+        </tbody>
+        </table>
+    </lightning-card>
+</template>

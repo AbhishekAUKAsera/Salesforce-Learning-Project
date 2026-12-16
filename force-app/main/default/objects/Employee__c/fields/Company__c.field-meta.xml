@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Company</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>The Country of Employee should be same as Company Country and Company must be active as per look up filter on Company field on employee Object</errorMessage>
+        <filterItems>
+            <field>$Source.Country__c</field>
+            <operation>equals</operation>
+            <valueField>Company__c.Country__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Company__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <infoMessage>Please Select the Company Whose Country is Matching With Employee Country</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Company__c</referenceTo>
+    <relationshipLabel>Employees</relationshipLabel>
+    <relationshipName>Employees</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,14 @@
+.nav-label{
+    flex-direction: column;
+    align-items: flex-start;
+}
+.nav-menu{
+    font-weight:500;
+}
+.nav-description{
+    font-size:10px;
+    font-weight: 400 !important;
+}
+.slds-nav-vertical__item [type=radio]:checked+.slds-nav-vertical__action{
+    background-color: #f2f2f2;
+}

@@ -1,0 +1,4 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <aura:registerEvent name="sampleCompEvent" type="c:SampleComponentEvent"/>
+    <lightning:button label="Click to fire the event" variant="brand" onclick="{!c.childComponentEvent}"/>
+</aura:component>

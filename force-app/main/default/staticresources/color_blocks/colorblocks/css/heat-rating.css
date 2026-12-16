@@ -1,0 +1,110 @@
+.heat-rating {
+	margin: 0px auto;
+	width: 400px;
+       
+}
+.grad1 {
+    height: 2px;
+    align:center;
+    background: red; /* For browsers that do not support gradients */
+   background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); /* Standard syntax (must be last) */
+   
+}
+i {
+  border: solid black;
+  border-width: 0 3px 3px 0;
+  display: inline-block;
+  padding: 3px;
+}
+
+.right {
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+}
+.rating-block {
+	height: 25px;
+	width: 25px;
+	display: inline-block;
+        font-weight:bold;
+	cursor: pointer;
+	opacity: 0.5;
+	margin-right: 1px;
+        border-radius:50%;
+}
+.ratings {
+	font-size: 15px;
+	line-height: 10px;
+	margin-left: 10px;
+	display: inline-block;
+}
+.one {
+	background-color: #cb202d;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+
+}
+.one-half {
+	background-color: #DE1D0F;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.two {
+	background-color: #FF7800;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.two-half {
+	background-color: #FFBA00;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.three {
+	background-color: #EDD614;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.three-half {
+	background-color: #9ACD32;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.four {
+	background-color: #5BA829;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.four-half {
+	background-color: #3F7E00;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.five {
+	background-color: #305D02;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}
+.five-half {
+	background-color: #32CD32;
+        font-size: 15px;
+        text-align:center;
+        padding-top: 3px;
+        display: inline-block;
+}

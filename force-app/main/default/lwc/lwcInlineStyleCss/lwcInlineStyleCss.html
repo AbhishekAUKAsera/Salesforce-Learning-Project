@@ -1,0 +1,28 @@
+<template>
+    <lightning-card>
+        <div style="padding: 20px; overflow:hidden;">
+            <h3 class="slds-text-heading_medium"><lightning-icon icon-name="custom:custom101" size="small"></lightning-icon> <strong style="color:#270086; font-size:13px; margin-right:5px;"> How to move container Left, Right, Left and Bottom in Lightning Web Component (LWC) </strong></h3>
+            <br/><br/>
+
+            <div class="menuLeftSide">
+                <div class="spanInlineOver">
+                    <span onclick={fadeTopAction}>Top</span>
+                    <span onclick={fadeBottomAction}>Bottom</span>
+                    <span onclick={fadeLeftAction}>Left</span>
+                    <span onclick={fadeInAction}>Right</span>
+                    <span onclick={fadeRightAction}>Fade Slide Right</span>
+                    <span onclick={fadeLeftSlideAction}>Fade Slide Left</span>                       
+                    <span onclick={fadeZoomAction}>Zoom-Up</span>
+                </div>
+            </div>
+            <div class="menuRightSide">
+                <div class={customCss}> 
+                    <div class="slideBox"><a href="https://www.w3web.net/" title="w3web.net" target="_blank" rel="noopener noreferrer">
+                        <img class="logoImg" alt="w3web.net" src="https://www.w3web.net/wp-content/uploads/2020/08/cropped-w3webnetLogo.png" title="w3web.net"/>
+                        </a> <strong><a href="https://www.w3web.net/" target="_blank" rel="noopener noreferrer">w3web.net</a> </strong> is the place where you can learn step-by-step about Blog, Salesforce Lightning Component, Lightning Web Component (LWC), Visualforce, Technical of Computer Application, Salesforce Plugin, JavaScript, Jquery, CSS, Computer & Accessories, Software Configuration, Customization, Development and much <strong><a href="https://www.w3web.net/" target="_blank" rel="noopener noreferrer">more…</a></strong> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </lightning-card>   
+</template>

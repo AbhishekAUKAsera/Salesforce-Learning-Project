@@ -1,0 +1,9 @@
+<aura:component controller="ContactInsertClass" implements="force:hasRecordId,flexipage:availableForAllPageTypes,lightning:actionOverride">
+    <aura:attribute name="firstName" type="String"/>
+    <aura:attribute name="lastName" type="String"/>
+    
+    <lightning:input label="Enter First Name" value="{!v.firstName}"/>
+    <lightning:input label="Enter last Name" value="{!v.lastName}"/>
+
+    <lightning:button label="Add contact" onclick="{!c.addContact}"/>
+</aura:component>

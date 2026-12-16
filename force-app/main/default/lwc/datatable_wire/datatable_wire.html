@@ -1,0 +1,13 @@
+<template>
+    <div>
+        <span class="slds-badge slds-badge_inverse badge">Total Records in the Table - {totalRecords}</span>
+    </div>
+
+    <div style="height:300px;">
+        <lightning-datatable key-field="empId" data={dataRow} columns={columns} enable-infinite-loading="true">
+        </lightning-datatable>
+    </div>
+
+    <c-datatable selected-rows="1,2" rows="1,2,3,4"></c-datatable>
+    
+</template>

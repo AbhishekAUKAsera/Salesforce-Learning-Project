@@ -1,0 +1,15 @@
+<apex:page >
+    <apex:includeLightning />
+    <div id="lightning" />
+    <script>
+      $Lightning.use("c:LightningApplication", function() {
+          $Lightning.createComponent("c:contactListAura",{ 
+             greeting : "LWC Inside the Vf Page"
+          },
+            "lightning",
+             function(cmp){
+                 console.log('Component Created Successfully with LWC Inside the Aura and Aura inside the VF Page');
+             });
+          });
+    </script>
+</apex:page>

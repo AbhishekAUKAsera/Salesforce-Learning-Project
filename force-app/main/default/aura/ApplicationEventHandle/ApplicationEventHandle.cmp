@@ -1,0 +1,8 @@
+<aura:component >
+	<aura:handler event="c:ApplicationEvent" action="{!c.handleEvent}" />
+    <!--using phase="capture" we can change after source component  phase="capture" define component will called first
+  then  phase="bubble"  . -->
+    <div class="slds-p-around_small">
+               
+    </div>
+</aura:component>

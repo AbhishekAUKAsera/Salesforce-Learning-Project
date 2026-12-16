@@ -1,0 +1,5 @@
+.slds-combobox__input:focus,
+.slds-combobox__input.slds-has-focus{
+    border-color: var(--lwc-colorBorderInputActive,rgb(27, 150, 255));
+    box-shadow: var(--lwc-shadowButtonFocus, 0 0 3px #0176d3)
+}

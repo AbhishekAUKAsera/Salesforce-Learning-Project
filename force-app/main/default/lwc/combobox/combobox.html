@@ -1,0 +1,27 @@
+<template>
+    <lightning-combobox name="Display_Objects" label="Display the Sobject Names" value={value} placeholder="Select the Objects From Combobox"
+        options={ObjectNames.data} onchange={getfields} >
+    </lightning-combobox>
+            
+    <lightning-dual-listbox name="FIELDS" label="Select FIELDS" source-label="Available Fields" selected-label="Selected Fields"
+            field-level-help="Select your fields" options={fields} onchange={getSelectedFields}>
+    </lightning-dual-listbox>   
+    <h1>{query}</h1>
+
+    <lightning-card title="Display based on Query Generated" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <div style="height: 300px;">
+                <lightning-datatable key-field="Id" data={RecordsFetched} columns={FieldsforColumns}>
+                </lightning-datatable>
+            </div>
+        </div>
+    </lightning-card>
+
+    <div class="slds-m-around_medium">
+        <p class="slds-m-bottom_small">
+            <lightning-button label="Load Records" slot="actions" onclick={handleLoad}></lightning-button>
+        </p>
+    </div>
+            
+        
+</template>

@@ -1,0 +1,4 @@
+<aura:component>
+    <aura:registerEvent name="bubblingEvent" type="c:compEvent"/>
+    <lightning:button label="Start Bubbling" onclick="{!c.fireEvent}"/>
+</aura:component>

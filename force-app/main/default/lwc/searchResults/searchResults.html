@@ -1,0 +1,19 @@
+<template>
+    <template if:true={accountRecords.data}>
+        <lightning-card title="Accounts">
+            <div class="c-container">
+                <lightning-layout horizontal-align="space">
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-datatable key-field="id" data={accountRecords.data} show-row-number-column 
+                        hide-checkbox-column columns={column}></lightning-datatable>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </lightning-card>
+    </template>
+
+    <template if:false={accountRecords.data}>
+        <h1 style="text-align:center">No Records to Display</h1>
+    </template>
+    
+</template>

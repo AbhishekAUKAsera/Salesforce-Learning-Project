@@ -1,0 +1,38 @@
+<apex:page Controller="InstitutesMentorSelectListController" showHeader="false">
+ hasStudent:{!hasCorrespondingStudent}
+ <style>
+  table, th, td{
+    border:1px solid black;
+    border-collapse:collapse;
+    padding:4px;
+  }
+  td{
+    border-bottom:1px solid grey;
+    border-collapse:collapse;
+    padding:4px;
+  }
+ </style>
+ <apex:form >
+  <apex:selectList label="Select the Institute Name" Multiselect="false" size="1" value="{!SelectedInstituteId}" style="margin:20px;padding:4px;">
+   <apex:selectOptions value="{!lstOptions}"  id="Query"></apex:selectOptions>
+   <apex:actionSupport event="onchange" action="{!GetRelatedMentors}" reRender="frontTable"/>
+  </apex:selectList>
+  <br/>  
+  <apex:outputPanel id="frontTable">
+   <table style="margin-top:10px; margin-left:40px; width:80%; border:1px solid black;">
+     <caption style="text-align:left; font-weight:bold;">All Mentors</caption>
+     <tr>
+      <th style="width:30%;">Mentor Name</th>
+      <th colspan="2" >Designation</th>
+     </tr>
+     <apex:repeat value="{!lstMentorsStudents}" var="men">
+      <tr style="border 1px solid black;">
+       <td><apex:outputLink value="/{!men.id}">{!men.Name}</apex:outputLink></td>
+       <!-- <a href='https://ksolvesindialtd9-dev-ed.my.salesforce.com/men.id'><td>{!men.Name}</td></a> -->
+       <td>{!men.Designation__c}</td>
+     </tr>
+    </apex:repeat>
+   </table>
+  </apex:outputPanel>
+ </apex:form>
+</apex:page>

@@ -1,46 +1,26 @@
-/**
- * @description Deactivates a named User and updates an Account in user mode.
- */
-public with sharing class MixedDmlExceptionTestClass {
-
-    /**
-     * @description Executes the User and Account updates with CRUD/FLS enforcement.
-     */
-    public static void doDmlOperations() {
-        List<User> users = [
-            SELECT Id, Username, IsActive
-            FROM User
-            WHERE Username = 'ishukrs75@ravan.com'
-            WITH USER_MODE
-            LIMIT 1
-        ];
-        if (!users.isEmpty()) {
-            User u = users[0];
-            System.debug('User Record is ' + u);
-            u.IsActive = false;
-            update as user u;
-            System.debug('User record updated successfully is ' + u);
+public class MixedDMLExceptionTestClass 
+{
+    Public static void DoDMLOperations()
+    {
+        User u = [Select id, username, isActive from User where UserName = 'abhi.kasera@accenture.com' Limit 1];
+        if(u != null)
+        {
+            System.debug('User Record is..: ' + u);
+            u.isActive = False;
+            update u;
+            System.debug('User Record updated Successfully..: ' + u);
         }
-
-        updateAccount();
+        UpdateAccount();
     }
-
-    /**
-     * @description Update the Annual Revenue of Account Record.
-     */
-    @Future()
-    public static void updateAccount(){
-        List<Account> accounts = [
-            SELECT Id, Name, Rating, AnnualRevenue
-            FROM Account
-            WITH USER_MODE
-            LIMIT 1
-        ];
-        if (!accounts.isEmpty()) {
-            Account acc = accounts[0];
-            acc.AnnualRevenue = 69669696;
-            update as user acc;
-            System.debug('Account Record updated Successfully is ' + acc);
+    @future()
+    Public static void UpdateAccount()
+    {
+        Account acc = [Select id, name, rating, annualrevenue from Account Limit 1];
+        if(acc!= null)
+        {
+            acc.AnnualRevenue = 47400;
+            update acc;
         }
     }
+
 }

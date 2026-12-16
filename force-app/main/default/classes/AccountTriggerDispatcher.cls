@@ -1,41 +1,36 @@
-/**
- * @description Routes Account trigger context operations to the appropriate
- *              AccountTriggerHandler methods.
- */
-public with sharing class AccountTriggerDispatcher {
-
-    /**
-     * @description Dispatches the Account trigger logic based on the current
-     *              trigger operation type.
-     * @param operationType The System.TriggerOperation of the current trigger
-     *                      execution (for example, BEFORE_INSERT or AFTER_UPDATE).
-     */
-    public static void dispatch(System.TriggerOperation operationType) {
-        switch ON operationType {
-            WHEN BEFORE_INSERT {
-                AccountTriggerHandler.handleBeforeInsert(Trigger.new);
+public class AccountTriggerDispatcher {
+    //Trigger.OperationType
+    //AFTER_INSERT, BEFORE_INSERT, AFTER_UPDATE, BEFORE_UPDATE, AFTER_DELETE, BEFORE_DELETE
+    //System.TriggerOperation ~= Trigger.OperationType 
+    public static void Dispatch(System.TriggerOperation operationType){
+        Switch on operationType {
+            WHEN BEFORE_INSERT{
+                AccountTriggerHandler.handleBeforeInsert(Trigger.New);
             }
-            WHEN BEFORE_UPDATE {
-                AccountTriggerHandler.handleBeforeUpdate(Trigger.new);
+            WHEN AFTER_INSERT{
+                 AccountTriggerHandler.handleAfterInsert(Trigger.New);
+                 AccountTriggerHandler ath = new AccountTriggerHandler();
+                 ath.onAfterInsert(Trigger.New);
             }
-            WHEN BEFORE_DELETE {
-                System.debug(LoggingLevel.DEBUG, 'AccountTriggerDispatcher: BEFORE_DELETE received. No handler implemented yet.');
+            WHEN BEFORE_UPDATE{
+                AccountTriggerHandler.handleBeforeUpdate(Trigger.New);
             }
-            WHEN AFTER_INSERT {
-                AccountTriggerHandler.handleAfterInsert(Trigger.new);
-            }
-            WHEN AFTER_UPDATE {
+            WHEN AFTER_UPDATE{
                 AccountTriggerHandler.handleAfterUpdate();
             }
-            WHEN AFTER_DELETE {
-                System.debug(LoggingLevel.DEBUG, 'AccountTriggerDispatcher: AFTER_DELETE received. No handler implemented yet.');
+            WHEN BEFORE_DELETE{
+             //AccountTriggerHandler.handleBeforeDelete(Trigger.old, Trigger.oldMap);
             }
-            WHEN AFTER_UNDELETE {
-                System.debug(LoggingLevel.DEBUG, 'AccountTriggerDispatcher: AFTER_UNDELETE received. No handler implemented yet.');
+            WHEN AFTER_DELETE{
+                
             }
-            WHEN ELSE {
-                System.debug(LoggingLevel.DEBUG, 'AccountTriggerDispatcher: Unhandled operation type: ' + operationType);
+            WHEN AFTER_UNDELETE{
+                
+            }
+            WHEN ELSE{
+                
             }
         }
     }
+
 }

@@ -1,5 +1,8 @@
 <template>
-    <c-child-component onmessage={getMessageFromChild}></c-child-component>
-    <p>Message from Child in Parent : {messageFromchild}</p>
-    <c-child-component received-message={messageFromParent}></c-child-component>
+    <lightning-card title="Parent Card">
+
+        <c-child-component item-name="Parent Salesforce Noob"></c-child-component>
+
+        <lightning-button variant="brand" label="submit" onclick={handleClick}></lightning-button>
+    </lightning-card>
 </template>

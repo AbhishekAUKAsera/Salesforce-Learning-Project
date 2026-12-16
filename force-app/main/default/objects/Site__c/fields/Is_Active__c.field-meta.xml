@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether the Site is active (that is, the project is under consideration, ongoing, or in use). When the value is False, the Site is treated as inactive, meaning the project has been discontinued.</description>
+    <inlineHelpText>Indicates whether the Site is active (that is, the project is under consideration, ongoing, or in use). When the value is False, the Site is treated as inactive, meaning the project has been discontinued.</inlineHelpText>
+    <label>Is Active</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

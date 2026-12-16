@@ -1,0 +1,25 @@
+<template>
+  <lightning-button label={buttonLabel} variant="brand" onclick={handleShow}>
+  </lightning-button>
+
+  <template if:true={showDatatable}>
+    <!--Datatable for Opportunity Records-->
+    <div class="slds-p-top_large" style="height: 200px">
+      <lightning-datatable
+        key-field="id"
+        data={opportunityData}
+        columns={columns1}
+        hide-checkbox-column
+      ></lightning-datatable>
+    </div>
+    <!--Datatable for Contact Records-->
+    <div class="slds-p-top_large" style="height: 200px">
+    <lightning-datatable
+      key-field="id"
+      data={contactData}
+      columns={columns2}
+      hide-checkbox-column
+    ></lightning-datatable>
+    </div>
+  </template>
+</template>

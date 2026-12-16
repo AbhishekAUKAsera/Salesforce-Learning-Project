@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="LMSPublisherWebComponent" icon-name="custom:custom30">
+        <div class="slds-m-around_medium" oncontactselect={handleContactSelect}>
+            <template if:true={contacts.data}>
+                <template for:each={contacts.data} for:item="contact">
+                    <c-contact-list-item-bubbling
+                        key={contact.Id}
+                        contact={contact}
+                    ></c-contact-list-item-bubbling>
+                </template>
+            </template>
+        </div>
+
+    </lightning-card>
+    
+</template>

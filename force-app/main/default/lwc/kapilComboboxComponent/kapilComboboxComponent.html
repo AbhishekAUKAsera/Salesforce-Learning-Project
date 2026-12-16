@@ -1,0 +1,94 @@
+<template>
+    <lightning-card>
+        <lightning-layout horizontal-align="center" vertical-align="end">
+            <div class="slds-var-p-right_medium">
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-combobox name="Objects" label="Objects" value={ObjectDefault}
+                        placeholder="Select Objects" options={objectNames} onchange={DisplayRespectiveFields}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+            </div>
+            <!--
+            <lightning-layout-item size="4" padding="around-small">
+                <lightning-combobox name="Fields" label="Fields" value={FieldDefault} placeholder="Select Fields"
+                    options={fieldNames} onchange={handleFieldChange}></lightning-combobox>
+            </lightning-layout-item> -->
+
+            <!--*************FIELDS PART START HERE************-->
+            <!--
+            <div class="slds-form-element slds-m-top_x-small">
+                <label class="slds-form-element__label" for="combobox-id-6" id="combobox-label-id-143">Fields</label>
+                <div class="slds-form-element__control">
+                    <div class="slds-combobox_container">
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                role="none">
+                                <button type="button"
+                                    class="slds-input_faux slds-combobox__input slds-has-focus slds-combobox__input-value"
+                                    aria-labelledby="combobox-label-id-143 combobox-id-6-selected-value"
+                                    id="combobox-id-6-selected-value" aria-controls="listbox-id-7" aria-expanded="true"
+                                    aria-haspopup="listbox">
+                                    <span class="slds-truncate" id="combobox-value-id-122">Select Fields<br>
+                                        <template if:true={fieldNames}>
+                                            <template for:each={fieldNames} for:item="field">
+                                                <span class="slds-truncate" key={field.Id}> 
+                                                    <lightning-icon icon-name="utility:check" alternative-text="Object Fields" title="Object Fields">
+                                                    </lightning-icon>
+                                                    <lightning-formatted-text class="slds-form-element__label slds-col" value={field}></lightning-formatted-text><br>-->
+
+
+            <!-- <lightning-input label={field} class="slds-p-left_xx-large"
+                                                            type="checkbox" checked={checkboxVal} key={field.Id}
+                                                            onchange={activeCheckboxesCount}>
+                                                        </lightning-input> -->
+            <!--                             
+                                                </span>
+                                            </template>
+                                        </template>
+                                    </span>
+                                    <lightning-icon icon-name="utility:down" alternative-text="Scroll down"
+                                        title="Down Icon">
+                                    </lightning-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-m-top_small slds-clearfix">
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-button label="" title="" icon-name="utility:add" icon-position="center"
+                        class="slds-float_right"></lightning-button>
+                </lightning-layout-item>
+            </div>
+        </lightning-layout>
+
+        <div class="slds-clearfix">
+            <lightning-button label="Save" class="slds-align_absolute-center" onclick={saveRecord}></lightning-button>
+        </div>
+        <h1>Fields Selected are: </h1>
+
+        <div class="slds-listbox_selection-group">
+            <ul class="slds-listbox slds-listbox_horizontal" role="listbox" aria-label="Selected Options:"
+                aria-orientation="horizontal">
+                <template for:each={SelectedFields} for:item="field">
+                    <li class="slds-listbox-item" role="presentation" key={field.Id}>
+                        <span class="slds-pill" role="option" tabindex="0" aria-selected="true">
+                            <span class="slds-pill__label" title="Accounts" key={field.Id}>{field}</span>
+                            <span class="slds-icon_container slds-pill__remove" title="Remove" key={field.Id}>
+                                <svg class="slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true">
+                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                                </svg>
+                            </span>
+                        </span>
+                    </li>
+                </template>
+            </ul>
+        </div>-->
+
+            <!--<c-fields-component objectApiName={ObjectDefault}></c-fields-component> -->
+        </lightning-layout>
+    </lightning-card>
+
+</template>

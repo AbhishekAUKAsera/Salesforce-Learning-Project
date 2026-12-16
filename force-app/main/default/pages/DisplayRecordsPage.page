@@ -1,0 +1,11 @@
+<apex:page StandardController="Account" Extensions="DisplayRecords">
+ <apex:form >
+  <Apex:pageBlock >
+    <apex:pageblockTable value="{!lstAccount}" var="acc">
+     <apex:column value="{!acc.id}"/>
+      <apex:column value="{!acc.name}"/>
+       <apex:column value="{!acc.createdDate}"/>
+    </apex:pageblockTable>
+  </apex:pageblock>
+</apex:form>
+</apex:page>

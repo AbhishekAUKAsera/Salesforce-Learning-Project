@@ -1,0 +1,112 @@
+.tooltip {
+	display:none;
+	position:absolute;
+	border:1px solid #333;
+	background-color:#8fae4e;
+	border-radius:5px;
+	padding:10px;
+	color:#fff;
+	font-size:12px Arial;
+	margin-left:-10px;
+}
+
+.tooltip2 {
+	display:none;
+	position:absolute;
+	border:1px solid #333;
+	background-color:#8fae4e;
+	border-radius:5px;
+	padding:10px;
+	color:#fff;
+	font-size:12px Arial;
+	margin-left:-130px;
+}
+
+#tooltipButton
+{
+margin-left: 10px;
+}
+
+@media only screen and (min-width:320px) and (max-width:349px)
+{
+#tooltipButton
+{
+/*margin-left: 24%; */
+}
+
+.tooltip
+{
+margin-left: -67px;
+margin-top: 4px;
+z-index: 99;
+font-size: 10px;
+}
+}
+
+@media only screen and (min-width:553px) and (max-width:573px)
+{
+#tooltipButton
+{
+/*margin-left: 9.4%; */
+}
+
+}
+
+@media only screen and (min-width:553px) and (max-width:599px)
+{
+.tooltip 
+{
+	margin-left:-50px!important;
+	z-index:99!important;
+}
+}
+
+@media only screen and (min-width:1780px) and (max-width:1814px)
+{
+.tooltip 
+{
+	margin-left:-10px;
+}
+}
+
+@media only screen and (min-device-width:1780px) and (max-device-width:1920px)
+{
+    #tooltipButton
+    {
+       /* margin-left:4%!important; */
+   }
+}
+
+/*Tooltip is getting hidden behind Search box*/
+@media only screen and (min-width:574px) and (max-width:584px)
+{
+#tooltipButton
+{
+/*margin-left: 62%;
+margin-top: -30px; */
+}
+}
+
+@media only screen and (min-width:585px) and (max-width:799px)
+{
+#tooltipButton
+{
+/*margin-left: 9.2%!important; */
+}
+}
+
+@media only screen and (min-width:800px) and (max-width:899px)
+{
+#tooltipButton
+{
+/*margin-left: 9.2%!important;*/
+}
+}
+
+@media only screen and (min-width:900px) and (max-width:1129px)
+{
+#tooltipButton
+{
+/*margin-left: 8%!important; */
+}
+}

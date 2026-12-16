@@ -1,0 +1,65 @@
+<template>
+    <div class="slds-grid slds-grid_align-center slds-wrap slds-gutters slds-p-around_large">
+        <div class="slds-col slds-large-size_6-of-12 slds-medium-size_8-of-12 slds-size_12-of-12">
+            <!--Card will Come here-->
+            <article class="slds-card">
+                <!--Card Heading will go here-->
+                <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate slds-grid_align-center">
+                    <div class="slds-text-heading_large">Covid-19 Safe Check-in Form</div>
+                </header>
+            </div>
+             <!--Card Body will go here-->
+            <div class="slds-card__body slds-card__body_inner">
+                <p class="slds-text-body_small form-description">If you have any Cold or Flu please Contact Alpha beta gamma Pallab is our Mama.He is from Skit.Do kade uske Mummy Papa wo khade.</p>
+                <div class="slds-grid slds-grid_align-spread slds-p-top_large">
+                    <div class="slds-col">
+                      <span><img src={HomeLogo} alt="Home Image from Static Resource"></img></span>                        
+                    </div>
+                    <div class="slds-col">
+                      <span><img src={ComicLogo} alt="Comic Image from Static Resource"></img></span>
+                    </div>
+                    <div class="slds-col">
+                        <span><img src={EyeLogo} alt="Eye Image from Static Resource"></img></span>
+                    </div>
+                    <!--  <div class="slds-col">
+                        <span><img src="/resources/Comic Gang.jpg" alt="Comic Gang Image from Desktop"></img></span>
+                      </div>
+                      <div class="slds-col">
+                        <span><img src="C:/Users/abhis/OneDrive/Desktop/Eye.jfif" alt="Eye Image from Desktop"></img></span>
+                      </div>   -->                
+                </div>
+                <form onsubmit={checkInHandler}>
+                    <div class="slds-form-element">
+                      <c-custom-input name="Name" type="text" required label='Name' onformchange={formchange}></c-custom-input>                  
+                      <c-custom-input type="email" name="Email" label="Email" required  onformchange={formchange}></c-custom-input> 
+                      <c-custom-input type="Number" name="Mobile" required label="Mobile" onformchange={formchange}></c-custom-input> 
+                        <label class="slds-form-element__label" for="text-input-id-47">
+                          <abbr class="slds-required" title="required">* </abbr>Email</label>
+                        <div class="slds-form-element__control">
+                          <input type="email" name="Email" id="text-input-id-7" required class="slds-input" onchange={formchange} />
+                        </div>
+                    </div>
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-47">
+                          <abbr class="slds-required" title="required">* </abbr>Mobile</label>
+                        <div class="slds-form-element__control">
+                          <input type="number" name="Mobile" id="text-input-id-8" required class="slds-input" onchange={formchange} />
+                        </div>
+                    </div>
+                    <div class="slds-p-top_medium">
+                        <button type="submit" class="slds-card__footer-action slds-button slds-button_brand margin-auto">
+                            Check-in
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!--Card Footer will go here..-->
+            <footer class="slds-card__footer">
+              I am footer
+            </footer>
+            </article>        
+        </div>
+    </div>
+</template>

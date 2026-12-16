@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="HelloConditionalRendering" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <lightning-input type="checkbox" label="show Details" onchange={handleChange}></lightning-input>
+            <template if:true={areDetailsVisible}>
+                <div class="slds-m-vertical_medium">
+                    THESE ARE THE DETAILS WHICH WILL BE SHOWN ON CLICK OF A CHECKBOX..
+                    IT WILL TOGGLE THE DETAILS ON CLICK OF A CHECKBOX.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

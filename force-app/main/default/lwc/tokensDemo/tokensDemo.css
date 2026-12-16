@@ -1,0 +1,12 @@
+/*The main thing before using Design tokens is that it must have Global Access in Case if Dont have then you won't
+we able to use that Design Token from our SLDS Library */
+
+.main {
+    background: var(--lwc-colorBackgroundInverse); /* $color-background-inverse */ /*Design Tokens From Slds Library */
+    color: var(--lwc-colorTextInverse); /* $color-text-inverse*/
+}
+
+.main1 {
+    background: var(--c-myBackgroundColor); /*Using our own Custom Tokens */
+    color: var(--c-myTextColor);  /*Using our own Custom Tokens */
+}

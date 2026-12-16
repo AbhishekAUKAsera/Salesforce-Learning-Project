@@ -1,0 +1,22 @@
+<aura:component Controller="ContactListController">
+    <aura:attribute name="AccountId" type="Id"/>
+    <aura:attribute name="ErrorMessage" type="String"/>
+    <!--This is the child component where we are registering the event we will handle it in parent component using 
+   aura:handler tag -->
+    <aura:registerEvent name="quickContact" type="c:QuickContactEvent"/> <!--QuickContactEvent is the name of Event we created -->
+    <aura:attribute name="CreateContact" type="Contact" default="{
+                                                                 sobjectName : 'Contact',
+                                                                 FirstName : '',
+                                                                 LastName : '',
+                                                                 Email : '',
+                                                                 Phone : ''
+                                                                 }" />
+    {!v.ErrorMessage}
+    <div class="slds-p-around_x-small">
+        <lightning:input type="text" aura:id="contactForm" value="{!v.CreateContact.FirstName}" label="FirstName" required="true" messageWhenValueMissing="Please Enter First Name" />
+        <lightning:input type="text" aura:id="contactForm" value="{!v.CreateContact.LastName}" label="LastName" required="true" messageWhenValueMissing="Last Name is Required to create a Contact" />
+        <lightning:input type="email" aura:id="contactForm" value="{!v.CreateContact.Email}" label="Email" required="true"/>
+        <lightning:input type="text" aura:id="contactForm" value="{!v.CreateContact.Phone}" label="Phone" required="true"/>
+        <lightning:button variant="success" label="Create Contact" onclick="{!c.doSave}"/>
+    </div>
+</aura:component>

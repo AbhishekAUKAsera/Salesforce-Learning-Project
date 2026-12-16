@@ -1,0 +1,5 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <lightning:card>
+        <lightning:button variant="brand" label="Send Notification" onclick="{!c.SendMessage}" />
+    </lightning:card>
+</aura:component>

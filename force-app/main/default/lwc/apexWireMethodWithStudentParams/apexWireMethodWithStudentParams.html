@@ -1,0 +1,29 @@
+<template>
+   <lightning-card title="ApexWireMethodWithStudentName" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            
+            <lightning-input type="search" onchange={handleKeyChange} class="slds-m-bottom_small" label="Search" value={searchKey}></lightning-input>
+
+            <template if:true={StudentHistories.data}>
+                <template for:each={StudentHistories.data} for:item="StudentHistory">
+                    <p key={StudentHistory.Id}>{StudentHistory.Name}| {StudentHistory.New_Value__c}| {StudentHistory.Old_Value__c}| {StudentHistory.Student__c}|</p>
+                </template>
+            </template>
+        </div> 
+        <div style="height: 300px;">
+            <lightning-card title="Student History Correspond to Student" icon-name="custom:custom63">
+                <div class="slds-m-around_medium">
+                    <template if:true={StudentHistories.data}>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={StudentHistories.data}
+                            columns={columns}
+                            onsave={handleSave}
+                            draft-values={draftValues}>
+                        </lightning-datatable>
+                    </template>
+                </div>
+            </lightning-card>
+        </div> 
+    </lightning-card> 
+</template>

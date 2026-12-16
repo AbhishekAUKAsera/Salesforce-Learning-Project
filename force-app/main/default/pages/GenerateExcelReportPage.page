@@ -1,0 +1,20 @@
+<apex:page Controller="AgentListController" sidebar="false" id="pid">
+
+  <script type="text/javascript">
+    function callexcel()
+    {
+      window.open('/apex/AgentReportToExcelPage', '_blank');
+    } 
+  </script>
+
+  <apex:form >
+   <apex:pageblock >
+    <apex:pageblockButtons location="bottom" id="pbbid" style="margin-left:170px !important;">
+     <span style="color: #00ff1e;">
+     </span>
+     <apex:commandButton id="excelbutton" value="Generate Excel SpreadSheets" onclick="callexcel();"/>
+    </apex:pageblockButtons>
+  </apex:pageblock>
+ </apex:form>
+
+</apex:page>

@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Account List from Apex" icon-name="custom:custom63">
+       <div class="slds-m-around_medium">
+            <template if:true={accounts}>
+                <template for:each={accounts} for:item="acc">
+                    <p key={acc.Id}>{acc.Name} ------------------------.{acc.Rating}</p>
+                </template>
+            </template>
+            <template if:true={error}>
+                <h1>{error}</h1>
+            </template>
+        </div>
+    </lightning-card>  
+   <!--  
+   <lightning-card title="Account List using ApexImperativeMethod" icon-name="custom:custom63">
+    <div class="slds-m-around_medium">
+        <p class="slds-m-bottom_small">
+            <lightning-button label="Load Accounts" onclick={handleLoad}></lightning-button>
+        </p>
+        <template if:true={accounts}>
+            <template for:each={accounts} for:item="acc">
+                <p key={acc.Id}>{acc.Name}</p>
+            </template>
+        </template>
+        <template if:true={error}>
+            {error}
+        </template>
+    </div>
+   </lightning-card>-->
+</template>

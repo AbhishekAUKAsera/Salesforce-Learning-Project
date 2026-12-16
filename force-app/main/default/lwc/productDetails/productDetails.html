@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Product Details">
+        <template if:true={product2}>
+            <p><strong>Name:</strong> {product2.Name}</p>
+            <p><strong>ID:</strong> {product2.Id}</p>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error: {error}</p>
+        </template>
+    </lightning-card>
+</template>

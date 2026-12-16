@@ -1,0 +1,14 @@
+<apex:page >
+<p id="messageFromLWC" style="font-weight:bold; font-size:x-large"> </p>
+
+    <script> 
+    	var lexOrigin = 'https://aufinancebank-dev-ed.lightning.force.com';
+    	window.addEventListener('message', function(event){
+        	if(event.origin !== lexOrigin){
+            	return;
+        	}
+            document.getElementById('messageFromLWC').innerHTML = 'TEXT FROM LWC: ' + event.data;
+        },false);
+    </script>
+
+</apex:page>

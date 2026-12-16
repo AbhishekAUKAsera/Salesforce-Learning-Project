@@ -1,0 +1,21 @@
+<template>
+  <lightning-card title="Create Record By Calling Apex">
+
+    <lightning-input label="Id" disabled value={accountId}></lightning-input>
+
+    <lightning-input
+      label="Name"
+      onchange={handleNameChange}
+      class="slds-m-bottom_x-small"
+    ></lightning-input>
+
+    <lightning-input
+      label="Industry"
+      onchange={handleIndustryChange}
+      class="slds-m-bottom_x-small"
+    ></lightning-input>
+
+    <lightning-button label="Create Account Record" variant="Brand" onclick={onCreateRecord}></lightning-button>
+
+  </lightning-card>
+</template>

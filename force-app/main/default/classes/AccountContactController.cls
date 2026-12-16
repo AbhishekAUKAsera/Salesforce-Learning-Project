@@ -1,36 +1,97 @@
-/**
- * Controller for retrieving Contact records associated with an Account.
- * Provides remote action methods for Visualforce pages.
- */
-public with sharing class AccountContactController {
-    /**
-     * Returns a list of Contacts for the given Account Id.
-     * Must be public/global and static to be callable from Visualforce JavaScript.
-     *
-     * @param accountId The Id of the Account to retrieve Contacts for
-     * @return List of Contact records (Id, FirstName, LastName, Email, Phone) ordered by LastName, limited to 200
-     */
-    @RemoteAction
-    public static List<Contact> getContacts(String accountId) {
-        if(String.isBlank(accountId)){
-            return new List<Contact>();
-        }
-        return [SELECT Id, FirstName, LastName, Email, Phone FROM Contact WHERE accountId =: accountId
-        WITH SECURITY_ENFORCED ORDER BY LastName LIMIT 200];
+public class AccountContactController {
+  private ApexPages.StandardController stdCtrl { get; set; }
+  public List<Contact> Contacts { get; set; }
+  public String contIdChosen { get; set; }
+  List<String> fieldNames { get; set; }
 
+  public AccountContactController(ApexPages.StandardController controller) {
+    fieldNames = new List<String>();
+    fieldNames.Add('Rating');
+    System.debug('stdCtrl..: ' + stdCtrl); //null
+    stdCtrl = controller;
+    stdCtrl.addFields(fieldNames);
+    System.debug('stdCtrl after assignment..: ' + stdCtrl); //ApexPages.StandardController[Account]
+    System.debug('stdCtrl.getId()..: ' + stdCtrl.getId()); //stdCtrl.getId()..: 0016g00001bW9Yv
+    System.debug('stdController.getRecord()..: ' + stdCtrl.getRecord());
+    System.debug('stdController.getRecord()..: ' + controller.getRecord());
+
+    SetupContacts();
+  }
+
+  private void SetupContacts() {
+    contacts = [
+      SELECT id, firstName, LastName, Email, Phone, AccountId
+      FROM contact
+      WHERE AccountId = :stdCtrl.getId()
+    ];
+  }
+
+  public PageReference DeleteContact() {
+    Contact toDel = new Contact(id = contIdChosen);
+    delete toDel;
+    SetupContacts();
+    return null;
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static String getAccountWithContacts(Id accountId) {
+    Account account = [
+      SELECT Id, Name, Industry
+      FROM Account
+      WHERE Id = :accountId
+      LIMIT 1
+    ];
+
+    List<Contact> contacts = [
+      SELECT Id, FirstName, LastName, Email
+      FROM Contact
+      WHERE AccountId = :accountId
+    ];
+
+    AccountContactWrapper wrapper = new AccountContactWrapper(
+      account,
+      contacts
+    );
+    String jsonResponse = JSON.serialize(wrapper);
+
+    return jsonResponse;
+  }
+
+  //https://youtu.be/SBhKpdanNvs?list=PLSWzWO4OqYAoXiLpNOYcctXdoAwcxJynH
+  @AuraEnabled(cacheable=true)
+  public static List<Account> GetAllAccountsWithContacts() {
+    return [
+      SELECT
+        Id,
+        Name,
+        Phone,
+        Website,
+        (SELECT Id, Name, Phone, Email FROM Contacts)
+      FROM Account
+      LIMIT 10
+    ];
+  }
+
+  public class AccountContactWrapper {
+    public Account account;
+    public List<Contact> contacts;
+
+    public AccountContactWrapper(Account account, List<Contact> contacts) {
+      this.account = account;
+      this.contacts = contacts;
     }
-    /**
-     * Returns a list of SelectOption for Account selection.
-     * Includes a default '-- Select --' option and up to 100 Accounts ordered by Name.
-     *
-     * @return List of SelectOption containing Account Id and Name
-     */
-    public List<SelectOption> getAccountOptions() {
-        List<SelectOption> options = new List<SelectOption>();
-        options.add(new SelectOption('', '-- Select --'));
-        for (Account a : [SELECT Id, Name FROM Account WITH SECURITY_ENFORCED ORDER BY Name LIMIT 100]) {
-            options.add(new SelectOption(a.Id, a.Name));
-        }
-        return options;
-    }
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static List<Contact> fetchAccountContactRecords(String accountId) {
+      try{
+            if(!string.isBlank(accountId)){
+              List<Contact> contactRecords = [SELECT Id, Name, Title, Email, Phone from Contact WHERE AccountId =: accountId LIMIT 10];
+              return contactRecords;
+            }
+            return null;
+      }catch(Exception e){
+        throw new AuraHandledException(e.getMessage());
+      }
+  }
 }

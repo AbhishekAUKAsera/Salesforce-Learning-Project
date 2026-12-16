@@ -1,0 +1,6 @@
+<apex:page Controller="InvoiceAttachmentController">  
+    <apex:form >
+        <apex:outputText value="{!invoice.Name}" rendered="false"/>
+  
+   </apex:form> 
+</apex:page>

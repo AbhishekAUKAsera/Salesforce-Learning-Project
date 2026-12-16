@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Combobox Card">
+        <lightning-combobox label="Accounts Available" value={value} placeholder="Select an Account"
+        options={options} onchange={handleChangeValue}></lightning-combobox>
+    </lightning-card>
+
+    <template if:true={cardVisible}>
+        <lightning-card title="Datatable card">
+            <div style="height:200px;">
+                <lightning-datatable key-field="Id" data={data} columns={columns}></lightning-datatable>
+            </div>
+        </lightning-card>
+    </template>
+</template>

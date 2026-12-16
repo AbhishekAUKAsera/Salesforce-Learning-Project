@@ -1,33 +1,33 @@
-/**
- * @description Helper class for Account trigger logic. Populates the shipping
- * address from the billing address when any shipping field is missing, and
- * flags Accounts that have no Industry value.
- */
-public with sharing class AccountTriggerHelper {
-
-    /**
-     * @description Sets a default Description when Industry is blank, and copies
-     * the Billing address into the Shipping address when any Shipping field is null.
-     * @param accountList The list of Account records to process.
-     */
-    public static void updateAccountShippingAddress(List<Account> accountList) {
-        for (Account acc : accountList) {
-            if (acc.Industry == null) {
-                acc.Description = 'Account Industry was Blank';
-            }
-
-            System.debug(acc.ShippingAddress);
-            if (acc.ShippingAddress == null) {
-                System.debug('ShippingAddress is null ');
-            }
-
-            if (acc.ShippingStreet == null || acc.ShippingCity == null || acc.ShippingCountry == null || acc.ShippingState == null || acc.ShippingPostalCode == null) {
+public class AccountTriggerHelper {
+    public static void UpdateAccountShippingAddress(List<Account> accList){
+        for(Account acc : accList){
+            if(acc.ShippingStreet == null || acc.ShippingCity == null || acc.ShippingCountry == null || acc.ShippingPostalCode == null || acc.ShippingState == null){
                 acc.ShippingStreet = acc.BillingStreet;
                 acc.ShippingCity = acc.BillingCity;
                 acc.ShippingCountry = acc.BillingCountry;
-                acc.ShippingState = acc.BillingState;
                 acc.ShippingPostalCode = acc.BillingPostalCode;
+                acc.ShippingState = acc.BillingState;   
             }
+        }
+    }
+    
+    public static void checkDuplicateAccount(List<Account> newRecords){
+        Set<string> accountNameSet = new Set<String>();
+        Set<String> accountRatingSet = new Set<String>();
+        for(Account acc : newRecords){
+            accountNameSet.Add(acc.Name);
+            accountRatingSet.Add(acc.Rating);
+        }
+         List<Account> ExistingAccountsList = [SELECT Id, Name, Rating FROM Account WHERE Name IN: accountNameSet AND Rating IN:accountRatingSet
+                                                  AND Id NOT IN : newRecords LIMIT 50000];
+        for(Account accnew : newRecords){
+           for(Account accexis : ExistingAccountsList)
+               if(accnew.Name == accexis.Name && accnew.Rating == accexis.Rating){
+//if you use accexis.add error you will get system.finalexception sobject row doesnot allow errors.
+                accnew.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');
+                accnew.Name.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');
+ 				accnew.Rating.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');
+            }  
         }
     }
 }

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Endpoint: https://api.quotable.io/random
+Response Format: JSON object.
+Filtering: Supports ?tags=, ?author=, and ?maxLength= to refine results.
+Use Case: Ideal for daily quote generators, displaying content in web apps, and CMS integrations. 
+YouTube
+YouTube
+ +3</description>
+        <name>Get_Random_Quote</name>
+        <label>Get Random Quote</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>QuoteGenerator.Get Random Quote</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>CHECK_IF_STATUS_CODE_IS_200</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <nameSegment>QuoteGenerator.Get Random Quote</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>66.0</apiVersion>
+    <decisions>
+        <description>THIS DECISION ELEMENT TO CHECK THE RESPONSE OF CALLOUT IS SUCCESS OR FAILURE
+IF API IS GIVING US THE STATUS CODE AS 200 THEN RESPONSE IS SUCCESS OR ELSE FAILURE</description>
+        <name>CHECK_IF_STATUS_CODE_IS_200</name>
+        <label>CHECK IF STATUS CODE IS 200</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>API_ERROR_MESSAGE</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Status Code is Not 200</defaultConnectorLabel>
+        <rules>
+            <name>Status_Code_is_200</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Random_Quote.responseCode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>200.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Quote_Message</targetReference>
+            </connector>
+            <label>Status Code is 200</label>
+        </rules>
+    </decisions>
+    <description>https://www.youtube.com/watch?v=fbagk-t6SxI&amp;list=PL3Rr8DM87XnCyYlZJffh_N2JniPJPCFs6&amp;index=13&amp;t=2122s
+EP12 - How to make HTTP Callouts from Salesforce Flows || #sfdcpanther #pantherschools
+PantherSchools - COde With Amit</description>
+    <environments>Default</environments>
+    <interviewLabel>SCREEN: RANDOM QUOTE {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCREEN: RANDOM QUOTE</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>API_ERROR_MESSAGE</name>
+        <label>API ERROR MESSAGE</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Api_Error_Text</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: serif; font-size: 22px; color: rgb(237, 3, 3);&quot;&gt;{!Get_Random_Quote.defaultExc}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>ErrorText</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(247, 7, 7); font-size: 48px;&quot;&gt;{!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Quote_Message</name>
+        <label>Quote Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Show_Quote_Text</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-family: verdana; font-size: 28px; color: rgb(24, 24, 24);&quot;&gt;{!Get_Random_Quote.2XX.content}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Random_Quote</targetReference>
+        </connector>
+    </start>
+    <status>Obsolete</status>
+</Flow>

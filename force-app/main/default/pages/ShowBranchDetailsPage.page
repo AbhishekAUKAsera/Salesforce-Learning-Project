@@ -1,0 +1,20 @@
+<apex:page controller="ShowBranchDetailsController" >
+<apex:sectionHeader title="Branch Details" subtitle="Postal Branch Details"/>
+<apex:form >
+    <apex:PageBlock title="Postal Branch Details: (  {!lstBranchResults.Size}  )"> 
+        <apex:pageblockTable value="{!lstBranchResults}" var="br">
+            <apex:column value="{!br.Name}"/>
+            <apex:column value="{!br.Description}"/>
+            <apex:column value="{!br.BranchType}"/>
+            <apex:column value="{!br.DeliveryStatus}"/>
+            <apex:column value="{!br.District}"/>
+            <apex:column value="{!br.Division}"/>
+            <apex:column value="{!br.Region}"/>
+            <apex:column value="{!br.State}"/>
+            <apex:column value="{!br.Country}"/>
+            <apex:column value="{!br.pincode}"/>
+        </apex:pageblockTable>
+    </apex:PageBlock>
+</apex:form>
+ 
+</apex:page>

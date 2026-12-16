@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="User List" icon-name="standard:user">
+        <template if:true={error}>
+            <div class="slds-text-color_error">{error}</div>
+        </template>
+        <template if:true={users}>
+            <ul>
+                <template for:each={users} for:item="user">
+                    <li key={user.email}>
+                        <p>Name : {user.name}</p>
+                        <p>Email : {user.email}</p>
+                    </li>
+                </template>
+            </ul>
+        </template>
+    </lightning-card>
+</template>

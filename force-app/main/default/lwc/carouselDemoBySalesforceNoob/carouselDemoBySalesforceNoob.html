@@ -1,0 +1,64 @@
+<template>
+  <!--WITHOUT USING FOR LOOP-->
+
+  <!--<lightning-carousel disable-auto-scroll>
+        <lightning-carousel-image
+            src="https://c.ndtvimg.com/2019-07/str5ff0o_virat-kohli-ab-de-villiers-ipl_625x300_13_July_19.jpg"
+            header="AB de Villiers Turns 36, Virat Kohli Leads The Wishes"
+            description="AB de Villiers Turns 36, Virat Kohli Leads The Wishes"
+            href="https://sports.ndtv.com/cricket/ab-de-villiers-turns-36-virat-kohli-leads-the-wishes-2181477"
+            alternative-text="AB de Villiers Turns 36, Virat Kohli Leads The Wishes |"
+        >
+        </lightning-carousel-image>
+        <lightning-carousel-image
+            src="https://i.pinimg.com/736x/e6/8c/f4/e68cf43115d5c2431f0cd44465c0ba7a.jpg"
+            header="Kiara advani and Siddharth Malhotra"
+            description="Kiara advani and Siddharth Malhotra Image"
+            href="https://in.pinterest.com/sharmadivya08/kiara-advani-and-siddharth-malhotra/"
+            alternative-text="Kiara advani and Siddharth Malhotra"
+        >
+        </lightning-carousel-image>
+        <lightning-carousel-image
+            src="https://images.indianexpress.com/2026/02/srk-fam-1.jpg?w=1200"
+            header="Exclusive | Shah Rukh Khan says his kids are ‘my biggest critics’: ‘My family is my North Star who keep me grounded’"
+            description="Exclusive | Shah Rukh Khan says his kids are ‘my biggest critics’: ‘My family is my North Star who keep me grounded’"
+            href="https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-says-his-kids-are-my-biggest-critics-my-family-is-my-north-star-10533269/"
+            alternative-text="Exclusive | Shah Rukh Khan says his kids are ‘my biggest critics’: ‘My family is my North Star who keep me grounded’"
+        >
+        </lightning-carousel-image>
+    </lightning-carousel>-->
+
+  <!--USING FOR LOOP-->
+  <!--<lightning-carousel disable-auto-scroll>
+    <template if:true={carouselArray}>
+      <template for:each={carouselArray} for:item="carouselitem">
+        <lightning-carousel-image
+          key={carouselitem.id}
+          src={carouselitem.src}
+          header={carouselitem.header}
+          description={carouselitem.description}
+          href={carouselitem.href}
+          alternative-text={carouselitem.alternativeText}
+        >
+        </lightning-carousel-image>
+      </template>
+    </template>
+  </lightning-carousel>-->
+
+  <!--USING STATIC RESOURCE-->
+  <lightning-carousel disable-auto-scroll>
+    <template if:true={carouselArrayUsingStaticResource}>
+      <template for:each={carouselArrayUsingStaticResource} for:item="carouselitem">
+        <lightning-carousel-image
+          key={carouselitem.id}
+          src={carouselitem.src}
+          header={carouselitem.header}
+          description={carouselitem.description}
+          href={carouselitem.href}
+          alternative-text={carouselitem.alternativeText}
+        >
+        </lightning-carousel-image>
+      </template>
+    </template>
+  </lightning-carousel>
+</template>

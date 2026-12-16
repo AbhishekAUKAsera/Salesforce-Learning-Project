@@ -1,0 +1,12 @@
+<aura:component>
+    <aura:attribute name="text" type="String" default="Just a string. Waiting for change."/>
+    <br/>
+    <br/>
+   &nbsp;&nbsp; <input type="button" value="Flawed HTML Button" onclick="alert('this will not work')"/>
+    <br/>
+    <br/>
+    &nbsp;&nbsp;<lightning:button label="Framework Button" onclick="{!c.handleClick}"/>
+    <br/>
+    <br/>
+    &nbsp;&nbsp;{!v.text}
+</aura:component>

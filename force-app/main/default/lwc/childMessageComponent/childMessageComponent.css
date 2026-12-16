@@ -1,0 +1,18 @@
+/*This Host Selector on css on child component will apply styling to whole child component.whenever we use this it will apply styling to complete component.*/
+/*
+:host{
+    display : block;
+    background : yellow;
+}*/
+
+h1{
+    color : blueviolet;
+    font-size : xx-large;
+}
+:host{
+    display:block;
+    background : lightgray;
+}
+:host(.active){
+    background-color: lightgreen;
+}

@@ -1,0 +1,12 @@
+/*what below css mean whenever there is an class icon-left and within that slds-input class is there then only apply the below styling*/
+.icon-left .slds-input{
+    /*padding-left : 24px;*/
+    /*Instead of the above approach we will go with below approach*/
+    padding-left : var(--lwc-varSpacingLarge, 1.5rem);
+}
+/*what below css mean whenever there is an class icon-right and within that slds-input class is there then only apply the below styling*/
+.icon-right .slds-input{
+    /*padding-left : 24px;*/
+    /*Instead of the above approach we will go with below approach*/
+    padding-right : var(--lwc-varSpacingLarge, 1.5rem);
+}

@@ -1,0 +1,94 @@
+<template>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="combobox-id-3" id="combobox-label-id-34">{topLabel}</label>
+        <div class="slds-form-element__control slds-input-has-icon">
+            <div class="slds-combobox_container slds-has-selection">
+                <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <template if:true={showSelectedAccountIcon}>
+                            <lightning-icon  lightning-basecombobox_basecombobox=""
+                                class="slds-icon_container slds-combobox__input-entity-icon slds-icon-standard-account" icon-name="standard:account" alternative-text="Connected" size="x-small"
+                               title="xx-small size"></lightning-icon>
+                        </template>
+                        <input type="text" class="slds-input slds-combobox__input slds-has-focus" id="combobox-id-3"
+                            aria-activedescendant={searchText} aria-autocomplete="list" aria-controls="listbox-id-3"
+                            aria-expanded="true" aria-haspopup="listbox" role="combobox" value={selOption.label}
+                            placeholder={placeHolder} onkeyup={fetchData} aria-selected={recordSelected}
+                            style={style} />
+
+                        <button class="sicon_container slds-button slds-button_icon 
+                                slds-input__icon slds-input__icon_right" title="Remove selected option"
+                            onclick={handleRemoveValue}>
+                            <lightning-icon icon-name={searchIconName} size="x-small">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Remove selected option</span>
+                        </button>
+
+
+                        <span
+                            class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                            <svg class="slds-icon slds-icon slds-icon_x-small slds-icon-text-default"
+                                aria-hidden="true">
+                                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#search"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <template if:false={recordSelected}>
+                        <div id="listbox-id-3"
+                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox" role="presentation">
+                                <div class="slds-grid iconclass">
+                                    <li class="slds-col" onclick={alertplus}>
+                                        <span>
+                                            <lightning-icon icon-name="utility:add" alternative-text="addition"
+                                                size="x-small" style="cursor:pointer;"></lightning-icon>
+                                        </span>
+                                        <span>
+                                            <lightning-formatted-text value={createNew} class="slds-var-p-around_medium"
+                                                style="cursor:pointer; margin-left: 4px;">
+                                            </lightning-formatted-text>
+                                        </span>
+                                    </li>
+                                </div>
+                                <div class="slds-col" style="clear:both;">
+                                    <template for:each={finalResult} for:item="acc" for:index="index">
+                                        <div key={acc.value}>
+                                            <li key={acc.value} role="presentation" class="slds-listbox__item"
+                                                onclick={selectItem} data-index={index} data-id={acc.value}>
+                                                <div aria-selected="true" id="option1"
+                                                    class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta slds-has-focus slds-p-top_small "
+                                                    role="option" tabindex="0">
+                                                    <template if:true={acc.isSelected}>
+                                                        <lightning-icon icon-name="utility:check"
+                                                            alternative-text="Check" size="xx-small"
+                                                            title="xx-small size">
+                                                        </lightning-icon>&nbsp;
+                                                    </template>
+                                                    <span class="slds-media__figure slds-listbox__option-icon ">
+                                                        <span class="slds-icon_container slds-icon-standard-account">
+                                                            <lightning-icon icon-name="standard:account"
+                                                                alternative-text="Connected" size="small"
+                                                                title="xx-small size"></lightning-icon>
+                                                        </span>
+                                                    </span>
+                                                    <span class="slds-media__body">
+                                                        <span class={classData}
+                                                            style="display: inline-block;vertical-align: middle;">
+                                                            <lightning-formatted-text value={acc.label}
+                                                                style="margin: left -0.9mm;">
+                                                            </lightning-formatted-text>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                        </div>
+                                    </template>
+                                </div>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

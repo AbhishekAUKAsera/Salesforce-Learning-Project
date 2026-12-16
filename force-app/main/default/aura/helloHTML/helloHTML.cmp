@@ -1,0 +1,14 @@
+<aura:component >
+    <div class="white">
+    	Hello, HTML!
+    </div>
+    
+    <h2>Check out the style in this list.</h2>
+    
+    <ul>
+    	<li class="red">I'm Red.</li>
+        <li class="blue">I'm Blue.</li>
+        <li class="green">I'm Green.</li>
+    </ul>
+	
+</aura:component>

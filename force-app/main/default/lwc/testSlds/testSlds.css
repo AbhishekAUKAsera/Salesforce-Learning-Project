@@ -1,0 +1,21 @@
+.slds-combobox__input:focus,
+.slds-combobox__input.slds-has-focus{
+    border-color: var(--lwc-colorBorderInputActive,rgb(27, 150, 255));
+    box-shadow: var(--lwc-shadowButtonFocus, 0 0 3px #0176d3)
+}
+li.slds-listbox__item:hover {
+    background-color: rgb(201, 201, 201);
+  }
+
+div.iconclass:hover{
+    background-color: rgb(201, 201, 201);
+}
+.slds-combobox__input-entity-icon .slds-icon {
+    width: var(--lwc-squareIconXSmallBoundary,1.25rem);
+    height: var(--lwc-squareIconXSmallBoundary,1.25rem);
+}
+.slds-icon {
+    width: var(--lwc-squareIconMediumBoundary,2rem);
+    height: var(--lwc-squareIconMediumBoundary,2rem);
+    fill: var(--slds-c-icon-color-foreground, var(--sds-c-icon-color-foreground, var(--lwc-colorTextIconInverse,rgb(255, 255, 255))));
+}

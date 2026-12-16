@@ -1,0 +1,20 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <aura:attribute name="recordValue" type="String"/>
+    <aura:attribute name="recordData" type="String"/>
+    <aura:attribute name="recordSource" type="String"/>
+    <aura:attribute name="accountIDFromLMS" type="String"/>
+    <aura:attribute name="fields" type="String[]" default="['Name', 'Type', 'AnnualRevenue', 'Industry', 'Website']"/>
+    <lightning:messageChannel type="AccountMessageChannel__c" onMessage="{!c.handleLMSChanged}" scope="APPLICATION"></lightning:messageChannel>
+
+    <lightning:card title="Account Details - Aura Subscriber">
+        <p class="slds-var-p-horizontal_small">
+            <aura:if isTrue="{!v.accountIDFromLMS}">
+                <lightning:recordForm aura:id="myRecordForm" recordId="{!v.accountIDFromLMS}" objectApiName="Account"
+                fields="{!v.fields}" columns="1" mode="view"></lightning:recordForm>
+
+            </aura:if>
+
+        </p>
+
+    </lightning:card>
+</aura:component>

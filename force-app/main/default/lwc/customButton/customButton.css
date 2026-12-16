@@ -1,0 +1,26 @@
+.custom-button {
+    background-color: #0070d2;
+    color: white;
+    border: 1px solid #005bb5;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.custom-button:hover {
+    background-color: #005bb5;
+}
+
+.custom-input {
+    border-radius: 15px; /* Custom border radius for the input field */
+    border: 2px solid #d25400; /* Custom blue border color */
+}
+.slds-m-bottom_medium {
+    margin-bottom: 1rem; /* Add margin below the input field */
+} 
+:host {
+    --slds-c-button-brand-color-background: #FF6B6B;
+    --slds-c-button-brand-color-border: #FF6B6B;
+  }
+  /*This is an SLDS component styling hook for a Brand Button (lightning-button with variant="brand").*/

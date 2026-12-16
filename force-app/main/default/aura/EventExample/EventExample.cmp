@@ -1,0 +1,11 @@
+<aura:component >
+    <!-- in order to handle the System events we don't need to register just use aura:handler -->
+    <aura:attribute name="test" type="String"/>
+    <aura:handler name="change" value="{!v.test}" action="{!c.doChange}"/>
+    <!--aura:valueInit -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    {!v.test}
+    <br/>
+    <lightning:button value="Change Value" label="Change Value" onclick="{!c.ChangeValue}"/>
+	
+</aura:component>

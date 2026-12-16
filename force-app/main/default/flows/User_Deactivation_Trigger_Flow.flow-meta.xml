@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <assignments>
+        <name>Update_User</name>
+        <label>Update User</label>
+        <locationX>50</locationX>
+        <locationY>360</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.IsActive</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_User_Status</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Checking if the user has NOT logged in for the last 60 days (or longer).</description>
+        <name>check_Last_Login</name>
+        <label>check Last Login</label>
+        <locationX>182</locationX>
+        <locationY>252</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Last_Login_in_60_Days</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LastLoginDate</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>Last_Login</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_User</targetReference>
+            </connector>
+            <label>Last Login in 60 Days</label>
+        </rules>
+    </decisions>
+    <description>Check if the user has last Login 60 days ago then deactivate the user</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Last_Login</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()-60</expression>
+    </formulas>
+    <interviewLabel>User Deactivation Trigger Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>User Deactivation Trigger Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_User_Status</name>
+        <label>Update User Status</label>
+        <locationX>50</locationX>
+        <locationY>468</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_Last_Login</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>User</object>
+        <schedule>
+            <dayOfMonthToRun>0</dayOfMonthToRun>
+            <frequency>Once</frequency>
+            <frequencyNumber>0</frequencyNumber>
+            <startDate>2026-04-13</startDate>
+            <startTime>23:45:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

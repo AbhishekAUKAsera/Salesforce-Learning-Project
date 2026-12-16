@@ -1,0 +1,27 @@
+<template>
+  <lightning-combobox
+    name="fruit"
+    label="Select a fruit"
+    value={selectedValue}
+    options={fruitOptions}
+    onchange={handleChange}
+  ></lightning-combobox>
+
+  <lightning-card title="ComboBox Example">
+    <div class="slds-p-around_medium">
+      <lightning-combobox
+        name="Country"
+        label="Country"
+        value={selectedValue}
+        options={countryOptions}
+        onchange={handleCountryChange}
+      ></lightning-combobox>
+
+      <lightning-combobox
+        name="city"
+        label="City"
+        options={cityOptions}
+      ></lightning-combobox>
+    </div>
+  </lightning-card>
+</template>

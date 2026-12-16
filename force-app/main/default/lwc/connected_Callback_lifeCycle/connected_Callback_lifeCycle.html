@@ -1,0 +1,7 @@
+<template>
+    <template if:true={Contacts}>
+        <template for:each={Contacts} for:item="contact">
+            <p key={contact.id}>{contact.Name}</p>
+        </template>
+    </template>
+</template>

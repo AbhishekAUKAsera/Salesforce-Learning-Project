@@ -1,0 +1,19 @@
+@import 'c/cssLibrary';
+
+/* .active {
+    background : red;
+    color : white;
+} */
+:host { /*This host css will apply to whole component */
+    background: red;
+    color: white;
+}
+ .active1 { /*This will overrirde the host css */
+    background: green;
+    color: white;
+}
+/*
+c-my-comp2{
+    background: green;
+    color: white;
+}*/

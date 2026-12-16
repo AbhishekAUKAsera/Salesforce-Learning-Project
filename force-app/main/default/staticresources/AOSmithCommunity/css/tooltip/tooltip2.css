@@ -1,0 +1,42 @@
+body {
+	background-color: #f8f8f8;
+}
+p {
+	/*margin-top:20px;*/
+}
+p a {
+	/*color:#273960;
+	font:14px/16px Arial, Helvetica, sans-serif;*/
+}
+.questionMark {
+	position:relative;
+	height:26px; /*dimensions of our image*/
+	/*width:26px;*/
+	/*background:url(http://www.pat-burt.com/wp-content/questionMark.gif) top right no-repeat;*/
+	background:url('images/question.png') top right no-repeat;
+}
+.toolTip {
+	position:absolute;
+	left:26px; /*Moves it to the right beside the question mark*/
+	top:0;
+	display:none;
+	width:100px;
+	padding:5px;
+	border:1px solid #ffffff;
+	background-color:#eeeeee;
+	font:10px/12px Arial, Helvetica, sans-serif;
+}
+
+#tooltip_question
+{
+  margin-right: 41%;
+}
+
+@media only screen and (min-width:320px) and (max-width:349px)
+{
+#tooltip_question
+{
+  margin-right: 11%;
+  margin-top: 4%;
+}
+}

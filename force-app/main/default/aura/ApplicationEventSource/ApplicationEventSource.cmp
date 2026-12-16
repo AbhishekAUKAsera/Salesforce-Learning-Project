@@ -1,0 +1,3 @@
+<aura:component >
+	<lightning:button label="Fire Application Event" onclick="{!c.executeEvent}" variant="brand"></lightning:button>
+</aura:component>
