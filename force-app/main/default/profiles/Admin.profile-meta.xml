@@ -4688,7 +4688,7 @@
         <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
+        <editable>false</editable>
         <field>OrderDetail__x.orderID__c</field>
         <readable>true</readable>
     </fieldPermissions>
