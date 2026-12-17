@@ -1,6 +1,6 @@
 /*
  * When a Batch class runs, Salesforce serializes the entire class (saves its state) at the end of each execution chunk to pass it to the next one. 
- * You have declared system objects—Http, HttpRequest, and HttpResponse—as class-level instance variables. Salesforce cannot serialize these types 
+ * You have declared system objects—Http, HttpRequest, and HttpResponse — as class-level instance variables. Salesforce cannot serialize these types 
  * of network objects, which causes the batch to crash immediately.
  * 
  * Key Fixes Explained
@@ -56,9 +56,11 @@ public class AccountGeocodingJob implements Database.Batchable<Sobject>, Databas
                 
                 try {
                     HttpResponse res = http.send(req);
+//Response Status Code and Body => 200-> [{"place_id":434755084,"licence":"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright","osm_type":"relation","osm_id":7888990,"lat":"19.0549990","lon":"72.8692035","class":"boundary","type":"administrative","place_rank":16,"importance":0.7153284564294777,"addresstype":"city","name":"Mumbai","display_name":"Mumbai, Mumbai Suburban District, Maharashtra, India","boundingbox":["18.8921596","19.2694771","72.7760124","72.9817485"]}]
                     System.debug('Response Status Code and Body => ' + res.getStatusCode() + '-> ' + res.getBody());
                     if(res.getStatusCode() == 200) {
                         List<GeoData> geoData = (List<GeoData>) JSON.deserialize(res.getBody(), List<GeoData>.class);  
+            //GEO DATA => (GeoData:[lat=19.0549990, lon=72.8692035])
                         System.debug('GEO DATA => ' + geoData);
                         // Use !isEmpty() which is safer and cleaner than .size() == 1
                         if (geoData != null && !geoData.isEmpty()) {
