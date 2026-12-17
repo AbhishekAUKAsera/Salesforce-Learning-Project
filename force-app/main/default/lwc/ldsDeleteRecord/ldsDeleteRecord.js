@@ -26,6 +26,7 @@ export default class LdsDeleteRecord extends LightningElement
     }
     deleteAccount(event) {
         const recordId = event.target.dataset.recordid;
+        console.log('Deleting record with Id: ' + recordId);
         deleteRecord(recordId)
             .then(() => {
                 this.dispatchEvent(

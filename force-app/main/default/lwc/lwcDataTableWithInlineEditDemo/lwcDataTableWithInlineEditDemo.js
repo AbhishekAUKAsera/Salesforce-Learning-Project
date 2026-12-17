@@ -16,21 +16,22 @@ export default class LwcDataTableWithInlineEditDemo extends LightningElement {
 
   @wire(getAccountList)
   accountData(result) {
-    console.log("RESULT " + JSON.stringify(result));
+    console.log("RESULT in lwcDataTableWithInlineEditDemo : " + JSON.stringify(result));
     if (result.error) {
       this.data = undefined;
     } else if (result.data) {
       this.data = result.data;
-      console.log("this.data " + JSON.stringify(this.data));
+      console.log("this.data in lwcDataTableWithInlineEditDemo :" + JSON.stringify(this.data));
     }
   }
   handleSave(event) {
     const updatedField = event.detail.draftValues;
-    console.log("Updated Field " + JSON.stringify(updatedField));
+    //[{"Website":"www.Salesforce.com","Id":"0015g00000qPOE0AAO"}]
+    console.log("Updated Field in lwcDataTableWithInlineEditDemo : " + JSON.stringify(updatedField));
 
     updateAccountDetails({ AccountData: updatedField })
       .then((result) => {
-        console.log("apex result: " + JSON.stringify(result));
+        console.log("apex result in lwcDataTableWithInlineEditDemo : " + JSON.stringify(result));
         this.dispatchEvent(
           new ShowToastEvent({
             title: result,
