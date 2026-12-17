@@ -18,7 +18,7 @@ public class AccountDetails {
         return this.noOfEmployees;
     }
     public void setnoOfEmployees(Integer noOfEmployees){
-        this.noOFEmployees = noOfEmployees;
+        this.noOfEmployees = noOfEmployees;
     }
     public String getRating(){
         return this.rating;
