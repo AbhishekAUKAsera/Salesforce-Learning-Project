@@ -8,11 +8,12 @@ export default class AccountExport extends LightningElement {
             const accounts = await loadDataExcelUsingLwc();
 
             // Build CSV/Excel content
-            //CSV format ka starting part bana rahe hain jo browser ko batayega data CSV hai.
+            //Create CSV data URI prefix – starts a string that tells the browser “this is CSV data with UTF‑8 encoding”.
             let csvContent = 'data:text/csv;charset=utf-8,';
-            //Columns ka header add kar rahe hain (Id, Name, Email, Phone) aur line break daal rahe hain.
+            //Add header row – adds the column names (Id, Name, Email, Phone) followed by a newline.
             csvContent += 'Id,Name,Email,Phone\n'; // header row
 
+            //Loop through each account – iterates over the list of accounts returned from Apex.
             accounts.forEach(acc => {
                 let row = `${acc.Id},${acc.Name},${acc.Email__c || ''},${acc.Phone || ''}`;
                 csvContent += row + '\n';
