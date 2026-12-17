@@ -8,7 +8,9 @@ export default class AccountExport extends LightningElement {
             const accounts = await loadDataExcelUsingLwc();
 
             // Build CSV/Excel content
+            //CSV format ka starting part bana rahe hain jo browser ko batayega data CSV hai.
             let csvContent = 'data:text/csv;charset=utf-8,';
+            //Columns ka header add kar rahe hain (Id, Name, Email, Phone) aur line break daal rahe hain.
             csvContent += 'Id,Name,Email,Phone\n'; // header row
 
             accounts.forEach(acc => {
@@ -17,12 +19,20 @@ export default class AccountExport extends LightningElement {
             });
 
             // Create downloadable link
+            //Encode the CSV string – converts special characters (commas, newlines, etc.) into a URI‑safe format.
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement('a');
+            //Set the link’s href to the encoded CSV – tells the browser “this link points to our CSV data”.
             link.setAttribute('href', encodedUri);
+            //Set the file name – tells the browser to save the file as AccountsExport.csv instead of navigating to the URL.
             link.setAttribute('download', 'AccountsExport.csv');
+            //Add the link to the page’s body – makes the <a> element part of the DOM (though it’s hidden).
             document.body.appendChild(link);
+            //Programmatically click the link – triggers the browser’s download mechanism.  
+            //Link ko programatically click kar rahe hain taake download shuru ho jaye.
             link.click();
+            //Clean up – remove the temporary link – deletes the <a> element from the DOM after the download.
+            //Temporary link ko hatake rahe hain page ko saaf rakhne ke liye.
             document.body.removeChild(link);
 
         } catch (error) {
