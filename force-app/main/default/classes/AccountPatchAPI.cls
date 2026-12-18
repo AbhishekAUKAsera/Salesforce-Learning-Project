@@ -7,7 +7,9 @@ global  class AccountPatchAPI {
         
         // Iterate through each parameter field and value
         List<APIMapper__c> mappers=[select id,FieldName__c,MappedFieldAPI__c  from APIMapper__c where name='AccountPatch'];
+
         Map<string,string> mapFields=new Map<string,string>();
+        
         if(mappers!=null && mappers.size()>0)
         {
             for(APIMapper__c mapObject:mappers)
