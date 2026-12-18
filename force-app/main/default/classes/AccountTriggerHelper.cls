@@ -23,7 +23,7 @@ public class AccountTriggerHelper {
         for(Account accnew : newRecords){
            for(Account accexis : ExistingAccountsList)
                if(accnew.Name == accexis.Name && accnew.Rating == accexis.Rating){
-//if you use accexis.add error you will get system.finalexception sobject row doesnot allow errors.
+                //if you use accexis.add error you will get system.finalexception sobject row doesnot allow errors.
                 accnew.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');
                 accnew.Name.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');
  				accnew.Rating.AddError('Duplicate Account Already Exists With Same Name And Rating as per AccountTriggerHelper.apxc and AccountTrigger.apxt and AccountTriggerHandler');

@@ -8,26 +8,28 @@ public class AccountTriggerHandler
     public static boolean isFromUploadAPI=false;
     
     
-    /*public AccountTriggerHandler(boolean isExecuting, integer size){
-m_isExecuting = isExecuting;
-BatchSize = size;
-}*/
+    /*
+        public AccountTriggerHandler(boolean isExecuting, integer size){
+            m_isExecuting = isExecuting;
+            BatchSize = size;
+        }
+    */
     public void onBeforeInsert(List<Account> lstAccount){
         System.debug('Account Trigger on Before Insert');
     }
     public void onAfterInsert(List<Account> newAccount){
         System.debug('Account Trigger on After Insert');
         /*
-When the Account is Created,Create a Task Record under that Account and assign the Task to the Account Owner.
-Use the below information
-* Subject - Created from Apex Trigger
-* Description - Created from Apex Trigger
-* Due Date - Todays Date + 7
-* Status - Not Started
-* Priority - High
-* OwnerId - Account OwnerId
-* WhatId - Account.Id
-*/
+            When the Account is Created,Create a Task Record under that Account and assign the Task to the Account Owner.
+            Use the below information
+            * Subject - Created from Apex Trigger
+            * Description - Created from Apex Trigger
+            * Due Date - Todays Date + 7
+            * Status - Not Started
+            * Priority - High
+            * OwnerId - Account OwnerId
+            * WhatId - Account.Id
+        */
         /* Sub-Problems */
         //https://www.pantherschools.com/send-an-email-using-apex-trigger/
         // 1. Check if the code is running after insert
@@ -130,17 +132,17 @@ Use the below information
         //Key -> AccountId, Value-> Opportunity
         //Approach 1 Using List
         /*
-for(Account acc : Trigger.old)
-{
-for(opportunity opp : opportunityList)
-{
-if(acc.id == opp.AccountId)
-{
-acc.AddError('You cannot delete the Account which has closed won Opportunity. Please Contact Your Administrator.');
-}
-}
-}
-*/
+            for(Account acc : Trigger.old)
+            {
+            for(opportunity opp : opportunityList)
+            {
+            if(acc.id == opp.AccountId)
+            {
+            acc.AddError('You cannot delete the Account which has closed won Opportunity. Please Contact Your Administrator.');
+            }
+            }
+            }
+        */
         for(Opportunity opp : opportunityList)
         {
             if(!opportunitiesMap.containsKey(opp.AccountId))
