@@ -5,14 +5,15 @@ global class AccountMgmt {
         Map<String, String> paramsMap = RestContext.request.params; //Here it will give parameter of webservice..
         Set<Id> accountIdSet = new Set<Id>();
         List<AccountWrapper> lstWrapper = new List<AccountWrapper>();
+
         String accIndustry = paramsMap.get('industry');
-        List<Account> accList = [Select id, industry, rating, AnnualRevenue from Account where AnnualRevenue != null and Industry
+        List<Account> accList = [Select id, Name, Industry, Rating, AnnualRevenue from Account where AnnualRevenue != null and Industry
                                  =: accIndustry order by AnnualRevenue desc Limit 10];
         for(Account acc : accList){
             accountIdSet.add(acc.Id);
         }
         List<contact> conList = [Select id, lastname, firstname, email from Contact where Accountid in : accountIdSet];
-        List<Case> caseList = [Select id, priority, subject from Case where Accountid in : accountIdSet];
+        List<Case> caseList = [Select Id, CaseNumber, Priority, Subject from Case where Accountid in : accountIdSet];
         
         AccountWrapper accWrapper = new AccountWrapper();
         accWrapper.accList = accList;
@@ -38,6 +39,7 @@ global class AccountMgmt {
             return ex.getMessage();
         }
     }*/
+    @httpPost 
     global static String createAccountAndContact(AccountInformation information){
         Account accRecord = information.accountRecord;
         Contact conRecord = information.contactRecord;
@@ -70,11 +72,13 @@ global class AccountMgmt {
             return 'Record not found';
         }
     }
+
     global class AccountWrapper{
         global List<Account> accList;
         global List<Contact> conList;
         global List<case> caseList;
     }
+
     //Here with this we can pass any number of fields here in this case..
     global class AccountInformation{
         global  Account accountRecord {get;set;} //When some third Party System will set the variable then in that case we use 
