@@ -15,7 +15,7 @@ public class AllCars implements PetrolCars, ElectricCars {
   }
 
   public void ElectricCarsDetails() {
-    String make = 'Tesla';
+        String make = 'Tesla';
         String ModelType = 'Electric';
         Date manufactured = Date.newInstance(2022, 05, 20);
         String color = 'Blue';
