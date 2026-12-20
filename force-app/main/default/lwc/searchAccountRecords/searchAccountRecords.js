@@ -13,10 +13,10 @@ export default class SearchAccountRecords extends LightningElement {
         console.log('searchKey', searchKey);
         // eslint-disable-next-line @lwc/lwc/no-async-operation
         this.delayTimeout = setTimeout(() => {
-            findAccounts({ searchKey:this.searchKey })
+            findAccounts({ searchKey:searchKey })
                 .then(result => {
                     this.accounts = result;
-                    console.log('this.accounts', this.accounts);
+                    console.log('this.accounts' + JSON.stringify(this.accounts));
                     this.error = undefined;
                 })
                 .catch(error => {

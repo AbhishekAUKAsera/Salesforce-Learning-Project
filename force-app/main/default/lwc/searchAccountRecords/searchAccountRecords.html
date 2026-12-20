@@ -4,7 +4,7 @@
             <lightning-input type="search" onchange={handleKeyChange} class="slds-m-bottom_small" label="Search"></lightning-input>
             <template if:true={accounts}>
                 <template for:each={accounts} for:item="acc">
-                    <c-account-card key={acc.id} account={acc} ></c-account-card>
+                    <c-account-card key={acc.Id} account={acc} ></c-account-card>
                 </template>
             </template>
         </div>
