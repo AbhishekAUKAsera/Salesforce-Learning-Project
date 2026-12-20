@@ -24,12 +24,16 @@ export default class AccountContacts extends LightningElement {
   })
   listInfo({ error, data }) {
     if (data) {
-        console.log('DATA ' + JSON.stringify(data));
-      this.records = data.records;
+      this.records = data.records.map((rec) => ({
+        Id: rec.id,
+        Name: rec.fields.Name?.value,
+        Email: rec.fields.Email?.value
+      }));
       this.error = undefined;
     } else if (error) {
       this.error = error;
       this.records = undefined;
     }
   }
+
 }
