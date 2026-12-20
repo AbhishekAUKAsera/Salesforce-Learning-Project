@@ -13,7 +13,7 @@
         //Here we are setting columns so that we can display the data in the form of table.
         component.set('v.columns', [
             {label:'Contact Name', fieldName: 'Name', type:'text'},
-            {label:'Phone', fieldName: 'phone', type:'phone'},
+            {label:'Phone', fieldName: 'Phone', type:'phone'},
             {label:'Email', fieldName: 'Email', type:'email'} 
         ]);
         helper.getData(component);
