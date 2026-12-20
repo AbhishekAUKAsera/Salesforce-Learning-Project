@@ -6,8 +6,11 @@ public class AcountGeocodingJob implements Database.Batchable<sObject>, Database
     }
     
     public void execute(Database.BatchableContext bc, List<Account> records) {
+
         List<Account> updateAccounts = new List<Account>();
+
         for (Account account : records) {
+            
             HttpRequest req = new HttpRequest();
             String urlParameters = '';
             /* Avoid using street as the api does not have info of all streets
