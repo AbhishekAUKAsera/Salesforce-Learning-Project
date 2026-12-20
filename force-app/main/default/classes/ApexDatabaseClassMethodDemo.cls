@@ -8,7 +8,7 @@ public class ApexDatabaseClassMethodDemo {
         accObject1.name = 'Sale-FORce';
         
         Account accObject2 = new Account();
-        accObject1.Name = 'Jurassic World';
+        accObject2.Name = 'Jurassic World';
         
         accList.add(accObject1);
         accList.add(accObject2);
