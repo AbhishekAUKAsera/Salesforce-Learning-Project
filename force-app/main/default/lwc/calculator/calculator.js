@@ -73,6 +73,22 @@ export default class Calculator extends LightningElement {
         return this.formatNumber(this.display);
     }
 
+    /*
+    this.formattedDisplay — gets the display value already formatted for the UI (e.g. "1,234,567.89", "-12", "Error" comes from the getter, but in error case hasError would also add error class; this line still runs).
+.replace(/[^0-9.]/g, '') — removes every character that is not a digit (0-9) and not a dot (.).
+[...] = character class
+^ inside the class = negation ("anything except...")
+0-9 = digits
+. = decimal point
+g = global (replace all matches)
+.length — counts the remaining characters.
+
+formattedDisplay	After replace	digitCount
+"1,234,567"	        "1234567"	     7
+"-9,876,543.21"	    "9876543.21"	10 (dot counted)
+"12.5"	            "12.5"	        4
+"Error"	             ""	            0
+    */
     get displayClass() {
         const digitCount = this.formattedDisplay.replace(/[^0-9.]/g, '').length;
         const sizeClass = digitCount > 9 ? ' display-value--small' : '';
@@ -274,6 +290,15 @@ export default class Calculator extends LightningElement {
         return value.replace('-', '').replace('.', '').length;
     }
 
+    /*
+    Raw display	formatNumber() result	Why
+"1234567"	"1,234,567"	Thousand grouping
+"-9876543.21"	"-9,876,543.21"	Sign preserved, integer grouped
+"0.5"	"0.5"	No grouping needed
+"12."	"12."	Trailing decimal point preserved while typing
+"1000.120"	"1,000.120"	Decimal part kept as-is (no trimming)
+"0"	"0"	Default state
+    */
     formatNumber(value) {
         const [integerPart, decimalPart] = value.split('.');
         const isNegative = integerPart.startsWith('-');
