@@ -57,7 +57,7 @@ export default class AssignClubCaptain extends NavigationMixin(LightningElement)
         console.log('ACtion kya hai ' + actionName);
         const row = event.detail.row;
         console.log('ROW ' + JSON.stringify(row));
-//ROW {"Id":"a0H5g000003fqzbEAA","Email__c":"messi@gmail.com","Football_club__c":"a0G5g000000mBopEAE","Goals__c":70,"Name":"Lionel Messi","Football_club__r":{"Name":"AFC Bournemouth","Id":"a0G5g000000mBopEAE"}}
+//ROW {"Id":"a0H5g000003fr05EAA","Name":"Alexandre lacazette","Goals__c":6,"Email__c":"alex@gmail.com","Football_club__c":"a0G5g000000mBopEAE","Football_club__r":{"Name":"AFC Bournemouth","Id":"a0G5g000000mBopEAE"}}
         switch(actionName){
             case 'assign':
                 this.assignCaptain(row);
@@ -70,7 +70,7 @@ export default class AssignClubCaptain extends NavigationMixin(LightningElement)
     }
     assignCaptain(currentRow){
         const selectedRow = currentRow;
-//selectedRow {"Id":"a0H5g000003fqzbEAA","Email__c":"messi@gmail.com","Football_club__c":"a0G5g000000mBopEAE","Goals__c":70,"Name":"Lionel Messi","Football_club__r":{"Name":"AFC Bournemouth","Id":"a0G5g000000mBopEAE"}}
+//selectedRow {"Id":"a0H5g000003fr05EAA","Name":"Alexandre lacazette","Goals__c":6,"Email__c":"alex@gmail.com","Football_club__c":"a0G5g000000mBopEAE","Football_club__r":{"Name":"AFC Bournemouth","Id":"a0G5g000000mBopEAE"}}
         assignClubCaptain({lwcRowId : selectedRow.Id})
         .then(result => {
             this.playerData = result;
