@@ -10,20 +10,20 @@ export default class CarColorPicker extends LightningElement {
         //"https://s3-us-west-2.amazonaws.com/s.cdpn.io/13764/color-change-car-base.png"
         if(this.selectedColor === 'red')
         {
-           return 'https://media.zigcdn.com/media/model/2020/Jul/wraith-1_360x240.jpg';
+           return 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREXuJGQLgzdNLNsIFInnmrpHcW4PIDqm-rGYcXMsEQCg&s=10';
         }
         else if(this.selectedColor === 'green')
         {
             return 'https://s3-us-west-2.amazonaws.com/s.cdpn.io/13764/color-change-car-base.png';
         }
         else if(this.selectedColor === 'black'){
-            return 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs6oSI3bRgoHfv1RJvf4j4JWwD6quxQILxFMFkaOHeX8hQtuasVXejU4JxU06DK6oKnMk&usqp=CAU';
+            return 'https://static.vecteezy.com/system/resources/thumbnails/071/282/702/small/futuristic-luxury-car-front-view-close-up-illuminated-headlights-glowing-in-the-dark-glossy-black-paint-reflecting-minimal-light-sleek-aerodynamic-design-luxury-car-photo.jpeg';
         }
         else if(this.selectedColor === 'blue'){
-            return 'https://cdni.autocarindia.com/utils/imageresizer.ashx?n=https://cms.haymarketindia.net/model/uploads/modelimages/WraithModelImage.jpg&w=350&h=251&q=90&c=1';
+            return 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0gsP1xIOnpwC3zx6yaY9NSIKE040G6w47_KzWNOV7IA&s';
         }
         else{
-            return 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWmdn1Ohao0AGmWnJhDlQAJD0N0rd7XLbmSA&usqp=CAU';
+            return 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHV4DKwxSuyoybZ4rO4lTTEd_W_xk9yeFX9pv6YhzFzg&s=10';
         }
         
     }
