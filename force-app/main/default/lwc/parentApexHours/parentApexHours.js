@@ -1,4 +1,4 @@
-import { LightningElement, track} from 'lwc';
+    import { LightningElement, track} from 'lwc';
 
 export default class ParentApexHours extends LightningElement {
     startCounter = 0;
