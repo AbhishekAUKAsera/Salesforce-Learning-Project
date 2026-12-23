@@ -33,6 +33,13 @@ export default class CapturequestedEventignature extends LightningElement
     }
 
     //retrieve canvase and context
+    /*
+    The code needs access to the real canvas and its 2D context to draw the signature. The canvas exists only after 
+    the template is rendered, so renderedCallback() is the right place to grab it. Without this, the component would 
+    not know where/how to draw lines on the canvas.
+    Gets the 2D drawing context of the canvas and stores it in ctx. This ctx object provides drawing methods like 
+    beginPath(), moveTo(), lineTo(), stroke(), clearRect(), fillRect(), etc.
+    */
     renderedCallback(){
         canvasElement = this.template.querySelector('canvas');
         ctx = canvasElement.getContext("2d");
@@ -101,19 +108,21 @@ export default class CapturequestedEventignature extends LightningElement
         ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
     }
     searchCoordinatesForEvent(requestedEvent, event){
-        event.preventDefault();
+        event.preventDefault();//Browser ka default behaviour rok deta hai (jaise unwanted selection/drag na ho).
         if (requestedEvent === 'down') {
-            this.setupCoordinate(event);
-            isDownFlag = true;
-            isDotFlag = true;
+            this.setupCoordinate(event);//current mouse position ko canvas coordinates me set karta hai.
+            isDownFlag = true;// ab drawing mode ON. Matlab mouse pressed hai.
+            isDotFlag = true;// then dot draw: agar user sirf click kare aur move na kare, tab bhi ek chhota dot dikhe.
             if (isDotFlag) {
                 this.drawDot();
-                isDotFlag = false;
+                isDotFlag = false;// Drawing start point ready ho jata hai.
             }
         }
+        //When mouse button is released (up) or cursor leaves area (out), drawing mode is turned OFF.
         if (requestedEvent === 'up' || requestedEvent === "out") {
             isDownFlag = false;
         }
+//Mouse move par sirf tab draw karega jab isDownFlag true ho (matlab button dabaya hua hai). Ye nayi coordinates leta hai aur pichle point se current point tak line draw karta hai.
         if (requestedEvent === 'move') {
             if (isDownFlag) {
                 this.setupCoordinate(event);
