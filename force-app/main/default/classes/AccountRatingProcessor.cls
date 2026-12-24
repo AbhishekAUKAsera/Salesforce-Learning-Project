@@ -48,6 +48,8 @@ public with sharing class AccountRatingProcessor implements Queueable, Finalizer
      * Line 43 – Finalizer.execute method. The platform calls this after the queueable’s execute finishes, regardless of 
      * whether the queueable succeeded or threw an exception. FinalizerContext gives you getResult() which tells you 
      * the outcome.
+     * 
+     * 
      */
     
     public void execute(FinalizerContext fc) {
@@ -60,3 +62,23 @@ public with sharing class AccountRatingProcessor implements Queueable, Finalizer
         }
     }
 }
+/*
+**`AccountRatingProcessor`** is a **Queueable Apex class** that also implements the **`Finalizer`** interface. Here's what's happening:
+
+### Where `ParentJobResult` comes from
+- `ParentJobResult` is an enum value **exposed by `FinalizerContext`** (a platform-provided class in Salesforce).
+- When a queueable job finishes, the framework calls `execute(FinalizerContext fc)` on any attached finalizer.
+- `fc.getResult()` returns a `ParentJobResult` – either `SUCCESS` or `UNHANDLED_EXCEPTION`.
+
+### What the code does
+1. **`execute(QueueableContext context)`** – The actual work: fetches Accounts, sets Rating to 'Hot', and updates them. It also attaches itself as a finalizer via `System.attachFinalizer(this)`.
+
+2. **`execute(FinalizerContext fc)`** – Runs after the queueable job completes:
+   - If `fc.getResult() == ParentJobResult.SUCCESS` → logs success.
+   - If `fc.getResult() == ParentJobResult.UNHANDLED_EXCEPTION` → **retries** the job by re‑enqueuing a new `AccountRatingProcessor` with the same `accountIds`.
+
+### Why `System.enqueueJob(new AccountRatingProcessor(accountIds));`
+Line 59 re‑queues the job **automatically when the previous run failed with an unhandled exception**. This gives the operation a simple retry mechanism without needing a separate scheduler or error‑handling class.
+
+**In short:** `ParentJobResult` is the Salesforce platform's way of telling the finalizer whether the queueable job succeeded or failed, and the `enqueueJob` call is a built‑in retry when the job had an unhandled exception.
+*/
