@@ -22,6 +22,12 @@ public with sharing class AccountRatingProcessor implements Queueable, Finalizer
      */
     public void execute(QueueableContext context) {
 
+        /*
+    Lines 25‑26 – Register this same instance as a finalizer. When the queueable job finishes, Salesforce will invoke 
+    execute(FinalizerContext fc) on this exact object. This is the key to the retry pattern: the finalizer has access 
+    to the same accountIds that were stored in the constructor.
+    */
+
         // Attach the Same class as Finalizer
         System.attachFinalizer(this);
         
@@ -38,7 +44,12 @@ public with sharing class AccountRatingProcessor implements Queueable, Finalizer
      * Finalizer callback executed after the queueable job completes.
      * Handles success logging and automatic retry on unhandled exceptions.
      * @param fc The FinalizerContext containing the parent job result
+     * 
+     * Line 43 – Finalizer.execute method. The platform calls this after the queueable’s execute finishes, regardless of 
+     * whether the queueable succeeded or threw an exception. FinalizerContext gives you getResult() which tells you 
+     * the outcome.
      */
+    
     public void execute(FinalizerContext fc) {
         if (fc.getResult() == ParentJobResult.SUCCESS) {
            System.debug('Account Rating Updated Successfully');
