@@ -1,4 +1,5 @@
-<aura:component Controller = "AccountSearchforLightning">
+<aura:component controller = "AccountSearchforLightning" implements="flexipage:availableForAllPageTypes">
+
     <aura:attribute name="Accounts" type="Account[]"/>
     <aura:attribute name="Columns" type="List"/>
     
