@@ -38,7 +38,8 @@ global class AccountMgmt {
         catch(exception ex){
             return ex.getMessage();
         }
-    }*/
+    }
+    */
     @httpPost 
     global static String createAccountAndContact(AccountInformation information){
         Account accRecord = information.accountRecord;
