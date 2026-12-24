@@ -9,7 +9,7 @@ public class AccountSelector {
     @AuraEnabled(cacheable=true)
 	public static List<Account> getAccount()
     {
-        return [Select Id,Name,Website,phone from Account where BillingStreet!=null];
+        return [Select Id, Name, Website, Phone, Email__c from Account where BillingStreet!=null];
     }
     @AuraEnabled(cacheable=true)
     public static List<Account> getById(string acctid)
