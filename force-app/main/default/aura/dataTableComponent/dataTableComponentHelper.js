@@ -1,18 +1,15 @@
 ({
-	getData : function(component) {
-		var action = component.get('c.getContacts');
-        action.setParams({
-            recordId : component.get('v.recordId')
-        });
-        action.setCallback(this, $A.getCallback(function(response){
-            var state = response.getState();
-            if(state === 'SUCCESS'){
-                component.set('v.data', response.getReturnValue());
-            }else if(state === 'ERROR'){
-                var errors = response.getError();
-                console.error(errors);
+    getContactsHelper : function (recordId) {
+        // Call the Apex method you already have
+        var action = component.get("c.getContacts");
+        action.setParams({ recordId: recordId });
+        action.setCallback(this, function (a) {
+            if (a.getState() === "SUCCESS") {
+                component.set("v.data", a.getReturnValue());
+            } else {
+                console.error('Apex error:', a.getError());
             }
-        }));
+        });
         $A.enqueueAction(action);
-	}
+    }
 })

@@ -1,10 +1,10 @@
-<aura:component implements="lightning:availableForFlowScreens" controller="ApexHoursContactController" access="global">
+<aura:component implements="flexipage:availableForRecordHome, lightning:availableForFlowScreens, force:appHostable" controller="ApexHoursContactController" access="global">
     <!--ATTRIBUTES.. -->
     <aura:attribute name="data" type="Object"/> <!--table rows.-->
     <aura:attribute name="columns" type="List"/> <!--datatable column definitions.-->
     <aura:attribute name="selectedRows" type="String"/> <!-- stores selected contact Id(s) as a comma-separated string (output back to Flow).-->
     <aura:attribute name="maxRowSelection" type="String"/> <!--max rows user can select (input from Flow).-->
-    <aura:attribute name="recordId" type="String" access="global"/> <!--Account Id passed in from Flow-->
+    <aura:attribute name="recordId" type="String" access="global" default="{!v.recordId}"/> <!--Account Id passed in from Flow-->
     
     <aura:attribute name="selectedRowsList" type="List"/> <!--holds the selected row objects (used for validation)-->
     

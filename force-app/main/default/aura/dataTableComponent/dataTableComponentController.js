@@ -1,5 +1,15 @@
 ({
 	doInit : function(component, event, helper) {
+        // The platform automatically sets the 'recordId' attribute,
+        // but you can also grab it from the event for safety:
+        var theRecordId = event.getParam('recordId') || component.get("v.recordId");
+        
+        if (theRecordId) {
+            // e.g., pass it to the Apex controller
+            helper.getContactsHelper(theRecordId);
+        } else {
+            console.log('No record Id available – component not on a record page');
+        }
        //This logic is so that user must select atleast 1 record.
         component.set('v.validate', function(){
             var userInput = component.get('v.selectedRowsList');
