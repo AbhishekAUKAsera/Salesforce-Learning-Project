@@ -1,4 +1,4 @@
-<aura:component implements="flexipage:availableForRecordHome, lightning:availableForFlowScreens, force:appHostable" controller="ApexHoursContactController" access="global">
+<aura:component implements="flexipage:availableForRecordHome, lightning:availableForFlowScreens" controller="ApexHoursContactController" access="global">
     <!--ATTRIBUTES.. -->
     <aura:attribute name="data" type="Object"/> <!--table rows.-->
     <aura:attribute name="columns" type="List"/> <!--datatable column definitions.-->

@@ -1,45 +1,45 @@
+// force-app/main/default/aura/dataTableComponent/Controller.js
 ({
-	doInit : function(component, event, helper) {
-        // The platform automatically sets the 'recordId' attribute,
-        // but you can also grab it from the event for safety:
-        var theRecordId = event.getParam('recordId') || component.get("v.recordId");
-        
-        if (theRecordId) {
-            // e.g., pass it to the Apex controller
-            helper.getContactsHelper(theRecordId);
-        } else {
-            console.log('No record Id available – component not on a record page');
+    doInit : function(component, event, helper) {
+        // 1️⃣ Get the record Id that the Flow passed us
+        var recordId = component.get("v.recordId");
+        if (!$A.util.isEmpty(recordId)) {
+            // 2️⃣ Call the Apex method
+            var action = component.get("c.getContacts");
+            action.setParams({ recordId: recordId });
+            action.setCallback(this, function(a) {
+                if (a.getState() === "SUCCESS") {
+                    // 3️⃣ Put the returned list into the "data" attribute
+                    component.set("v.data", a.getReturnValue());
+
+                    // 4️⃣ Define the columns (you could also do this in markup)
+                    var columns = [
+                        {label: 'Name',          fieldName: 'Name',          type: 'text'},
+                        {label: 'Phone',         fieldName: 'Phone',         type: 'phone'},
+                        {label: 'Email',         fieldName: 'Email',         type: 'email'},
+                        {label: 'Title',         fieldName: 'Title',         type: 'text'}
+                    ];
+                    component.set("v.columns", columns);
+                }
+                else {
+                    console.error('Apex error: ', a.getError());
+                }
+            });
+            $A.enqueueAction(action);
         }
-       //This logic is so that user must select atleast 1 record.
-        component.set('v.validate', function(){
-            var userInput = component.get('v.selectedRowsList');
-            console.log('userInput ' + userInput);
-            if(userInput && userInput.length > 0){
-                return {isValid : true};
-            }else{
-                return {isValid : false, errorMessage : 'A value is required.'};
-            }
-        });
-        //Here we are setting columns so that we can display the data in the form of table.
-        component.set('v.columns', [
-            {label:'Contact Name', fieldName: 'Name', type:'text'},
-            {label:'Phone', fieldName: 'Phone', type:'phone'},
-            {label:'Email', fieldName: 'Email', type:'email'} 
-        ]);
-        helper.getData(component);
-	},
+        else {
+            console.warn('No recordId passed to the component – check the Flow input parameters.');
+        }
+    },
+
+    // Called when the user selects/deselects rows in the datatable
     getSelectedRecord : function(component, event, helper) {
         var selectedRows = event.getParam('selectedRows');
-        console.log('SELECTEDROWS ' + JSON.stringify(selectedRows));
-        component.set('v.selectedRowsList', selectedRows);
-        let ids;
-        for(var i=0; i<selectedRows.length; i++){
-            if(!ids){
-                ids = selectedRows[i].Id;
-            }else{
-                ids += ','+selectedRows[i].Id;
-            }
+        var selectedIds = [];
+        for (var i = 0; i < selectedRows.length; i++) {
+            selectedIds.push(selectedRows[i].Id);
         }
-        component.set('v.selectedRows', ids);		
-	}
+        // Return a comma‑separated string back to the Flow
+        component.set("v.selectedRows", selectedIds.join(","));
+    }
 })
