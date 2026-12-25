@@ -18,6 +18,13 @@
         	</tr>
         </apex:repeat>
     </table> -->
+
+<!-- each row gets a background color that alternates based on the counter variable:
+• If counter is even (mod(counter,2)==0) the row is light‑green #e0edd8.
+• If counter is odd the row is light‑blue #dbcfce.
+- <apex:variable value="{!counter+1}" var="counter" /> – after processing each row, the counter is incremented by 1 so the next row gets the opposite color. -->
+
+<!--Starts counter at 1 before the first row is rendered, ensuring the first row is odd (blue).-->
     <apex:variable value="{!1}" var="counter" />
     <table border="1px" style="text-align: center">
     <tr style="font-weight: bold">
