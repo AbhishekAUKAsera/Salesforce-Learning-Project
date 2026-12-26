@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+
+    <screens>
+        <components>
+            <component name="wrapperToFlow">
+                <property name="inputValue" value="{!selectedAccount}" role="outputOnly"/>
+                <property name="inputValueList" value="{!accountList}" role="outputOnly"/>
+                <property name="inputApexType" value="{!apexWrapperInput}" role="outputOnly"/>
+                <property name="inputApexTypeList" value="{!apexWrapperList}" role="outputOnly"/>
+            </component>
+            <component name="button">
+                <property name="label" value="Pass Object Data"/>
+                <property name="onclick" value="handleSobject"/>
+            </component>
+        </components>
+        <flowUsage>header</flowUsage>
+        <title>Wrapper Data Screen</title>
+    </screens>
+</Flow>
