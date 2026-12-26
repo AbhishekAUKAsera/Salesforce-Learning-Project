@@ -3,7 +3,7 @@ public class RectangleArea extends AreaCalculator {
     integer length = 5;
     integer breadth = 10;
     decimal area;
-    Area = length * breadth;
+    area = length * breadth;
     system.debug(' Area of Rectangle is = ' + area);
   }
 }
