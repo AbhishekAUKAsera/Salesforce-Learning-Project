@@ -1,15 +1,189 @@
-<apex:page Controller="assignmentfirstweekTask4Controller">
- <apex:form >
-  <apex:selectList multiselect="false" size="1" value="{!Selectedval}">
-  </apex:selectList>
-  <apex:outputPanel id="frontTable">
-   <table border="1">
-    <tr>
-     <th>Mentor Name</th>
-     <th colspan="2">Designation</th>
-    </tr>
-   </table>
-  </apex:outputPanel>
- </apex:form>
-  
+<apex:page controller="assignmentfirstweekTask4Controller"
+             showHeader="false" sidebar="false" standardStylesheets="false">
+    <apex:slds />
+    <style>
+        body { background: #f3f6fb; }
+        .task4-wrapper {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px 32px;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #032d60;
+        }
+        .task4-hero {
+            background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 16px rgba(3, 45, 96, 0.25);
+        }
+        .task4-hero .task4-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a8d8ff;
+            margin-bottom: 6px;
+        }
+        .task4-hero h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px 0; }
+        .task4-hero p { font-size: 14px; color: #d8ecff; margin: 0; }
+        .task4-card {
+            background: #ffffff;
+            border: 1px solid #dddbda;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(3, 45, 96, 0.08);
+            padding: 20px 24px;
+            margin-top: 20px;
+        }
+        .task4-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .task4-select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 15px;
+            color: #032d60;
+            background: #ffffff;
+            border: 1px solid #8fa8c8;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .task4-select:focus { outline: 2px solid #0176d3; outline-offset: 1px; }
+        .task4-help { font-size: 12px; color: #5c6b7a; margin-top: 8px; }
+        .task4-loading { font-size: 12px; color: #0176d3; margin-top: 8px; min-height: 16px; }
+        .task4-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 28px;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        .task4-summary strong { color: #0176d3; }
+        .mentor-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .mentor-table th {
+            background: #eef4ff;
+            color: #032d60;
+            text-align: left;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-bottom: 2px solid #c9dcf5;
+        }
+        .mentor-table td { padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: middle; }
+        .mentor-table tbody tr:nth-child(even) { background: #f8fbff; }
+        .mentor-table tbody tr:hover { background: #eef4ff; }
+        .mentor-cell { display: flex; align-items: center; gap: 10px; }
+        .mentor-avatar {
+            width: 36px; height: 36px; min-width: 36px;
+            border-radius: 50%;
+            background: #0176d3;
+            color: #ffffff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700;
+        }
+        .mentor-name { font-weight: 600; color: #032d60; text-decoration: none; }
+        .mentor-name:hover { text-decoration: underline; }
+        .designation-pill {
+            display: inline-block;
+            background: #eef4ff;
+            border: 1px solid #c9dcf5;
+            color: #032d60;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .task4-footer { font-size: 12px; color: #8895a3; margin-top: 16px; text-align: center; }
+    </style>
+
+    <div class="slds-scope">
+        <div class="task4-wrapper">
+            <div class="task4-hero">
+                <div class="task4-eyebrow">Week 1 &bull; Task 4 &bull; Visualforce</div>
+                <h1>Institute Mentor Directory</h1>
+                <p>Select an institute below to see the mentors and their designations.</p>
+            </div>
+
+            <apex:form>
+                <div class="task4-card">
+                    <label class="task4-label" for="instituteSelect">Select Institute</label>
+                    <apex:selectList id="instituteSelect" styleClass="task4-select"
+                                     multiselect="false" size="1" value="{!selectedVal}">
+                        <apex:selectOptions value="{!instituteList}" />
+                        <apex:actionSupport event="onchange" action="{!filterMentors}"
+                                            rerender="resultPanel" status="loadingStatus" />
+                    </apex:selectList>
+                    <div class="task4-help">The mentor table below updates automatically when you change the institute.</div>
+                    <div class="task4-loading">
+                        <apex:actionStatus id="loadingStatus" startText="Loading mentors..." stopText="" />
+                    </div>
+                </div>
+
+                <apex:outputPanel id="resultPanel">
+                    <!-- Selected institute: summary + mentor table -->
+                    <apex:outputPanel rendered="{!hasSelection}">
+                        <div class="task4-card">
+                            <div class="task4-summary">
+                                <span>Showing <strong>{!mentorCount}</strong> mentor(s)</span>
+                                <span>Institute: <strong>{!selectedInstituteName}</strong></span>
+                            </div>
+
+                            <apex:outputPanel rendered="{!hasMentors}">
+                                <table class="mentor-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Mentor Name</th>
+                                            <th>Designation</th>
+                                            <th>Institute</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <apex:repeat value="{!mentorList}" var="mentor">
+                                            <tr>
+                                                <td>
+                                                    <div class="mentor-cell">
+                                                        <span class="mentor-avatar">{!mentor.initials}</span>
+                                                        <apex:outputLink value="/{!mentor.mentorId}" styleClass="mentor-name">
+                                                            {!mentor.mentorName}
+                                                        </apex:outputLink>
+                                                    </div>
+                                                </td>
+                                                <td><span class="designation-pill">{!mentor.designation}</span></td>
+                                                <td>{!mentor.instituteName}</td>
+                                            </tr>
+                                        </apex:repeat>
+                                    </tbody>
+                                </table>
+                            </apex:outputPanel>
+
+                            <apex:outputPanel rendered="{!NOT(hasMentors)}">
+                                <div class="slds-illustration slds-illustration_small" aria-hidden="true">
+                                    <div class="slds-text-body_regular slds-text-color_weak">
+                                        No mentors are linked to <strong>{!selectedInstituteName}</strong> yet.
+                                        Add Mentor__c records with this institute to see them here.
+                                    </div>
+                                </div>
+                            </apex:outputPanel>
+                        </div>
+                    </apex:outputPanel>
+
+                    <!-- Nothing selected -->
+                    <apex:outputPanel rendered="{!NOT(hasSelection)}">
+                        <div class="task4-card">
+                            <div class="slds-illustration slds-illustration_small" aria-hidden="true">
+                                <div class="slds-text-heading_medium">No institute selected</div>
+                                <div class="slds-text-body_regular slds-text-color_weak">
+                                    Please select an institute from the dropdown above to view its mentors.
+                                </div>
+                            </div>
+                        </div>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+
+                <div class="task4-footer">Data source: Institute__c &amp; Mentor__c objects &bull; assignmentfirstweekTask4Controller</div>
+            </apex:form>
+        </div>
+    </div>
 </apex:page>
