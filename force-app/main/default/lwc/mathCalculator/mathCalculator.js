@@ -37,6 +37,11 @@ export default class MathCalculator extends LightningElement {
         return this.result !== null && !this.errorMessage;
     }
 
+    /*
+    Whole numbers (Number.isInteger(num) → num.toString()): shows 8 instead of 8.000000 — no pointless decimal places.
+Fractions (num.toFixed(6)): rounds/pads to exactly 6 decimal places. This caps repeating decimals (10 ÷ 3 would otherwise show 3.3333333333333335) and hides floating-point artifacts like 0.30000000000000004.
+.replace(/.?0+$/, ''): toFixed(6) pads with zeros (2.5 → "2.500000"), so this regex strips trailing zeros for a tidy result. The \.? part also removes the decimal point itself if all fractional digits were zeros after rounding (e.g. "2.000000" → "2").
+    */
     get formattedResult() {
         if (this.result === null) return '';
         const num = Number(this.result);
@@ -45,6 +50,10 @@ export default class MathCalculator extends LightningElement {
 
     get equation() {
         const sym = OPERATOR_SYMBOLS[this.selectedOperator] ?? this.selectedOperator;
+/*
+A template literal combining: first operand, symbol, second operand, and a trailing = (the answer from formattedResult is displayed next to it in the HTML).
+?? '?' shows ? when an operand is null/not yet entered, instead of the ugly text null. Note ?? only triggers on null/undefined — importantly, an entered 0 still displays as 0, which wouldn't happen with ||.
+*/
         return `${this.operandA ?? '?'} ${sym} ${this.operandB ?? '?'} =`;
     }
 
@@ -60,6 +69,7 @@ export default class MathCalculator extends LightningElement {
 
     handleOperatorChange(event) {
         this.selectedOperator = event.detail.value;
+        console.log('Selected operator changed to:', this.selectedOperator);
         this.clearResult();
     }
 
@@ -114,14 +124,18 @@ export default class MathCalculator extends LightningElement {
     }
 
     validateInputs() {
+        //Grabs all lightning-input elements in the template's DOM.
         const inputs = this.template.querySelectorAll('lightning-input');
         let isValid = true;
+       /*
+       Layer 1 — native validation: calls reportValidity() on each input (enforces required, type="number" from HTML, and shows the built-in "complete this field" UI). It checks all inputs even after one fails, so every invalid field shows its message at once; sets isValid = false if any fail.
+       */
         inputs.forEach(input => {
             if (!input.reportValidity()) {
                 isValid = false;
             }
         });
-
+        //If any input was invalid → sets error banner text "Please fill in both number fields…" and returns false.
         if (!isValid) {
             this.errorMessage = 'Please fill in both number fields before calculating.';
             return false;
