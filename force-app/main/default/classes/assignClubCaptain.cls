@@ -13,24 +13,24 @@ public with sharing class assignClubCaptain {
     }
     @AuraEnabled
     public static Boolean assignClubCaptain(Id lwcRowId){
-            List<Football_club__c> clubList = new List<Football_club__c>();
+        List<Football_club__c> clubList = new List<Football_club__c>();
 
-            List<Player__c> playerListForAssignment = [SELECT Id, Name, Football_club__c from Player__c 
-            where Id =: lwcRowId];
+        List<Player__c> playerListForAssignment = [SELECT Id, Name, Football_club__c from Player__c 
+        where Id =: lwcRowId];
 
-            if(!playerListForAssignment.isEmpty()){
-                for(Player__c playerobj : playerListForAssignment){
-                    Football_club__c clubObj = new Football_club__c();
-                    clubobj.Id = playerobj.Football_club__c;
-                    clubobj.Captain__c = playerobj.Id;
+        if(!playerListForAssignment.isEmpty()){
+            for(Player__c playerobj : playerListForAssignment){
+                Football_club__c clubObj = new Football_club__c();
+                clubobj.Id = playerobj.Football_club__c;
+                clubobj.Captain__c = playerobj.Id;
 
-                    clubList.add(clubobj);
-                }
+                clubList.add(clubobj);
             }
-            if(!clubList.isEmpty()){
-                upsert clubList;
-                return true;
-            }
+        }
+        if(!clubList.isEmpty()){
+            upsert clubList;
+            return true;
+        }
         return false;
     }
 }
