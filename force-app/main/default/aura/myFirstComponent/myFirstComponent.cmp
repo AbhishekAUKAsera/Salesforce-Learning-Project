@@ -1,7 +1,10 @@
 <aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" 
                 controller="AttributeTypes">
+
+    <!--flexipage:availableForRecordHome = available on record pages
+force:hasRecordId = the page automatically passes recordId into v.recordId (this component never actually uses it)-->
     
-    <aura:attribute name="daty" type="Date" default="2021-09-6"/>
+    <aura:attribute name="daty" type="Date" default="2026-12-28"/>
     <aura:attribute name="truthy" default="true" type="Boolean"/>
     <aura:attribute name="ColoursList" type="List" default="['Black', 'Blue', 'Pink', 'Orange', 'Yellow']"/>
     <aura:attribute name="MapVar" type="List"/>    
