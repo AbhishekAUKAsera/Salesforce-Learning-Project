@@ -19,7 +19,9 @@
 
     optionClickHandler : function (component, event, helper) {
         const selectedId = event.target.closest('li').dataset.id;
+        console.log('selectedId', selectedId);
         const selectedValue = event.target.closest('li').dataset.value;
+        console.log('selectedValue', selectedValue);
         component.set("v.inputValue", selectedValue);
         component.set("v.openDropDown", false);
         component.set("v.selectedOption", selectedId);
