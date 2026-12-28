@@ -1,6 +1,12 @@
 <!--<aura:application  extends="force:slds" tokens="c:textColorTokens, c:backgroundColorTokens">-->
 <!--We can extend Multiple Tokens in Aura Application but can't extend multiple tokens in tokens -->
-<aura:application access="GLOBAL" extends="ltng:outApp">
+<!--<aura:application access="GLOBAL" extends="ltng:outApp">-->
+<!--ltng:outApp is for Lightning Out — embedding the app in an external page/Visualforce page via $Lightning.use(...). 
+It is not meant to be opened directly at /c/LightningApplication.app in a browser/Developer Console preview, and 
+it doesn’t pull in SLDS. AutoComplete depends heavily on SLDS classes (slds-combobox_*, slds-input, …) and 
+<lightning:icon>, so this combination fails to finish loading.-->
+    
+<aura:application access="GLOBAL" extends="force:slds">
     <!--If you wanted to use LWC inside Vf page then extend ltng:outApp at the top of the aura:application tag. -->
    <!-- <aura:attribute name="whom" type="String" default='chal jhoota'/>
     <b>HELLO {!v.whom}</b>
@@ -53,9 +59,9 @@
     <!-- <c:DropdownSizeChangeComponent/>-->
     <!--<c:dataTableWithDynamicCol/>-->
     <!--<c:userInfo/>-->
-    <!--<c:AutoComplete aura:id='account-records' label='Account' objectApiName='Account' idFieldApiName='Id' valueFieldApiName='Name' />
-    <c:AutoComplete aura:id='opp-record' label='Opportunity' objectApiName='Opportunity' idFieldApiName='Id' valueFieldApiName='Name' extendedWhereClause='AND Amount>1000'/>
-    <c:AutoComplete aura:id='Beer-record' label='Beer' objectApiName='Beer__c' idFieldApiName='	Id__c' valueFieldApiName='Name' maxRecords='10'/> -->
+    <!--<c:AutoComplete aura:id='account-records' label='Account' objectApiName='Account' idFieldApiName='Id' valueFieldApiName='Name' />-->
+    <c:AutoComplete aura:id='opp-record' label='Opportunity' objectApiName='Opportunity' idFieldApiName='Id' valueFieldApiName='Name' extendedWhereClause='AND Amount &gt; 1000'/>
+    <!--<c:AutoComplete aura:id='Beer-record' label='Beer' objectApiName='Beer__c' idFieldApiName='	Id__c' valueFieldApiName='Name' maxRecords='10'/>-->
     
     <!--<c:UrlAddressableComponent/>-->
     <!--<c:NavigatorComponent/>-->
@@ -99,5 +105,5 @@
     <c:lifeCycleHook></c:lifeCycleHook>
     <aura:dependency resource="c:AuraCmp"/>
     <aura:dependency resource="c:lwcCmp"/>-->
-    <c:myAuraComponent/>
+    <!--<c:myAuraComponent/>-->
 </aura:application>
