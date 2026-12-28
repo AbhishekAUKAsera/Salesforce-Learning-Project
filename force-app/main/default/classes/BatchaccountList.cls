@@ -25,8 +25,8 @@ global class BatchaccountList implements Database.Batchable<sobject>, Schedulabl
         Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
         String[] toAddresses = new String[] {'abhishek6966@gmail.com'};
         mail.setToAddresses(toAddresses);
-        mail.setSubject('Account name is Updated with Bharat.');
-        mail.setPlainTextBody('The Account Name using the Batch Class BatchaccountList is Successfully Updated with Bharat.');
+        mail.setSubject('Removing the text "Updated by Batch job" from Account Name using Batch Class BatchaccountList');
+        mail.setPlainTextBody('Hello Abhishek, \n\nThe Batch job has been completed successfully and the text "Updated by Batch job" has been removed from the Account Name field for all the records where it was present. \n\nBest regards, \nYour Salesforce Batch Job');
         Messaging.sendEmail(new Messaging.SingleEmailMessage[]{mail});
         
     }
