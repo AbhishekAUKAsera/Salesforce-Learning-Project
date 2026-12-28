@@ -10,8 +10,8 @@ force:hasRecordId = the page automatically passes recordId into v.recordId (this
     <aura:attribute name="MapVar" type="List"/>    
     <aura:attribute name="favoriteColors" type="String[]" default="['red','green','blue','cyan','yellow','magenta']"/>
     
-   <aura:iteration items="{!v.favoriteColors}" var="s">
-        <h1 class="skyblue">{!s}</h1> <br/>
+   <aura:iteration items="{!v.favoriteColors}" var="color">
+        <h1 class="skyblue">{!color}</h1> <br/>
     </aura:iteration> 
     
     <div class="slds-p-around_large">
