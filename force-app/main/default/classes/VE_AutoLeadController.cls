@@ -9,6 +9,10 @@ public class VE_AutoLeadController
     
     Public VE_AutoLeadController(ApexPages.StandardSetController setController)
     {
+        /*
+        Because this page is used from a List View, Salesforce passes a StandardSetController, not a normal single-record controller. That allows access to all selected records using:
+        setController.getSelected()
+        */
         selectedLeadRecords = (Lead[])setController.getSelected();
         LeadIdsSet = new List<String>();
         
@@ -17,7 +21,10 @@ public class VE_AutoLeadController
             LeadIdsSet.add((String)sobj.get('Id')); //getSelected() will only give you id..
         }  
          //SOQL on Lead object if you need more fields
-        selectedLeadRecords = [select id, Name, Company, Phone, Email, Rating From Lead where Id in : LeadIdsSet];     
+        selectedLeadRecords = [SELECT Id, Name, Company, Phone, Email, Rating FROM Lead WHERE Id IN : LeadIdsSet]; 
+        /*
+        This SOQL is needed because getSelected() mainly provides IDs. The page needs fields like Name, Email, Company, Phone, and Rating to display to the user.
+        */    
     }
 
 }

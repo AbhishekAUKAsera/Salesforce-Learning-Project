@@ -11,6 +11,10 @@
             <apex:column headerValue="Phone" value="{!lead.Phone}" />
         </apex:pageBlockTable>
     </apex:pageBlock>
+<!--This embeds the Flow named Convert_Lead_using_List_View_Button and passes two inputs into it: 
+After the Flow finishes: finishLocation="{!URLFOR($Action.Lead.Tab, $ObjectType.Lead)}"
+The user is redirected back to the Leads tab.
+-->
     <apex:pageBlock title="Convert Leads">
         <flow:interview name="Convert_Lead_using_List_View_Button" buttonStyle="slds-button slds-button_brand" rendered="true" buttonLocation="bottom"
             finishLocation="{!URLFOR($Action.Lead.Tab, $ObjectType.Lead)}" showHelp="true">
