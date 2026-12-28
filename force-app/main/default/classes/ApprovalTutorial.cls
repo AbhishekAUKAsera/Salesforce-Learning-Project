@@ -68,6 +68,16 @@ ActorId	Who actually performed this step
 OriginalActorId	Who was supposed to act (differs from ActorId if approval was delegated/reassigned)
 Comments	Comment entered by the approver, e.g. "Approved, amount looks fine"
 CreatedDate	When this step happened
+
+This is a parent–child SOQL query with grouping. In one query it fetches every approval submission for the given Cases, groups all its steps under the correct Case, and returns a timeline per Case.
+
+Step-by-step:
+
+Outer query (FROM ProcessInstance ...) fetches one row per approval submission whose TargetObjectId is one of the requested CaseIds, oldest submission first.
+Inner subquery (StepsAndWorkItems) fetches the individual approval steps belonging to each submission, also oldest first.
+The loop takes each submission (pi), finds its Case's list in the pre-seeded map via pi.TargetObjectId, and appends (addAll) that submission's steps.
+Net result: Map<CaseId, List<ProcessInstanceHistory>> in chronological order. Because of the ordering, if a Case was submitted twice, both submissions' steps are concatenated in the right sequence.
+Example: Case 001 submitted on Jan 1 (2 steps) and again on Jan 10 (1 step) → map entry for 001 = [Jan1-Step1, Jan1-Step2, Jan10-Step1].
         */
         for (ProcessInstance pi : [
             SELECT Id, TargetObjectId, Status, CreatedDate, SubmittedById,
