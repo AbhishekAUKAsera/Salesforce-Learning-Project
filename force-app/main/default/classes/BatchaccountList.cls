@@ -11,7 +11,8 @@ global class BatchaccountList implements Database.Batchable<sobject>, Schedulabl
         {
             if(acc.Name != null && acc.Name.contains('Updated by Batch job'))
             {
-                acc.Name.removeEndIgnoreCase('Updated by Batch job');
+                //acc.Name = acc.Name.removeEndIgnoreCase('Updated by Batch job');
+                acc.Name = acc.Name.replace('Updated by Batch job', '').trim();
                 accountlist.add(acc);
             }  
         }
