@@ -12,7 +12,9 @@ global class BatchClass_Assign_Name Implements Database.Batchable<sObject> {
             con.FirstName = 'Hanry'+i;
             Clist.add(con);
             i++;
-            Update Clist;
+        }
+        if(!CList.isEmpty() && CList.size()>0){
+            update CList;
         }
         
     }
