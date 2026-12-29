@@ -19,7 +19,10 @@ global class BatchApexExample implements Database.Batchable<sObject> {
         }
         try 
         {
-            update studentToUpdate;
+            if(!studentToUpdate.isEmpty() && studentToUpdate.size()>0)
+            {
+                update studentToUpdate;
+            }
         } 
         catch(Exception e) 
         {
