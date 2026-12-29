@@ -3,7 +3,7 @@
 global class BatchClass_Assign_Name Implements Database.Batchable<sObject> {
     
     global Database.QueryLocator Start (Database.BatchableContext BC){
-        return database.getQueryLocator('SELECT ID, LastName, FirstName FROM Contact');
+        return database.getQueryLocator('SELECT Id, LastName, FirstName FROM Contact');
     }
     global Void execute(Database.BatchableContext BC, List<Contact> ConList){
         List<Contact> CList = New List<Contact>();
