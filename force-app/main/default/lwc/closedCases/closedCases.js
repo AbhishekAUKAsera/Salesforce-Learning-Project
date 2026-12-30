@@ -1,5 +1,5 @@
 import { LightningElement, wire } from 'lwc';
-import getClosedCases from '@salesforce/apex/CloseCaseController.getClosedCases';
+import getUnclosedCases from '@salesforce/apex/CloseCaseController.getUnclosedCases';
 import closeSelectedCases from '@salesforce/apex/CloseCaseController.closeSelectedCases';
 
 export default class ClosedCases extends LightningElement 
@@ -7,7 +7,7 @@ export default class ClosedCases extends LightningElement
     _errors;
     _cases;
 
-    @wire(getClosedCases)
+    @wire(getUnclosedCases)
     wiredData({ error, data }) {
         if (data) {
             console.log('Data \n ', data);

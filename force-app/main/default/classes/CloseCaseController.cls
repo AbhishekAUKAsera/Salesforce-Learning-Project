@@ -1,7 +1,7 @@
 public with sharing class CloseCaseController {
     
     @AuraEnabled(cacheable=true)
-    public static List<CaseWrapper> getClosedCases(){
+    public static List<CaseWrapper> getUnclosedCases(){
 
         List<CaseWrapper> caseList = new List<CaseWrapper>();
         try {
