@@ -51,6 +51,7 @@ export default class ClosedCases extends LightningElement
 
         this._cases[index][name] = checked;
         console.log('this._cases[index][name] = checked ' + JSON.stringify(this._cases[index][name]));
+        console.log('this._cases ' + JSON.stringify(this._cases));
 
         // [{},{}]
         // let caseWrapper = [index]
