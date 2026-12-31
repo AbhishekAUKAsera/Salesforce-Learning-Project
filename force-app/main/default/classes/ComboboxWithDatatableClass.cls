@@ -8,6 +8,9 @@ public with sharing class ComboboxWithDatatableClass {
 
     @AuraEnabled
     public static List<Contact> getContacts(String SelectedAccountId){
+        if(String.isBlank(SelectedAccountId)){
+            return new List<Contact>();
+        }
         List<Contact> lstContact = [SELECT Id, Name, Email, AccountId From Contact WHERE AccountId =: SelectedAccountId];
         return lstContact;
     }
