@@ -39,7 +39,7 @@ export default class ComboboxWithDatatableLwc extends LightningElement {
         getContacts({SelectedAccountId : this.value})
         .then(result => {
             this.data = result;
-            console.log('DATA ' + JSON.stringify(this.data));
+            console.log('Contacts Related To Account ' + JSON.stringify(this.data));
         })
         .catch(error => {
             window.alert('ERROR ' + error);
