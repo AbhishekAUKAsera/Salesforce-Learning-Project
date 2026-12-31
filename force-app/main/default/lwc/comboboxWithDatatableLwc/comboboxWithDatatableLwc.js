@@ -20,12 +20,12 @@ export default class ComboboxWithDatatableLwc extends LightningElement {
     connectedCallback(){
         getAccountsForCombobox()
          .then(response => {
-            console.log('REsponse ' + JSON.stringify(response));
+            console.log('Account Data ' + JSON.stringify(response));
             let arr = [];
             for(var i = 0; i < response.length; i++){
                 arr.push({label : response[i].Name, value : response[i].Id});
             }
-            console.log('ARR ' + JSON.stringify(arr));
+            console.log('ARRAY DATA ' + JSON.stringify(arr));
             this.optionsArray = arr;
          })
          .catch(error => {
