@@ -5,7 +5,7 @@ global class ContactBatch implements Database.Batchable<Sobject>, Database.State
     global Integer Success_size = 0;
     Global Database.QueryLocator start(Database.BatchableContext bc)
     {
-        String Query = 'Select id, Name, Fax, Email, MobilePhone, Description, Account.Name, Account.Rating, Account.Phone, Account.Fax, Account.Industry from Contact where AccountId != null';
+        String Query = 'SELECT Id, Name, Fax, Email, MobilePhone, Description, Account.Name, Account.Rating, Account.Phone, Account.Fax, Account.Industry FROM Contact WHERE AccountId != null';
         AsyncApexJob[] apexJobs = [Select Id, ApexClassId, JobType, Apexclass.Name, NumberofErrors, JobItemsProcessed, TotalJobItems, Status 
                                    from AsyncApexJob where Id =: bc.getJobId()];
         System.debug('Batch status in start Method.. ' + apexJobs);
@@ -42,7 +42,7 @@ global class ContactBatch implements Database.Batchable<Sobject>, Database.State
             {
                 con.MobilePhone = con.Account.Phone;
             }
-            con.Email = 'abhishek.kasera' + i + '@ksolves.com';
+            con.Email = 'abhishek.kasera' + i + '@well.com';
             con.Description = con.Account.Name + ' ' + con.Account.Industry +' ' + con.Account.Rating +' ' + con.Email;
         }
         //update ContactList;
