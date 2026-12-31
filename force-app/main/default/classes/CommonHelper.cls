@@ -1,10 +1,10 @@
 public class CommonHelper {
 
     public static void DoDmlOperations(){
-        User userToDeactivate = [SELECT Id, username, IsActive FROM User WHERE username = 'kapilkaushik@ksolves.com' LIMIT 1];
-        if(userToDeactivate.id != null){
+        User userToDeactivate = [SELECT Id, Username, IsActive FROM User WHERE Username = 'kapilkaushik@ksolves.com' LIMIT 1];
+        if(userToDeactivate.Id != null){
             userToDeactivate.IsActive = False;
-            update userToDeactivate;
+            Update userToDeactivate;
             
            // createHrRecord();
            Account acc = new Account();
