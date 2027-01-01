@@ -19,7 +19,7 @@ public with sharing class ContactController {
     try {
       List<Contact> ContactList = new List<Contact>();
       ContactList = [
-        SELECT id, Name, Phone, Picture__c, Email, LeadSource, AccountId
+        SELECT id, FirstName, LastName, Phone, Picture__c, Email, LeadSource, AccountId
         FROM Contact
         ORDER BY Name ASC
         LIMIT 10
