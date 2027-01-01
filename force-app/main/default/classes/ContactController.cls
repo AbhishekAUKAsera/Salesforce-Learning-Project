@@ -38,14 +38,14 @@ public with sharing class ContactController {
     }*/
 
   @AuraEnabled(cacheable=true)
-  public static List<Contact> getContactList() {
-    return [
-      SELECT Id, FirstName, LastName, Title, Phone, Email
-      FROM Contact
-      WHERE Email != NULL AND Phone != NULL
-      ORDER BY CreatedDate
-      LIMIT 20
-    ];
+  public static List<Contact> getContactList(String name) {
+    if(name != null || name != ''){
+      String key = '%' + name + '%';
+      String query = 'SELECT Id, Name, FirstName, LastName, Email, Phone FROM Contact WHERE Name LIKE : key';
+      return Database.query(query);
+    } else {
+      return [SELECT Id, Name, FirstName, LastName, Email, Phone FROM Contact];
+    }  
   }
 
   @AuraEnabled(cacheable=true)
