@@ -39,9 +39,9 @@ export default class LwcDataTableRowAction extends LightningElement
     handleRowAction(event)
     {
         const dataRow = event.detail.row;
-        window.console.log('dataRow@@ ' + dataRow);
+        window.console.log('dataRow@@ ' + JSON.stringify(dataRow));
         this.contactRow=dataRow;
-        window.console.log('contactRow## ' + dataRow);
+        window.console.log('contactRow## ' + JSON.stringify(this.contactRow));
         this.modalContainer=true;
     }
     closeModalAction(){
