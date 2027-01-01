@@ -1,7 +1,7 @@
 ({
    loadContacts : function(cmp) {
         // Load all contact data
-        var action = cmp.get("c.getContacts");
+        var action = cmp.get("c.getContactList");
         action.setCallback(this, function(response) {
             var state = response.getState();
             if (state === "SUCCESS") {
