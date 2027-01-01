@@ -41,8 +41,7 @@ public with sharing class ContactController {
   public static List<Contact> getContactList(String name) {
     if(name != null || name != ''){
       String key = '%' + name + '%';
-      String query = 'SELECT Id, Name, FirstName, LastName, Email, Phone FROM Contact WHERE Name LIKE : key';
-      return Database.query(query);
+      return [SELECT Id, Name, FirstName, LastName, Email, Phone FROM Contact WHERE Name LIKE : key];
     } else {
       return [SELECT Id, Name, FirstName, LastName, Email, Phone FROM Contact];
     }  
