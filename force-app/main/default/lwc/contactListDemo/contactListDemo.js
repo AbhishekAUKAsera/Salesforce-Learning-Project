@@ -54,8 +54,8 @@ export default class ContactListDemo extends LightningElement
         .then(result => {
             /*eslint-disable no-console */
             console.log('RESULT..: ' + JSON.stringify(result));
-        this.Accounts = result;
-            })
+            this.Accounts = result;
+        })
         .catch(error =>{
                 this.ErrorAccounts = error;
             /*eslint-disable no-console */
