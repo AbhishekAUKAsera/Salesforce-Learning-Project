@@ -46,6 +46,6 @@ export default class LwcDataTableRowAction extends LightningElement
     }
     closeModalAction(){
         this.modalContainer=false;
-       }
+    }
 
 }
