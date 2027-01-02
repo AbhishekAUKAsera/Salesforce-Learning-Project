@@ -15,8 +15,8 @@ export default class ParentComponent2 extends LightningElement
         this.anotherventmsg = event.detail;
         console.log('The value from simple event is: ' + this.anotherventmsg);
     }
-    myCustomevent(event)
+    handleAlert(event)
     {
-        alert(event.detail);
+        window.alert(event.detail);
     }
 }
