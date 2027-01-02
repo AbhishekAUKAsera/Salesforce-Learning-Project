@@ -19,7 +19,7 @@ public with sharing class ContactGrabber {
      * @param acctId The Id of the account to retrieve details for.
      * @return A map containing account details and the first attachment in base64 format.
      */
-    @AuraEnabled
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getAccountDetails(Id acctId){
         // Query account details
         Account account = [SELECT Id, Name, Description, Industry, AnnualRevenue, Phone FROM Account WHERE Id=:acctId LIMIT 1];

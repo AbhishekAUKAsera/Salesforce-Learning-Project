@@ -11,6 +11,7 @@ export default class ContactGrabber extends LightningElement {
     @wire(getAccountDetails, { acctId: '$recordId' })
     wiredAccountDetails({ error, data }) {
         if (data) {
+            console.log('Account Details:', JSON.stringify(data));
             this.imageUrl = data.ImageBase64;//// data.ImageBase64 already contains the full "data:image/jpeg;base64,..." string
             console.log('Image URL:', this.imageUrl);
         }else if (error) {
