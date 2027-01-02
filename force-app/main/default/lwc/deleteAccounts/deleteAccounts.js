@@ -14,7 +14,7 @@ export default class DeleteAccounts extends LightningElement {
     this.wiredAccountsResult = result;
     if (result.data) {
       this.accounts = result.data;
-      console.log('Accounts ' + JSON.stringify(this.accounts));
+      console.log('Accounts in delete Accounts lwc : ' + JSON.stringify(this.accounts));
       this.error = undefined;
     } else if (result.error) {
       this.error = result.error;
@@ -37,10 +37,16 @@ export default class DeleteAccounts extends LightningElement {
         return refreshApex(this.wiredAccountsResult);
       })
       .catch((error) => {
+        console.error("Delete failed for " + recordId, JSON.stringify(error));
+        const detail =
+          (error && error.body && error.body.message) ||
+          (error && error.body && error.body.output && error.body.output.errors &&
+            error.body.output.errors.map((e) => e.message).join(", ")) ||
+          "Unknown error";
         this.dispatchEvent(
           new ShowToastEvent({
-            title: "Error",
-            message: "Error Deleting record",
+            title: "Error deleting record",
+            message: detail,
             variant: "error"
           })
         );
