@@ -32,10 +32,10 @@ export default class CrudExample extends LightningElement {
     };
     //Converting the whole JSON into string and passing as a parameter
     let contactString = JSON.stringify(contactSubmitForm);
-    console.log("CONTACT STRING " + JSON.stringify(contactString));
+    console.log("CONTACT STRING " + JSON.stringify(contactString));//CONTACT STRING "{\"firstName\":\"Vivian\",\"lastName\":\"Dsena\",\"email\":\"viv@gmail.com\",\"accountId\":\"0015g00000xWz28AAC\"}"
 
     createContactRecords({ contactJSON: contactString }).then((contact) => {
-      console.log("CONTACT FROM Apex " + JSON.stringify(contact));
+      console.log("CONTACT FROM Apex " + JSON.stringify(contact));//CONTACT FROM Apex {"FirstName":"Vivian","LastName":"Dsena","Email":"viv@gmail.com","AccountId":"0015g00000xWz28AAC","Id":"003dM00002aye9hQAA"}
     }).catch((error) => {
         console.log('error : ',error);
         this.dispatchEvent(
