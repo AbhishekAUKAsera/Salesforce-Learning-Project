@@ -161,7 +161,7 @@ public with sharing class AccountController {
     }
     @AuraEnabled(cacheable=true)
     public static List<Account> getAccountList(){
-        return [SELECT id, Name, Phone from Account];
+        return [SELECT Id, Name, Phone FROM Account ORDER BY Name];
     }
     public static Account getAccountByName(String accname){
         return [SELECT id, Name, Phone from Account where Name =: accname LIMIT 1];
