@@ -1,6 +1,6 @@
 // ContactGrabber.js
 import { LightningElement, wire, api} from 'lwc';
-import { getAccountDetails } from '@salesforce/apex/ContactGrabber.getAccountDetails';
+import getAccountDetails from '@salesforce/apex/ContactGrabber.getAccountDetails';
 
 export default class ContactGrabber extends LightningElement {
 
