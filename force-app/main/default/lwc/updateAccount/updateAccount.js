@@ -43,11 +43,11 @@ export default class UpdateAccount extends LightningElement {
     //We will first get the Account Record to populate in the UI, using getRecord wire adapter
     @wire(getRecord, {
         recordId: "$recordId",
-        fields: [ACCOUNT_NAME,ACCOUNT_NO_OF_EMPLOYEES,ACCOUNT_PHONE,ACCOUNT_WEBSITE]
+        fields: [ACCOUNT_NAME,ACCOUNT_WEBSITE,ACCOUNT_PHONE,ACCOUNT_NO_OF_EMPLOYEES]
       })
       record({ data, error }) {
         if(data){
-            console.log('data : ',data);
+            console.log('data : ' + JSON.stringify(data));
             //this.accountName = data.accountname;//wrong
 
             this.accountName = getFieldValue(data, ACCOUNT_NAME);
