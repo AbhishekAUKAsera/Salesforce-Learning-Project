@@ -1,0 +1,24 @@
+<!-- ContactGrabber.html -->
+<template>
+    <div class="slds-card slds-card--header">
+        <header class="slds-card__header">
+            <h2 class="slds-text-heading--small">Account: {accountName}</h2>
+        </header>
+
+        <div class="slds-card__body">
+            <!-- 1️⃣ Show the logo / profile picture -->
+            <img
+                class="slds-avatar--large"
+                src={imageUrl}
+                alt={accountName + ' logo'}
+                title={accountName + ' logo'}
+            />
+
+            <!-- 2️⃣ Show some account details -->
+            <p><b>Name:</b> {accountName}</p>
+            <p><b>Industry:</b> {industry}</p>
+            <p><b>Annual Revenue:</b> {formatCurrency(annualRevenue)}</p>
+            <p><b>Phone:</b> {phone}</p>
+        </div>
+    </div>
+</template>
