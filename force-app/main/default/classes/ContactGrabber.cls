@@ -22,7 +22,7 @@ public with sharing class ContactGrabber {
     @AuraEnabled
     public static Map<String, Object> getAccountDetails(Id acctId){
         // Query account details
-        Account account = [SELECT Name, Description, Industry, AnnualRevenue, Phone FROM Account WHERE Id=:acctId LIMIT 1];
+        Account account = [SELECT Id, Name, Description, Industry, AnnualRevenue, Phone FROM Account WHERE Id=:acctId LIMIT 1];
         //Initialize response map
         Map<String, Object> accountDetails = new Map<String, Object>();
         accountDetails.put('Name', account.Name);
